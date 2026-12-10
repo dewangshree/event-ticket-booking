@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { ConflictError, ValidationError } from '../common/errors/app.exception';
+import { ConflictError, NotFoundError, ValidationError } from '../common/errors/app.exception';
 import { ErrorCode } from '../common/errors/error-code';
 import { Page, PaginationQueryDto, toPage, toSkipTake } from '../common/pagination/pagination';
 import { Clock } from '../common/time/clock';
@@ -10,6 +10,7 @@ import { EventResponseDto } from './dto/event-response.dto';
 import { toEventResponse } from './event.mapper';
 import { buildEventSearchWhere } from './event-search';
 import { SearchEventsQueryDto } from './dto/search-events-query.dto';
+import { UpdateEventDto } from './dto/update-event.dto';
 
 /** Upcoming = not deleted and not yet started. Shared by listing and search. */
 export const upcomingEventsWhere = (now: Date): Prisma.EventWhereInput => ({
@@ -47,6 +48,40 @@ export class EventsService {
     return toEventResponse(event, now);
   }
 
+  /**
+   * Updates details of a live, not-yet-started event. The guarded `update` (id + not
+   * deleted + not started) is a single atomic statement, so it cannot race with deletion.
+   */
+  async update(id: string, dto: UpdateEventDto): Promise<EventResponseDto> {
+    const now = this.clock.now();
+    if (Object.values(dto).every((value) => value === undefined)) {
+      throw new ValidationError('Provide at least one field to update');
+    }
+    const startsAt = dto.startsAt ? new Date(dto.startsAt) : undefined;
+    if (startsAt && startsAt <= now) throw new ValidationError('startsAt must be in the future');
+
+    try {
+      const event = await this.withUniqueCode(() =>
+        this.prisma.event.update({
+          where: { id, deletedAt: null, startsAt: { gt: now } },
+          data: {
+            code: dto.code,
+            name: dto.name,
+            venue: dto.venue,
+            category: dto.category,
+            startsAt,
+            ticketPrice:
+              dto.ticketPrice === undefined ? undefined : new Prisma.Decimal(dto.ticketPrice),
+          },
+        }),
+      );
+      return toEventResponse(event, now);
+    } catch (error) {
+      if (isRecordNotFound(error)) throw await this.explainUnavailable(id, now);
+      throw error;
+    }
+  }
+
   listUpcoming(pagination: PaginationQueryDto): Promise<Page<EventResponseDto>> {
     return this.findPage(upcomingEventsWhere(this.clock.now()), pagination);
   }
@@ -71,6 +106,19 @@ export class EventsService {
     );
   }
 
+  /**
+   * Explains why a guarded write on an event matched no row: it does not exist (or was
+   * deleted) or it has already started.
+   */
+  private async explainUnavailable(id: string, now: Date): Promise<Error> {
+    const event = await this.prisma.event.findUnique({ where: { id } });
+    if (!event || event.deletedAt) return eventNotFound();
+    if (event.startsAt <= now) {
+      return new ConflictError(ErrorCode.EVENT_ALREADY_STARTED, 'The event has already started');
+    }
+    return new ConflictError(ErrorCode.CONFLICT, 'The event was modified concurrently, retry');
+  }
+
   /** Translates the unique-index violation (also raised under concurrent writes) into a 409. */
   private async withUniqueCode<T>(write: () => Promise<T>): Promise<T> {
     try {
@@ -85,4 +133,12 @@ export class EventsService {
       throw error;
     }
   }
+}
+
+export function eventNotFound(): NotFoundError {
+  return new NotFoundError(ErrorCode.EVENT_NOT_FOUND, 'Event not found');
+}
+
+function isRecordNotFound(error: unknown): boolean {
+  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025';
 }

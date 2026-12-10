@@ -1,9 +1,21 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiForbiddenResponse,
+  ApiNotFoundResponse,
   ApiOkResponse,
   ApiTags,
   ApiUnauthorizedResponse,
@@ -14,6 +26,7 @@ import { Page, PaginationQueryDto } from '../common/pagination/pagination';
 import { CreateEventDto } from './dto/create-event.dto';
 import { EventPageDto, EventResponseDto } from './dto/event-response.dto';
 import { SearchEventsQueryDto } from './dto/search-events-query.dto';
+import { UpdateEventDto } from './dto/update-event.dto';
 import { EventsService } from './events.service';
 
 @ApiTags('Events')
@@ -43,5 +56,18 @@ export class EventsController {
   @ApiOkResponse({ type: EventPageDto, description: 'Upcoming events matching all filters' })
   search(@Query() query: SearchEventsQueryDto): Promise<Page<EventResponseDto>> {
     return this.eventsService.search(query);
+  }
+
+  @Put(':id')
+  @Roles(Role.ADMIN)
+  @ApiOkResponse({ type: EventResponseDto })
+  @ApiForbiddenResponse({ description: 'FORBIDDEN (admin only)' })
+  @ApiNotFoundResponse({ description: 'EVENT_NOT_FOUND' })
+  @ApiConflictResponse({ description: 'EVENT_CODE_TAKEN | EVENT_ALREADY_STARTED' })
+  update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateEventDto,
+  ): Promise<EventResponseDto> {
+    return this.eventsService.update(id, dto);
   }
 }

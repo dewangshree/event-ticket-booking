@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { ConflictError, NotFoundError, ValidationError } from '../common/errors/app.exception';
+import { ConflictError, ValidationError } from '../common/errors/app.exception';
 import { ErrorCode } from '../common/errors/error-code';
 import { Page, PaginationQueryDto, toPage, toSkipTake } from '../common/pagination/pagination';
 import { Clock } from '../common/time/clock';
 import { PrismaService } from '../database/prisma.service';
 import { CreateEventDto } from './dto/create-event.dto';
 import { EventResponseDto } from './dto/event-response.dto';
+import { closedEventReason } from './event-availability';
 import { toEventResponse } from './event.mapper';
 import { buildEventSearchWhere } from './event-search';
 import { SearchEventsQueryDto } from './dto/search-events-query.dto';
@@ -106,17 +107,13 @@ export class EventsService {
     );
   }
 
-  /**
-   * Explains why a guarded write on an event matched no row: it does not exist (or was
-   * deleted) or it has already started.
-   */
+  /** Explains why a guarded write on an event matched no row. */
   private async explainUnavailable(id: string, now: Date): Promise<Error> {
     const event = await this.prisma.event.findUnique({ where: { id } });
-    if (!event || event.deletedAt) return eventNotFound();
-    if (event.startsAt <= now) {
-      return new ConflictError(ErrorCode.EVENT_ALREADY_STARTED, 'The event has already started');
-    }
-    return new ConflictError(ErrorCode.CONFLICT, 'The event was modified concurrently, retry');
+    return (
+      closedEventReason(event, now) ??
+      new ConflictError(ErrorCode.CONFLICT, 'The event was modified concurrently, retry')
+    );
   }
 
   /** Translates the unique-index violation (also raised under concurrent writes) into a 409. */
@@ -133,10 +130,6 @@ export class EventsService {
       throw error;
     }
   }
-}
-
-export function eventNotFound(): NotFoundError {
-  return new NotFoundError(ErrorCode.EVENT_NOT_FOUND, 'Event not found');
 }
 
 function isRecordNotFound(error: unknown): boolean {

@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { ConflictError, NotFoundError } from '../common/errors/app.exception';
+import { ConflictError } from '../common/errors/app.exception';
 import { ErrorCode } from '../common/errors/error-code';
 import { Page, PaginationQueryDto, toPage, toSkipTake } from '../common/pagination/pagination';
 import { Clock } from '../common/time/clock';
 import { PrismaService } from '../database/prisma.service';
+import { closedEventReason, eventNotFound } from '../events/event-availability';
 import { toBookingResponse } from './booking.mapper';
 import { BookingResponseDto } from './dto/booking-response.dto';
 import { calculateTotalPrice } from './pricing';
@@ -85,12 +86,8 @@ export class BookingsService {
     now: Date,
   ): Promise<Error> {
     const event = await tx.event.findUnique({ where: { id: eventId } });
-    if (!event || event.deletedAt) {
-      return new NotFoundError(ErrorCode.EVENT_NOT_FOUND, 'Event not found');
-    }
-    if (event.startsAt <= now) {
-      return new ConflictError(ErrorCode.EVENT_ALREADY_STARTED, 'The event has already started');
-    }
+    const closed = closedEventReason(event, now);
+    if (closed || !event) return closed ?? eventNotFound();
     if (event.availableSeats === 0) {
       return new ConflictError(ErrorCode.EVENT_SOLD_OUT, 'The event is sold out');
     }

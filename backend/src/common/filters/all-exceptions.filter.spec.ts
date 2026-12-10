@@ -60,6 +60,9 @@ describe('AllExceptionsFilter', () => {
   it.each([
     ['P2002', 409, 'CONFLICT'],
     ['P2025', 404, 'NOT_FOUND'],
+    ['P1001', 503, 'SERVICE_UNAVAILABLE'],
+    ['P1002', 503, 'SERVICE_UNAVAILABLE'],
+    ['P1017', 503, 'SERVICE_UNAVAILABLE'],
     ['P2024', 503, 'SERVICE_UNAVAILABLE'],
     ['P2028', 503, 'SERVICE_UNAVAILABLE'],
     ['P2034', 500, 'INTERNAL_ERROR'],
@@ -95,5 +98,18 @@ describe('AllExceptionsFilter', () => {
     filter.catch(Object.assign(new Error('internal'), { status: 400, expose: false }), host);
 
     expect(status).toHaveBeenCalledWith(500);
+  });
+
+  it('reports a database that cannot be reached at start-up/reconnect as 503', () => {
+    const { host, status, body } = createHost();
+
+    filter.catch(
+      new Prisma.PrismaClientInitializationError("Can't reach database server at db:5432", 'test'),
+      host,
+    );
+
+    expect(status).toHaveBeenCalledWith(503);
+    expect(body().code).toBe('SERVICE_UNAVAILABLE');
+    expect(body().message).not.toContain('db:5432');
   });
 });

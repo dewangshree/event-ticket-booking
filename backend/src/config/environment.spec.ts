@@ -54,8 +54,6 @@ describe('validateEnvironment', () => {
   });
 
   it('rejects an unknown NODE_ENV', () => {
-    expect(() => validateEnvironment({ ...validRaw, NODE_ENV: 'staging-ish' })).toThrow(
-      /NODE_ENV/,
-    );
+    expect(() => validateEnvironment({ ...validRaw, NODE_ENV: 'staging-ish' })).toThrow(/NODE_ENV/);
   });
 });

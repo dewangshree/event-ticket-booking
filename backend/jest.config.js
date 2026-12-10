@@ -12,6 +12,7 @@ module.exports = {
   coverageReporters: ['text-summary', 'text', 'lcov', 'json-summary'],
   collectCoverageFrom: [
     'src/**/*.ts',
+    '!src/**/*.spec.ts',
     '!src/main.ts',
     '!src/**/*.module.ts',
     '!src/**/*.dto.ts',

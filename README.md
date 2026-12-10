@@ -10,7 +10,7 @@ next phase.
 | | |
 |---|---|
 | Live application | _Pending (deployment follows the frontend phase)_ |
-| API docs (local) | http://localhost:3000/api/docs |
+| API docs (local, via Nginx) | http://localhost:8088/api/docs |
 | Test report | [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) |
 | Frontend API contract | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) |
 
@@ -207,12 +207,12 @@ constraint keeps the total consistent.
 
 Node.js ≥ 22 (developed on 24) and PostgreSQL 16 (or Docker).
 
-### Option A: Docker Compose (database + migrations + API)
+### Option A: Docker Compose (Nginx + API + PostgreSQL)
 
 ```bash
 cp .env.example .env        # optional; defaults work for local use
 docker compose up --build
-# API http://localhost:3000/api · Swagger http://localhost:3000/api/docs
+# API http://localhost:8088/api · Swagger http://localhost:8088/api/docs (through Nginx)
 
 # optional development data (admin + customers + sample events)
 docker compose run --rm migrate npx prisma db seed
@@ -220,13 +220,12 @@ docker compose run --rm migrate npx prisma db seed
 docker compose down         # stop (add -v to also delete the database volume)
 ```
 
-The `migrate` service runs `prisma migrate deploy` once the database is healthy; the API starts only
-after it succeeds. PostgreSQL is published on host port **5433** (to avoid clashing with a local
-PostgreSQL), and a `ticketing_test` database is created for the test suite.
-
-> Docker could not be run on the machine this was developed on (see
-> [Known limitations](#known-limitations)). The Compose file validates with `docker compose config`,
-> and CI builds the image.
+Nginx (`infrastructure/nginx/`) is the only HTTP entry point (`127.0.0.1:8088`); the API has no
+host port and trusts exactly one proxy hop (`TRUST_PROXY=1`). The `migrate` service runs
+`prisma migrate deploy` once the database is healthy, and the API starts only after it succeeds.
+PostgreSQL is published on loopback port **5433** (avoids a local PostgreSQL on 5432), and a
+`ticketing_test` database is created for the test suite. With the stack running and seeded,
+`node infrastructure/smoke-test.mjs` checks every endpoint through Nginx.
 
 ### Option B: Node.js with a local PostgreSQL
 
@@ -265,6 +264,7 @@ These are development-only defaults (`SEED_*` variables); the seed refuses to ru
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed origins |
 | `AUTH_THROTTLE_LIMIT` / `AUTH_THROTTLE_TTL_MS` | `10` / `60000` | Login/register attempts per client per window |
 | `PORT` | `3000` | HTTP port |
+| `TRUST_PROXY` | `false` | Reverse-proxy hops in front of the API (`1` behind Nginx in Docker) |
 | `NODE_ENV` | `development` | `development`, `test` or `production` (JSON logs) |
 | `LOG_LEVEL` | `log` | `error`, `warn`, `log`, `debug` or `verbose` |
 
@@ -315,12 +315,12 @@ From [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) (generat
 
 | Suite | Tests | Result |
 |---|---|---|
-| Unit | 42 | passed |
-| Integration (HTTP + PostgreSQL) | 143 | passed |
+| Unit | 51 | passed |
+| Integration (HTTP + PostgreSQL) | 150 | passed |
 | Concurrency | 6 | passed |
-| **Total** | **191** | **all passed** |
+| **Total** | **207** | **all passed** |
 
-Coverage of `src/` (excluding DTOs, modules and `main.ts`): **99.3 % statements, 83.6 % branches,
+Coverage of `src/` (excluding DTOs, modules and `main.ts`): **99.3 % statements, 84.4 % branches,
 100 % functions, 99.6 % lines**. Most uncovered branches are TypeScript decorator-metadata
 helpers in controllers.
 
@@ -338,10 +338,12 @@ pull requests that touch the backend:
 3. ESLint, Prettier check, `tsc --noEmit`
 4. unit, integration and concurrency tests with coverage and JUnit output (uploaded as artifacts)
 5. production build
-6. a second job that builds the runtime Docker image and validates `docker-compose.yml`
+6. a second job that validates `docker-compose.yml` and the Nginx configuration, builds and starts
+   the whole stack (waiting for health checks), seeds it and runs `infrastructure/smoke-test.mjs`
+   through Nginx
 
-All steps of the first job were run locally and pass. The workflow will run on GitHub once the
-repository is pushed.
+The steps of both jobs were run locally and pass (`actionlint` also reports no issues). The workflow
+will run on GitHub once the repository is pushed.
 
 ## Assumptions and clarifications
 
@@ -355,12 +357,10 @@ repository is pushed.
 
 ## Known limitations
 
-- **Docker not verified locally.** The development machine has no Docker engine, and installing one
-  needs an administrator password. CI builds the image; a local `docker compose up --build` still
-  needs to be run on a machine with Docker.
-- **Rate limiting is per instance and per IP.** Behind a reverse proxy, Express's `trust proxy` must
-  be configured during deployment, or every client will share one IP. A shared store (e.g. Redis)
-  would be needed for multiple instances.
+- **Rate limiting is per API instance.** Clients are identified by the address Nginx forwards
+  (`TRUST_PROXY=1`); a shared store (e.g. Redis) would be needed for multiple API instances. If
+  another proxy/load balancer is added in front of Nginx, adjust `TRUST_PROXY` and the Nginx
+  `X-Forwarded-For` header together.
 - **Tokens cannot be revoked** before they expire (no refresh/logout list); the lifetime is short
   and deleted users are rejected immediately.
 - **Text search uses `ILIKE`** without trigram indexes; fine for this data size.
@@ -399,10 +399,11 @@ _Pending: added after the frontend phase._
 
 ### How the output was verified
 
-Everything was run, not assumed: the full suite (191 tests) against real PostgreSQL, lint, format
+Everything was run, not assumed: the full suite (207 tests) against real PostgreSQL, lint, format
 check, type-check, production build, server start-up and health checks, migrations on a fresh
-database, schema drift check, seed idempotency, and a simulated production `node_modules` prune. Items
-that could **not** be verified (Docker image build, GitHub Actions run) are stated as such above.
+database, schema drift check, seed idempotency, and the full Docker stack (image builds, health
+checks, smoke test of every endpoint through Nginx, outage and restart scenarios, persistence). The
+GitHub Actions workflow has not run remotely yet; its steps were executed locally.
 
 ### Reflection
 

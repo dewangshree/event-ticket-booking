@@ -1,6 +1,6 @@
 # API contract (for the frontend)
 
-Base URL: `http://localhost:3000/api` · Interactive docs: `/api/docs` · OpenAPI JSON: `/api/docs-json`
+Base URL: `http://localhost:8088/api` (Docker stack, through Nginx; `http://localhost:3000/api` when running the API directly) · Interactive docs: `/api/docs` · OpenAPI JSON: `/api/docs-json`
 
 ## Conventions
 
@@ -13,6 +13,7 @@ Base URL: `http://localhost:3000/api` · Interactive docs: `/api/docs` · OpenAP
 | Dates | ISO-8601 UTC strings in responses. Send ISO-8601 with an offset (`2027-02-14T19:30:00.000Z`). |
 | IDs | UUID strings. A malformed id in a path returns `400`. |
 | Unknown fields | Bodies and query strings with unexpected properties are rejected with `400`. |
+| Request id | Every response carries `X-Request-Id`; include it when reporting a problem (it appears in the Nginx and API logs). |
 | Pagination | `?page=1&pageSize=20` (`pageSize` max 100). Lists return `{ data: T[], meta: { page, pageSize, total, totalPages } }`. |
 
 ### Error shape (every non-2xx response)
@@ -40,7 +41,7 @@ Branch on `code`, show `message`.
 | 413 | `PAYLOAD_TOO_LARGE` |
 | 429 | `TOO_MANY_REQUESTS` (register/login only) |
 | 500 | `INTERNAL_ERROR` |
-| 503 | `SERVICE_UNAVAILABLE` (database busy, safe to retry) |
+| 503 | `SERVICE_UNAVAILABLE`: database unavailable or busy, or the API itself unreachable (answered by Nginx). Safe to retry. |
 
 ## Shared types
 

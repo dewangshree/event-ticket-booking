@@ -66,6 +66,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
     if (exception instanceof Prisma.PrismaClientKnownRequestError) {
       return this.fromPrismaError(exception);
     }
+    if (exception instanceof Prisma.PrismaClientInitializationError) {
+      return serviceUnavailable(); // database unreachable while (re)connecting
+    }
     if (isExposedClientError(exception)) {
       // e.g. body-parser: payload too large, malformed JSON
       return {
@@ -111,13 +114,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
           code: ErrorCode.CONFLICT,
           message: 'A record with the same unique value already exists',
         };
+      case 'P1001': // database server unreachable
+      case 'P1002': // database server timed out
+      case 'P1017': // database server closed the connection
       case 'P2024': // timed out waiting for a pooled connection
       case 'P2028': // interactive transaction could not start/finish in time
-        return {
-          statusCode: HttpStatus.SERVICE_UNAVAILABLE,
-          code: ErrorCode.SERVICE_UNAVAILABLE,
-          message: 'The service is busy, please retry shortly',
-        };
+        return serviceUnavailable();
       case 'P2025':
         return {
           statusCode: HttpStatus.NOT_FOUND,
@@ -137,6 +139,15 @@ function isExposedClientError(
   if (typeof error !== 'object' || error === null) return false;
   const { status, expose } = error as { status?: unknown; expose?: unknown };
   return expose === true && typeof status === 'number' && status >= 400 && status < 500;
+}
+
+/** Transient database unavailability or saturation: the client may retry. */
+function serviceUnavailable(): ErrorShape {
+  return {
+    statusCode: HttpStatus.SERVICE_UNAVAILABLE,
+    code: ErrorCode.SERVICE_UNAVAILABLE,
+    message: 'The service is temporarily unavailable, please retry shortly',
+  };
 }
 
 function internalError(): ErrorShape {

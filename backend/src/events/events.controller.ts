@@ -27,6 +27,7 @@ import { CreateEventDto } from './dto/create-event.dto';
 import { EventPageDto, EventResponseDto } from './dto/event-response.dto';
 import { SearchEventsQueryDto } from './dto/search-events-query.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
+import { AddSeatsDto } from './dto/add-seats.dto';
 import { EventsService } from './events.service';
 
 @ApiTags('Events')
@@ -69,5 +70,19 @@ export class EventsController {
     @Body() dto: UpdateEventDto,
   ): Promise<EventResponseDto> {
     return this.eventsService.update(id, dto);
+  }
+
+  @Post(':id/add-seats')
+  @Roles(Role.ADMIN)
+  @HttpCode(HttpStatus.OK)
+  @ApiOkResponse({ type: EventResponseDto, description: 'Event with updated availability' })
+  @ApiForbiddenResponse({ description: 'FORBIDDEN (admin only)' })
+  @ApiNotFoundResponse({ description: 'EVENT_NOT_FOUND' })
+  @ApiConflictResponse({ description: 'EVENT_ALREADY_STARTED' })
+  addSeats(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: AddSeatsDto,
+  ): Promise<EventResponseDto> {
+    return this.eventsService.addSeats(id, dto.seats);
   }
 }

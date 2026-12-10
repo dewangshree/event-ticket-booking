@@ -83,6 +83,21 @@ export class EventsService {
     }
   }
 
+  /**
+   * Adds inventory with an atomic increment (`available_seats = available_seats + n`),
+   * so concurrent additions, bookings and cancellations never lose updates.
+   * Policy: seats can only be added to live events that have not started.
+   */
+  async addSeats(id: string, seats: number): Promise<EventResponseDto> {
+    const now = this.clock.now();
+    const [event] = await this.prisma.event.updateManyAndReturn({
+      where: { id, deletedAt: null, startsAt: { gt: now } },
+      data: { availableSeats: { increment: seats } },
+    });
+    if (!event) throw await this.explainUnavailable(id, now);
+    return toEventResponse(event, now);
+  }
+
   listUpcoming(pagination: PaginationQueryDto): Promise<Page<EventResponseDto>> {
     return this.findPage(upcomingEventsWhere(this.clock.now()), pagination);
   }

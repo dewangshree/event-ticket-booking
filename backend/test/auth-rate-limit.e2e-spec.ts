@@ -1,16 +1,13 @@
+// Must stay the first local import: it lowers the limit before AppModule is loaded.
+import './support/low-auth-throttle-limit';
 import request from 'supertest';
-import type { TestContext } from './support/test-app';
+import { createTestApp, TestContext } from './support/test-app';
 
-/**
- * Runs in its own app instance with a tiny limit. The env var is set before the app
- * module is loaded because configuration is read once at start-up.
- */
+/** Runs in its own app instance with a limit of 3 attempts per window. */
 describe('Auth rate limiting', () => {
   let ctx: TestContext;
 
   beforeAll(async () => {
-    process.env.AUTH_THROTTLE_LIMIT = '3';
-    const { createTestApp } = await import('./support/test-app');
     ctx = await createTestApp();
   });
 

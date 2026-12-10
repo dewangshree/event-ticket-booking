@@ -13,6 +13,7 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { Page, PaginationQueryDto } from '../common/pagination/pagination';
 import { CreateEventDto } from './dto/create-event.dto';
 import { EventPageDto, EventResponseDto } from './dto/event-response.dto';
+import { SearchEventsQueryDto } from './dto/search-events-query.dto';
 import { EventsService } from './events.service';
 
 @ApiTags('Events')
@@ -36,5 +37,11 @@ export class EventsController {
   @ApiOkResponse({ type: EventPageDto, description: 'Upcoming events, soonest first' })
   list(@Query() pagination: PaginationQueryDto): Promise<Page<EventResponseDto>> {
     return this.eventsService.listUpcoming(pagination);
+  }
+
+  @Get('search')
+  @ApiOkResponse({ type: EventPageDto, description: 'Upcoming events matching all filters' })
+  search(@Query() query: SearchEventsQueryDto): Promise<Page<EventResponseDto>> {
+    return this.eventsService.search(query);
   }
 }

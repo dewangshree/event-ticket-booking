@@ -60,6 +60,8 @@ describe('AllExceptionsFilter', () => {
   it.each([
     ['P2002', 409, 'CONFLICT'],
     ['P2025', 404, 'NOT_FOUND'],
+    ['P2024', 503, 'SERVICE_UNAVAILABLE'],
+    ['P2028', 503, 'SERVICE_UNAVAILABLE'],
     ['P2034', 500, 'INTERNAL_ERROR'],
   ])('maps Prisma error %s to %i %s', (prismaCode, statusCode, code) => {
     const { host, status, body } = createHost();

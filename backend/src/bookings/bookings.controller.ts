@@ -13,6 +13,7 @@ import {
   ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
+  ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiTags,
@@ -45,6 +46,19 @@ export class BookingsController {
     @Body() dto: CreateBookingDto,
   ): Promise<BookingResponseDto> {
     return this.bookingsService.book(user.id, eventId, dto.tickets);
+  }
+
+  @Post('bookings/:id/cancel')
+  @HttpCode(HttpStatus.OK)
+  @ApiOkResponse({ type: BookingResponseDto, description: 'The cancelled booking' })
+  @ApiForbiddenResponse({ description: 'FORBIDDEN (not your booking)' })
+  @ApiNotFoundResponse({ description: 'BOOKING_NOT_FOUND' })
+  @ApiConflictResponse({ description: 'BOOKING_ALREADY_CANCELLED | EVENT_ALREADY_STARTED' })
+  cancel(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) bookingId: string,
+  ): Promise<BookingResponseDto> {
+    return this.bookingsService.cancel(user.id, bookingId);
   }
 
   @Get('bookings/me')

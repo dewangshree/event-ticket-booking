@@ -1,11 +1,15 @@
-import { Injectable } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
-import { ConflictError } from '../common/errors/app.exception';
+import { HttpStatus, Injectable } from '@nestjs/common';
+import { BookingStatus, Prisma } from '@prisma/client';
+import { AppException, ConflictError, NotFoundError } from '../common/errors/app.exception';
 import { ErrorCode } from '../common/errors/error-code';
 import { Page, PaginationQueryDto, toPage, toSkipTake } from '../common/pagination/pagination';
 import { Clock } from '../common/time/clock';
 import { PrismaService } from '../database/prisma.service';
-import { closedEventReason, eventNotFound } from '../events/event-availability';
+import {
+  closedEventReason,
+  eventAlreadyStarted,
+  eventNotFound,
+} from '../events/event-availability';
 import { toBookingResponse } from './booking.mapper';
 import { BookingResponseDto } from './dto/booking-response.dto';
 import { calculateTotalPrice } from './pricing';
@@ -57,6 +61,52 @@ export class BookingsService {
     });
   }
 
+  /**
+   * Cancels a booking and returns its tickets to the event, atomically.
+   *
+   * Double-restoration is impossible: the status flip is a compare-and-set
+   * (UPDATE ... WHERE id = ? AND status = 'CONFIRMED'). Of two concurrent requests,
+   * the second blocks on the row lock, then matches zero rows and is rejected, so the
+   * seat increment runs exactly once. Both writes share one transaction.
+   *
+   * The start-time check uses the event as read: an admin can only move an upcoming
+   * event to another future instant, so a booking seen as cancellable stays so.
+   */
+  async cancel(userId: string, bookingId: string): Promise<BookingResponseDto> {
+    const now = this.clock.now();
+    return this.prisma.$transaction(async (tx) => {
+      const booking = await tx.booking.findUnique({
+        where: { id: bookingId },
+        include: { event: true },
+      });
+      if (!booking) throw new NotFoundError(ErrorCode.BOOKING_NOT_FOUND, 'Booking not found');
+      if (booking.userId !== userId) {
+        throw new AppException(
+          HttpStatus.FORBIDDEN,
+          ErrorCode.FORBIDDEN,
+          'Only the user who made a booking can cancel it',
+        );
+      }
+      if (booking.status === BookingStatus.CANCELLED) throw bookingAlreadyCancelled();
+      if (booking.event.startsAt <= now) throw eventAlreadyStarted();
+
+      const { count } = await tx.booking.updateMany({
+        where: { id: bookingId, status: BookingStatus.CONFIRMED },
+        data: { status: BookingStatus.CANCELLED, cancelledAt: now },
+      });
+      if (count === 0) throw bookingAlreadyCancelled();
+
+      const event = await tx.event.update({
+        where: { id: booking.eventId },
+        data: { availableSeats: { increment: booking.tickets } },
+      });
+      return toBookingResponse(
+        { ...booking, status: BookingStatus.CANCELLED, cancelledAt: now, event },
+        now,
+      );
+    });
+  }
+
   async listForUser(
     userId: string,
     pagination: PaginationQueryDto,
@@ -96,4 +146,11 @@ export class BookingsService {
       `Only ${event.availableSeats} seat(s) available, ${tickets} requested`,
     );
   }
+}
+
+function bookingAlreadyCancelled(): ConflictError {
+  return new ConflictError(
+    ErrorCode.BOOKING_ALREADY_CANCELLED,
+    'This booking has already been cancelled',
+  );
 }

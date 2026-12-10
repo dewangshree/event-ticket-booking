@@ -116,6 +116,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: verify
     timeout-minutes: 25
+    # The stack is defined at the repository root, not in backend/.
+    defaults:
+      run:
+        working-directory: .
     steps:
       - uses: actions/checkout@v4
 

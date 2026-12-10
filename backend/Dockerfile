@@ -34,7 +34,14 @@ FROM build AS migrate
 CMD ["npx", "prisma", "migrate", "deploy"]
 
 FROM build AS prune
-RUN npm prune --omit=dev
+# Keep production dependencies only. npm still installs @prisma/client's optional peers
+# (the Prisma CLI with its migration engines, and TypeScript), which the running API never
+# loads: the client runtime needs only Node built-ins plus the generated node_modules/.prisma.
+# Migrations run from the separate `migrate` stage, so these are removed here.
+RUN npm prune --omit=dev \
+  && rm -rf node_modules/prisma node_modules/typescript node_modules/effect \
+     node_modules/@prisma/config node_modules/@prisma/engines node_modules/@prisma/engines-version \
+     node_modules/@prisma/fetch-engine node_modules/@prisma/get-platform node_modules/@prisma/debug
 
 FROM base AS runtime
 ENV NODE_ENV=production \

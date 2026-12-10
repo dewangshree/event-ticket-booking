@@ -70,4 +70,28 @@ describe('AllExceptionsFilter', () => {
     expect(body().code).toBe(code);
     expect(body().message).not.toContain('db failure');
   });
+
+  it('honours client errors raised by Express middleware such as body-parser', () => {
+    const { host, status, body } = createHost();
+    const tooLarge = Object.assign(new Error('request entity too large'), {
+      status: 413,
+      expose: true,
+    });
+
+    filter.catch(tooLarge, host);
+
+    expect(status).toHaveBeenCalledWith(413);
+    expect(body()).toMatchObject({
+      code: 'PAYLOAD_TOO_LARGE',
+      message: 'request entity too large',
+    });
+  });
+
+  it('does not trust middleware errors that are not marked as exposable', () => {
+    const { host, status } = createHost();
+
+    filter.catch(Object.assign(new Error('internal'), { status: 400, expose: false }), host);
+
+    expect(status).toHaveBeenCalledWith(500);
+  });
 });

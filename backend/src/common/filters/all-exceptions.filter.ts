@@ -66,6 +66,14 @@ export class AllExceptionsFilter implements ExceptionFilter {
     if (exception instanceof Prisma.PrismaClientKnownRequestError) {
       return this.fromPrismaError(exception);
     }
+    if (isExposedClientError(exception)) {
+      // e.g. body-parser: payload too large, malformed JSON
+      return {
+        statusCode: exception.status,
+        code: CODE_BY_STATUS[exception.status] ?? ErrorCode.VALIDATION_FAILED,
+        message: exception.message,
+      };
+    }
     return internalError();
   }
 
@@ -113,6 +121,15 @@ export class AllExceptionsFilter implements ExceptionFilter {
         return internalError();
     }
   }
+}
+
+/** Errors created with `http-errors` (used by Express middleware) that are safe to expose. */
+function isExposedClientError(
+  error: unknown,
+): error is { status: number; message: string; expose: true } {
+  if (typeof error !== 'object' || error === null) return false;
+  const { status, expose } = error as { status?: unknown; expose?: unknown };
+  return expose === true && typeof status === 'number' && status >= 400 && status < 500;
 }
 
 function internalError(): ErrorShape {

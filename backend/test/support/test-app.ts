@@ -17,7 +17,8 @@ export async function createTestApp(
   customise: (builder: TestingModuleBuilder) => TestingModuleBuilder = (builder) => builder,
 ): Promise<TestContext> {
   const moduleRef = await customise(Test.createTestingModule({ imports: [AppModule] })).compile();
-  const app = configureApp(moduleRef.createNestApplication());
+  // Logging is silenced: some tests deliberately provoke 4xx/5xx responses.
+  const app = configureApp(moduleRef.createNestApplication({ logger: false }));
   await app.init();
   return { app, prisma: app.get(PrismaService) };
 }

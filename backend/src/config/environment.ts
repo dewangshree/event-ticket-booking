@@ -18,6 +18,12 @@ export interface Environment {
   AUTH_THROTTLE_LIMIT: number;
   AUTH_THROTTLE_TTL_MS: number;
   LOG_LEVEL: (typeof LOG_LEVELS)[number];
+  /**
+   * Number of reverse proxies in front of the API (1 behind Nginx), or false when exposed
+   * directly. Express then takes the client IP from that many right-most X-Forwarded-For
+   * entries, so values a client writes further left are never trusted.
+   */
+  TRUST_PROXY: false | number;
 }
 
 const MIN_JWT_SECRET_LENGTH = 32;
@@ -50,6 +56,15 @@ export function validateEnvironment(raw: Record<string, unknown>): Environment {
     return fallback;
   };
 
+  const trustProxy = (): false | number => {
+    const value = text('TRUST_PROXY', 'false');
+    if (value === 'false' || value === '0') return false;
+    const hops = Number(value);
+    if (Number.isInteger(hops) && hops > 0) return hops;
+    errors.push('TRUST_PROXY must be false or a positive number of proxy hops');
+    return false;
+  };
+
   const jwtSecret = text('JWT_SECRET');
   if (jwtSecret && jwtSecret.length < MIN_JWT_SECRET_LENGTH) {
     errors.push(`JWT_SECRET must be at least ${MIN_JWT_SECRET_LENGTH} characters long`);
@@ -69,6 +84,7 @@ export function validateEnvironment(raw: Record<string, unknown>): Environment {
     AUTH_THROTTLE_LIMIT: integer('AUTH_THROTTLE_LIMIT', 10),
     AUTH_THROTTLE_TTL_MS: integer('AUTH_THROTTLE_TTL_MS', 60_000),
     LOG_LEVEL: oneOf('LOG_LEVEL', LOG_LEVELS, 'log'),
+    TRUST_PROXY: trustProxy(),
   };
 
   if (errors.length > 0) {

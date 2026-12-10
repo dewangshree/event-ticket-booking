@@ -18,6 +18,7 @@ export function configureApp(app: INestApplication): INestApplication {
   const config = app.get<ConfigService<Environment, true>>(ConfigService);
 
   expressApp.disable('x-powered-by');
+  expressApp.set('trust proxy', config.get('TRUST_PROXY', { infer: true }));
   expressApp.useBodyParser('json', { limit: MAX_JSON_BODY });
   app.use(helmet());
   app.enableCors({

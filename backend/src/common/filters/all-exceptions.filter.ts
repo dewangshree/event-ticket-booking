@@ -48,7 +48,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const shape = this.toErrorShape(exception);
     if (shape.statusCode >= 500) {
       this.logger.error(
-        `${request.method} ${request.originalUrl} failed`,
+        `${request.method} ${request.originalUrl.split('?')[0]} failed (request ${(request as Request & { id?: string }).id ?? 'n/a'})`,
         exception instanceof Error ? exception.stack : String(exception),
       );
     }

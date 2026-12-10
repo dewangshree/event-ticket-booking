@@ -1,9 +1,10 @@
 import { Injectable, Logger, NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
 import { AuthenticatedRequest } from '../../auth/decorators/current-user.decorator';
+import { RequestWithId } from './request-id.middleware';
 
 /**
- * One structured line per request: method, path (no query string), status, duration and
+ * One structured line per request: request id, method, path (no query string), status, duration and
  * the authenticated user id. Bodies and headers are never logged (they carry secrets).
  */
 @Injectable()
@@ -15,6 +16,7 @@ export class RequestLoggingMiddleware implements NestMiddleware {
     response.on('finish', () => {
       const durationMs = Number(process.hrtime.bigint() - startedAt) / 1e6;
       const entry = {
+        requestId: (request as RequestWithId).id,
         method: request.method,
         path: request.originalUrl.split('?')[0],
         status: response.statusCode,

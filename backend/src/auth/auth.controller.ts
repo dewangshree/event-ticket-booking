@@ -1,10 +1,12 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { SkipThrottle, ThrottlerGuard } from '@nestjs/throttler';
 import {
   ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiOkResponse,
   ApiTags,
+  ApiTooManyRequestsResponse,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { UserResponseDto } from '../users/user-response.dto';
@@ -17,6 +19,8 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 
 @ApiTags('Auth')
+@ApiTooManyRequestsResponse({ description: 'TOO_MANY_REQUESTS (credential endpoints)' })
+@UseGuards(ThrottlerGuard)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
@@ -39,6 +43,7 @@ export class AuthController {
     return this.authService.login(dto);
   }
 
+  @SkipThrottle()
   @Get('me')
   @ApiBearerAuth()
   @ApiOkResponse({ type: UserResponseDto, description: 'The authenticated user' })

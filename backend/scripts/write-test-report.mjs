@@ -6,16 +6,21 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const backendDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const reportDir = resolve(backendDir, '..', 'reports', 'backend');
-const results = JSON.parse(readFileSync(resolve(reportDir, 'jest-results.json'), 'utf8'));
+const repoDir = resolve(backendDir, '..');
+const reportDir = resolve(repoDir, 'reports', 'backend');
+// Raw output stays in the git-ignored backend/reports/; the committed copy has local
+// absolute paths replaced by repository-relative ones.
+const rawResults = readFileSync(resolve(backendDir, 'reports', 'jest-results.raw.json'), 'utf8');
+const sanitised = rawResults.split(repoDir + '/').join('');
+const results = JSON.parse(sanitised);
 const coverage = JSON.parse(
   readFileSync(resolve(backendDir, 'coverage', 'coverage-summary.json'), 'utf8'),
 );
 
-const kindOf = (file) => (file.includes('/test/') ? 'Integration (HTTP + PostgreSQL)' : 'Unit');
+const kindOf = (file) => (file.includes('test/') ? 'Integration (HTTP + PostgreSQL)' : 'Unit');
 const rows = results.testResults
   .map((suite) => ({
-    file: relative(backendDir, suite.name),
+    file: suite.name.replace(/^backend\//, ''),
     kind: kindOf(suite.name),
     passed: suite.assertionResults.filter((t) => t.status === 'passed').length,
     failed: suite.assertionResults.filter((t) => t.status === 'failed').length,
@@ -64,5 +69,10 @@ ${rows.map((r) => `| \`${r.file}\` | ${r.kind} | ${r.passed} | ${r.failed} | ${r
 `;
 
 mkdirSync(reportDir, { recursive: true });
+writeFileSync(resolve(reportDir, 'jest-results.json'), JSON.stringify(results, null, 2));
+writeFileSync(
+  resolve(reportDir, 'coverage-summary.json'),
+  readFileSync(resolve(backendDir, 'coverage', 'coverage-summary.json'), 'utf8').split(repoDir + '/').join(''),
+);
 writeFileSync(resolve(reportDir, 'TEST_REPORT.md'), markdown);
 console.log(`Wrote ${relative(process.cwd(), resolve(reportDir, 'TEST_REPORT.md'))}`);

@@ -26,7 +26,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
-    "test:report": "jest --runInBand --coverage --json --outputFile=../reports/backend/jest-results.json && node scripts/write-test-report.mjs",
+    "test:report": "jest --runInBand --coverage --json --outputFile=reports/jest-results.raw.json && node scripts/write-test-report.mjs",
     "test:ci": "jest --runInBand --coverage --reporters=default --reporters=jest-junit"
   },
   "dependencies": {

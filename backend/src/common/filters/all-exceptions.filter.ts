@@ -111,6 +111,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
           code: ErrorCode.CONFLICT,
           message: 'A record with the same unique value already exists',
         };
+      case 'P2024': // timed out waiting for a pooled connection
+      case 'P2028': // interactive transaction could not start/finish in time
+        return {
+          statusCode: HttpStatus.SERVICE_UNAVAILABLE,
+          code: ErrorCode.SERVICE_UNAVAILABLE,
+          message: 'The service is busy, please retry shortly',
+        };
       case 'P2025':
         return {
           statusCode: HttpStatus.NOT_FOUND,

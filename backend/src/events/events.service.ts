@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
+import { BookingStatus, Prisma } from '@prisma/client';
 import { ConflictError, ValidationError } from '../common/errors/app.exception';
 import { ErrorCode } from '../common/errors/error-code';
 import { Page, PaginationQueryDto, toPage, toSkipTake } from '../common/pagination/pagination';
@@ -7,7 +7,7 @@ import { Clock } from '../common/time/clock';
 import { PrismaService } from '../database/prisma.service';
 import { CreateEventDto } from './dto/create-event.dto';
 import { EventResponseDto } from './dto/event-response.dto';
-import { closedEventReason } from './event-availability';
+import { closedEventReason, eventNotFound } from './event-availability';
 import { toEventResponse } from './event.mapper';
 import { buildEventSearchWhere } from './event-search';
 import { SearchEventsQueryDto } from './dto/search-events-query.dto';
@@ -96,6 +96,34 @@ export class EventsService {
     });
     if (!event) throw await this.explainUnavailable(id, now);
     return toEventResponse(event, now);
+  }
+
+  /**
+   * Logical deletion: the row stays so bookings keep a valid foreign key and history.
+   * Refused while confirmed bookings exist (customers would silently lose tickets).
+   *
+   * Race-free with booking: the first statement row-locks the event. A concurrent
+   * booking either committed before (and is counted here, so deletion is refused) or
+   * waits for this transaction and then sees `deleted_at` set (and gets 404).
+   */
+  async remove(id: string): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      const [deleted] = await tx.event.updateManyAndReturn({
+        where: { id, deletedAt: null },
+        data: { deletedAt: this.clock.now() },
+      });
+      if (!deleted) throw eventNotFound();
+
+      const activeBookings = await tx.booking.count({
+        where: { eventId: id, status: BookingStatus.CONFIRMED },
+      });
+      if (activeBookings > 0) {
+        throw new ConflictError(
+          ErrorCode.EVENT_HAS_ACTIVE_BOOKINGS,
+          `The event has ${activeBookings} confirmed booking(s) and cannot be deleted`,
+        );
+      }
+    });
   }
 
   listUpcoming(pagination: PaginationQueryDto): Promise<Page<EventResponseDto>> {

@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
@@ -15,6 +16,7 @@ import {
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiForbiddenResponse,
+  ApiNoContentResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiTags,
@@ -84,5 +86,16 @@ export class EventsController {
     @Body() dto: AddSeatsDto,
   ): Promise<EventResponseDto> {
     return this.eventsService.addSeats(id, dto.seats);
+  }
+
+  @Delete(':id')
+  @Roles(Role.ADMIN)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiNoContentResponse({ description: 'Event deleted (logically; booking history is kept)' })
+  @ApiForbiddenResponse({ description: 'FORBIDDEN (admin only)' })
+  @ApiNotFoundResponse({ description: 'EVENT_NOT_FOUND' })
+  @ApiConflictResponse({ description: 'EVENT_HAS_ACTIVE_BOOKINGS' })
+  remove(@Param('id', ParseUUIDPipe) id: string): Promise<void> {
+    return this.eventsService.remove(id);
   }
 }

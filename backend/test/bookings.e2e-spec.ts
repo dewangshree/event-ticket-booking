@@ -4,6 +4,7 @@ import { Clock } from '../src/common/time/clock';
 import { resetDatabase } from './support/database';
 import { createEvent, daysFromNow } from './support/events';
 import { MutableClock } from './support/mutable-clock';
+import { failInsideTransaction } from './support/transactions';
 import { createTestApp, TestContext } from './support/test-app';
 import { Actor, createActor } from './support/users';
 
@@ -263,36 +264,3 @@ describe('Bookings API', () => {
     });
   });
 });
-
-/**
- * Makes one Prisma model method fail inside the next interactive transaction, to prove
- * that earlier writes in the same transaction are rolled back.
- */
-function failInsideTransaction(ctx: TestContext, model: 'booking' | 'event', method: string) {
-  const original = ctx.prisma.$transaction.bind(ctx.prisma) as (
-    fn: (tx: Prisma.TransactionClient) => Promise<unknown>,
-    options?: unknown,
-  ) => Promise<unknown>;
-
-  jest.spyOn(ctx.prisma, '$transaction').mockImplementation(((
-    fn: (tx: Prisma.TransactionClient) => Promise<unknown>,
-    options?: unknown,
-  ) =>
-    original((tx) => {
-      const sabotaged = new Proxy(tx, {
-        get(target, property, receiver) {
-          const value: unknown = Reflect.get(target, property, receiver);
-          if (property !== model) return value;
-          return new Proxy(value as object, {
-            get(delegate, name, delegateReceiver) {
-              if (name === method) {
-                return () => Promise.reject(new Error(`Simulated failure in ${model}.${method}`));
-              }
-              return Reflect.get(delegate, name, delegateReceiver);
-            },
-          });
-        },
-      });
-      return fn(sabotaged);
-    }, options)) as never);
-}

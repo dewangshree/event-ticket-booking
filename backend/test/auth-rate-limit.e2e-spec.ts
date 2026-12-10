@@ -27,6 +27,16 @@ describe('Auth rate limiting', () => {
     expect(blocked.body.code).toBe('TOO_MANY_REQUESTS');
   });
 
+  it('ignores X-Forwarded-For when no proxy is trusted, so it cannot reset the limit', async () => {
+    const response = await request(ctx.app.getHttpServer())
+      .post('/api/auth/login')
+      .set('X-Forwarded-For', '192.0.2.123')
+      .send({ email: 'brute@example.com', password: 'Guess1234' })
+      .expect(429);
+
+    expect(response.body.code).toBe('TOO_MANY_REQUESTS');
+  });
+
   it('does not throttle the health endpoint', async () => {
     for (let i = 0; i < 5; i += 1) {
       await request(ctx.app.getHttpServer()).get('/api/health').expect(200);

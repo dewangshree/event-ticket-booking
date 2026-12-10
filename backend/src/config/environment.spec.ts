@@ -20,7 +20,21 @@ describe('validateEnvironment', () => {
       AUTH_THROTTLE_LIMIT: 10,
       AUTH_THROTTLE_TTL_MS: 60000,
       LOG_LEVEL: 'log',
+      TRUST_PROXY: false,
     });
+  });
+
+  it.each([
+    ['1', 1],
+    ['2', 2],
+    ['false', false],
+    ['0', false],
+  ])('parses TRUST_PROXY=%s as %p (number of trusted proxy hops)', (value, expected) => {
+    expect(validateEnvironment({ ...validRaw, TRUST_PROXY: value }).TRUST_PROXY).toBe(expected);
+  });
+
+  it('rejects TRUST_PROXY values that would trust arbitrary forwarding headers', () => {
+    expect(() => validateEnvironment({ ...validRaw, TRUST_PROXY: 'true' })).toThrow(/TRUST_PROXY/);
   });
 
   it('parses numbers and a comma-separated list of CORS origins', () => {

@@ -90,4 +90,31 @@ describe('HTTP hardening and API documentation', () => {
       expect(response.body).toMatchObject({ statusCode: 404, code: 'NOT_FOUND' });
     });
   });
+
+  describe('request correlation id', () => {
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+    it('assigns an X-Request-Id to every response', async () => {
+      const response = await http().get('/api/health');
+
+      expect(response.headers['x-request-id']).toMatch(uuidPattern);
+    });
+
+    it('keeps a well-formed id supplied by the reverse proxy', async () => {
+      const response = await http()
+        .get('/api/does-not-exist')
+        .set('X-Request-Id', '3f2a9c1be4d84b0f9a1e2c3d4b5a6f70');
+
+      expect(response.headers['x-request-id']).toBe('3f2a9c1be4d84b0f9a1e2c3d4b5a6f70');
+    });
+
+    it.each([
+      ['containing spaces', 'abc def'],
+      ['too long', 'a'.repeat(129)],
+    ])('replaces a supplied id %s (log-injection safety)', async (_case, value) => {
+      const response = await http().get('/api/health').set('X-Request-Id', value);
+
+      expect(response.headers['x-request-id']).toMatch(uuidPattern);
+    });
+  });
 });

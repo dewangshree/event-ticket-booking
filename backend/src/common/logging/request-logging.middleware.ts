@@ -21,10 +21,10 @@ export class RequestLoggingMiddleware implements NestMiddleware {
         durationMs: Math.round(durationMs * 10) / 10,
         userId: (request as AuthenticatedRequest).user?.id,
       };
-      const line = JSON.stringify(entry);
-      if (response.statusCode >= 500) this.logger.error(line);
-      else if (response.statusCode >= 400) this.logger.warn(line);
-      else this.logger.log(line);
+      // Passing the object (not a string) lets the JSON logger emit it as nested fields.
+      if (response.statusCode >= 500) this.logger.error(entry);
+      else if (response.statusCode >= 400) this.logger.warn(entry);
+      else this.logger.log(entry);
     });
     next();
   }

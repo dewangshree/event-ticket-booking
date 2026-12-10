@@ -1,29 +1,35 @@
-# Local stack: PostgreSQL + one-off migration job + API.
-#   cp .env.example .env   (optional: defaults below work for local use)
+# Local stack: Nginx (entry point) -> NestJS API -> PostgreSQL, plus a one-off migration job.
+#   cp .env.example .env        # optional: defaults below work for local use
 #   docker compose up --build
-# API: http://localhost:3000/api  ·  Swagger: http://localhost:3000/api/docs
+# API:     http://localhost:8088/api
+# Swagger: http://localhost:8088/api/docs
+# Seed development data (never runs in production):
+#   docker compose run --rm migrate npx prisma db seed
 name: event-ticket-booking
 
 x-database-url: &database-url postgresql://${POSTGRES_USER:-ticketing}:${POSTGRES_PASSWORD:-ticketing}@db:5432/${POSTGRES_DB:-ticketing}?schema=public
 
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-ticketing}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ticketing}
       POSTGRES_DB: ${POSTGRES_DB:-ticketing}
     ports:
-      # Host port 5433 by default so it does not clash with a locally installed PostgreSQL.
-      - "${POSTGRES_PORT:-5433}:5432"
+      # Loopback only, for running the test suite and inspecting data from the host.
+      # 5433 avoids clashing with a locally installed PostgreSQL on 5432.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      # Creates the isolated `ticketing_test` database on first start.
       - ./backend/docker/create-test-database.sql:/docker-entrypoint-initdb.d/10-create-test-database.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
 
   migrate:
     build:
@@ -40,6 +46,7 @@ services:
     build:
       context: ./backend
       target: runtime
+    init: true
     environment:
       NODE_ENV: production
       PORT: 3000
@@ -49,12 +56,33 @@ services:
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
       LOG_LEVEL: ${LOG_LEVEL:-log}
-    ports:
-      - "${API_PORT:-3000}:3000"
+      # Exactly one trusted hop: Nginx.
+      TRUST_PROXY: 1
+    # Not published on the host: reachable only through Nginx on the compose network.
+    expose:
+      - "3000"
     depends_on:
-      # The API only starts once the schema is fully migrated.
+      # The API starts only once the schema is fully migrated.
       migrate:
         condition: service_completed_successfully
+    stop_grace_period: 15s
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.28.3-alpine
+    ports:
+      - "${HTTP_PORT:-8088}:80"
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infrastructure/nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
     restart: unless-stopped
 
 volumes:

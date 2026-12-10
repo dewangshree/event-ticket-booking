@@ -2,13 +2,13 @@
   "numFailedTestSuites": 0,
   "numFailedTests": 0,
   "numPassedTestSuites": 21,
-  "numPassedTests": 189,
+  "numPassedTests": 191,
   "numPendingTestSuites": 0,
   "numPendingTests": 0,
   "numRuntimeErrorTestSuites": 0,
   "numTodoTests": 0,
   "numTotalTestSuites": 21,
-  "numTotalTests": 189,
+  "numTotalTests": 191,
   "openHandles": [],
   "snapshot": {
     "added": 0,
@@ -26,7 +26,7 @@
     "unmatched": 0,
     "updated": 0
   },
-  "startTime": 1796927188973,
+  "startTime": 1796927937371,
   "success": true,
   "testResults": [
     {
@@ -36,7 +36,7 @@
             "Events API",
             "POST /api/events"
           ],
-          "duration": 153,
+          "duration": 196,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -48,14 +48,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "lets an admin create an event and returns it",
-          "startAt": 1796927190838
+          "startAt": 1796927943905
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 79,
+          "duration": 63,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -67,14 +67,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "forbids customers from creating events",
-          "startAt": 1796927190992
+          "startAt": 1796927944102
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 47,
+          "duration": 57,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -86,14 +86,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "requires authentication",
-          "startAt": 1796927191071
+          "startAt": 1796927944165
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 49,
+          "duration": 66,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -105,14 +105,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects missing code with 400",
-          "startAt": 1796927191118
+          "startAt": 1796927944222
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 50,
+          "duration": 56,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -124,14 +124,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects code with spaces with 400",
-          "startAt": 1796927191167
+          "startAt": 1796927944288
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 46,
+          "duration": 52,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -143,14 +143,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects missing name with 400",
-          "startAt": 1796927191217
+          "startAt": 1796927944344
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 44,
+          "duration": 48,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -162,14 +162,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects missing venue with 400",
-          "startAt": 1796927191264
+          "startAt": 1796927944396
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 48,
+          "duration": 56,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -181,14 +181,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects unknown category with 400",
-          "startAt": 1796927191308
+          "startAt": 1796927944444
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 47,
+          "duration": 53,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -200,14 +200,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects invalid date with 400",
-          "startAt": 1796927191356
+          "startAt": 1796927944500
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 46,
+          "duration": 62,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -219,14 +219,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects date in the past with 400",
-          "startAt": 1796927191403
+          "startAt": 1796927944554
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 48,
+          "duration": 59,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -238,14 +238,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects negative price with 400",
-          "startAt": 1796927191449
+          "startAt": 1796927944617
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 48,
+          "duration": 46,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -257,14 +257,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects price with more than 2 decimals with 400",
-          "startAt": 1796927191497
+          "startAt": 1796927944676
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 47,
+          "duration": 45,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -276,14 +276,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects price as text with 400",
-          "startAt": 1796927191545
+          "startAt": 1796927944723
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 48,
+          "duration": 49,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -295,14 +295,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects negative seats with 400",
-          "startAt": 1796927191592
+          "startAt": 1796927944768
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 45,
+          "duration": 63,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -314,14 +314,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects fractional seats with 400",
-          "startAt": 1796927191640
+          "startAt": 1796927944817
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 45,
+          "duration": 155,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -333,14 +333,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects unexpected property with 400",
-          "startAt": 1796927191686
+          "startAt": 1796927944880
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 46,
+          "duration": 72,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -352,14 +352,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "accepts a free event with zero seats initially",
-          "startAt": 1796927191731
+          "startAt": 1796927945036
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 97,
+          "duration": 164,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -371,14 +371,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a duplicate event code (case-insensitive) with 409 EVENT_CODE_TAKEN",
-          "startAt": 1796927191777
+          "startAt": 1796927945109
         },
         {
           "ancestorTitles": [
             "Events API",
             "POST /api/events"
           ],
-          "duration": 83,
+          "duration": 242,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -390,14 +390,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "lets exactly one of several concurrent creations with the same code succeed",
-          "startAt": 1796927191874
+          "startAt": 1796927945273
         },
         {
           "ancestorTitles": [
             "Events API",
             "GET /api/events"
           ],
-          "duration": 65,
+          "duration": 91,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -409,14 +409,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "lists only upcoming events, soonest first, including sold-out ones",
-          "startAt": 1796927191957
+          "startAt": 1796927945516
         },
         {
           "ancestorTitles": [
             "Events API",
             "GET /api/events"
           ],
-          "duration": 56,
+          "duration": 99,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -428,14 +428,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "excludes deleted events",
-          "startAt": 1796927192022
+          "startAt": 1796927945608
         },
         {
           "ancestorTitles": [
             "Events API",
             "GET /api/events"
           ],
-          "duration": 65,
+          "duration": 74,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -447,14 +447,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "supports pagination",
-          "startAt": 1796927192078
+          "startAt": 1796927945707
         },
         {
           "ancestorTitles": [
             "Events API",
             "GET /api/events"
           ],
-          "duration": 48,
+          "duration": 49,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -466,14 +466,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects invalid pagination ?page=0",
-          "startAt": 1796927192143
+          "startAt": 1796927945781
         },
         {
           "ancestorTitles": [
             "Events API",
             "GET /api/events"
           ],
-          "duration": 47,
+          "duration": 40,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -485,14 +485,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects invalid pagination ?pageSize=101",
-          "startAt": 1796927192191
+          "startAt": 1796927945830
         },
         {
           "ancestorTitles": [
             "Events API",
             "GET /api/events"
           ],
-          "duration": 43,
+          "duration": 46,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -504,14 +504,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects invalid pagination ?page=abc",
-          "startAt": 1796927192239
+          "startAt": 1796927945870
         },
         {
           "ancestorTitles": [
             "Events API",
             "GET /api/events"
           ],
-          "duration": 47,
+          "duration": 40,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -523,13 +523,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "requires authentication",
-          "startAt": 1796927192282
+          "startAt": 1796927945916
         }
       ],
-      "endTime": 1796927192339,
+      "endTime": 1796927945964,
       "message": "",
       "name": "backend/test/events.e2e-spec.ts",
-      "startTime": 1796927189082,
+      "startTime": 1796927937510,
       "status": "passed",
       "summary": ""
     },
@@ -540,7 +540,7 @@
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 86,
+          "duration": 153,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -552,7 +552,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "books tickets, records the booking and decreases available seats",
-          "startAt": 1796927192914
+          "startAt": 1796927947853
         },
         {
           "ancestorTitles": [
@@ -571,14 +571,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "computes the total with exact decimal arithmetic",
-          "startAt": 1796927193001
+          "startAt": 1796927948007
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 50,
+          "duration": 51,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -590,14 +590,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "takes the price from the event, never from the client",
-          "startAt": 1796927193060
+          "startAt": 1796927948065
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 62,
+          "duration": 57,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -609,14 +609,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "keeps the booked price when the event price later changes",
-          "startAt": 1796927193110
+          "startAt": 1796927948116
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 69,
+          "duration": 71,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -628,14 +628,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "allows booking every remaining seat, after which the event is sold out",
-          "startAt": 1796927193172
+          "startAt": 1796927948173
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 55,
+          "duration": 79,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -647,14 +647,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects more tickets than available seats and leaves inventory unchanged",
-          "startAt": 1796927193241
+          "startAt": 1796927948245
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 55,
+          "duration": 74,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -666,14 +666,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects zero tickets with 400 and leaves inventory unchanged",
-          "startAt": 1796927193296
+          "startAt": 1796927948324
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 56,
+          "duration": 66,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -685,14 +685,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects negative tickets with 400 and leaves inventory unchanged",
-          "startAt": 1796927193351
+          "startAt": 1796927948398
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 50,
+          "duration": 74,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -704,14 +704,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects fractional tickets with 400 and leaves inventory unchanged",
-          "startAt": 1796927193407
+          "startAt": 1796927948465
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 50,
+          "duration": 80,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -723,14 +723,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects tickets as a string with 400 and leaves inventory unchanged",
-          "startAt": 1796927193457
+          "startAt": 1796927948540
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 50,
+          "duration": 91,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -742,14 +742,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects null tickets with 400 and leaves inventory unchanged",
-          "startAt": 1796927193507
+          "startAt": 1796927948620
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 46,
+          "duration": 81,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -761,14 +761,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a missing ticket count with 400 and leaves inventory unchanged",
-          "startAt": 1796927193558
+          "startAt": 1796927948711
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 53,
+          "duration": 92,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -780,14 +780,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects booking an event that has already happened",
-          "startAt": 1796927193604
+          "startAt": 1796927948795
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 65,
+          "duration": 124,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -799,14 +799,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "accepts a booking up to the last millisecond before the start, not at the start",
-          "startAt": 1796927193657
+          "startAt": 1796927948887
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 62,
+          "duration": 123,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -818,14 +818,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns 404 EVENT_NOT_FOUND for unknown or deleted events",
-          "startAt": 1796927193722
+          "startAt": 1796927949013
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 44,
+          "duration": 66,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -837,14 +837,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "requires authentication",
-          "startAt": 1796927193784
+          "startAt": 1796927949136
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "POST /api/events/:id/book"
           ],
-          "duration": 82,
+          "duration": 112,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -856,14 +856,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rolls back the seat deduction when saving the booking fails",
-          "startAt": 1796927193829
+          "startAt": 1796927949202
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "GET /api/bookings/me"
           ],
-          "duration": 85,
+          "duration": 145,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -875,14 +875,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns only the caller’s bookings, newest first, including cancelled ones",
-          "startAt": 1796927193911
+          "startAt": 1796927949314
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "GET /api/bookings/me"
           ],
-          "duration": 56,
+          "duration": 75,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -894,14 +894,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "marks bookings for events that have started as not cancellable",
-          "startAt": 1796927193997
+          "startAt": 1796927949459
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "GET /api/bookings/me"
           ],
-          "duration": 50,
+          "duration": 54,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -913,14 +913,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns an empty list for a user without bookings",
-          "startAt": 1796927194053
+          "startAt": 1796927949535
         },
         {
           "ancestorTitles": [
             "Bookings API",
             "GET /api/bookings/me"
           ],
-          "duration": 40,
+          "duration": 53,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -932,13 +932,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "requires authentication",
-          "startAt": 1796927194103
+          "startAt": 1796927949589
         }
       ],
-      "endTime": 1796927194147,
+      "endTime": 1796927949648,
       "message": "",
       "name": "backend/test/bookings.e2e-spec.ts",
-      "startTime": 1796927192396,
+      "startTime": 1796927946019,
       "status": "passed",
       "summary": ""
     },
@@ -948,7 +948,7 @@
           "ancestorTitles": [
             "Auth rate limiting"
           ],
-          "duration": 1109,
+          "duration": 1757,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -960,13 +960,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "answers 429 TOO_MANY_REQUESTS once a client exceeds the login attempt limit",
-          "startAt": 1796927194680
+          "startAt": 1796927950358
         },
         {
           "ancestorTitles": [
             "Auth rate limiting"
           ],
-          "duration": 18,
+          "duration": 32,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -978,13 +978,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "does not throttle the health endpoint",
-          "startAt": 1796927195789
+          "startAt": 1796927952116
         }
       ],
-      "endTime": 1796927195810,
+      "endTime": 1796927952153,
       "message": "",
       "name": "backend/test/auth-rate-limit.e2e-spec.ts",
-      "startTime": 1796927194196,
+      "startTime": 1796927949726,
       "status": "passed",
       "summary": ""
     },
@@ -994,7 +994,7 @@
           "ancestorTitles": [
             "Concurrency (real PostgreSQL)"
           ],
-          "duration": 107,
+          "duration": 240,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1006,13 +1006,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "never oversells: 20 simultaneous single-ticket bookings for 5 seats",
-          "startAt": 1796927196538
+          "startAt": 1796927953083
         },
         {
           "ancestorTitles": [
             "Concurrency (real PostgreSQL)"
           ],
-          "duration": 59,
+          "duration": 297,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1024,13 +1024,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "never oversells with multi-ticket requests that cannot all fit",
-          "startAt": 1796927196646
+          "startAt": 1796927953324
         },
         {
           "ancestorTitles": [
             "Concurrency (real PostgreSQL)"
           ],
-          "duration": 63,
+          "duration": 224,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1042,13 +1042,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "restores seats exactly once when the same booking is cancelled 10 times at once",
-          "startAt": 1796927196706
+          "startAt": 1796927953621
         },
         {
           "ancestorTitles": [
             "Concurrency (real PostgreSQL)"
           ],
-          "duration": 85,
+          "duration": 157,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1060,13 +1060,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "does not lose updates when admins add seats concurrently",
-          "startAt": 1796927196769
+          "startAt": 1796927953845
         },
         {
           "ancestorTitles": [
             "Concurrency (real PostgreSQL)"
           ],
-          "duration": 167,
+          "duration": 347,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1078,13 +1078,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "keeps seats + confirmed tickets constant under mixed bookings, cancellations and additions",
-          "startAt": 1796927196854
+          "startAt": 1796927954002
         },
         {
           "ancestorTitles": [
             "Concurrency (real PostgreSQL)"
           ],
-          "duration": 188,
+          "duration": 242,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1096,447 +1096,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "never lets a booking and a deletion of the same event both succeed",
-          "startAt": 1796927197021
+          "startAt": 1796927954350
         }
       ],
-      "endTime": 1796927197216,
+      "endTime": 1796927954599,
       "message": "",
       "name": "backend/test/concurrency.e2e-spec.ts",
-      "startTime": 1796927195856,
-      "status": "passed",
-      "summary": ""
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 72,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id lets an admin update event details",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "lets an admin update event details",
-          "startAt": 1796927197678
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 55,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id allows a partial update and keeps the event code when it is resubmitted unchanged",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "allows a partial update and keeps the event code when it is resubmitted unchanged",
-          "startAt": 1796927197750
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 74,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id rejects taking another event’s code with 409 EVENT_CODE_TAKEN",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects taking another event’s code with 409 EVENT_CODE_TAKEN",
-          "startAt": 1796927197805
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 65,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id keeps the price already paid on existing bookings when the ticket price changes",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "keeps the price already paid on existing bookings when the ticket price changes",
-          "startAt": 1796927197879
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 52,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id does not allow overwriting seat availability (use add-seats instead)",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "does not allow overwriting seat availability (use add-seats instead)",
-          "startAt": 1796927197945
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 71,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id rejects an empty body with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects an empty body with 400",
-          "startAt": 1796927197998
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 45,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id rejects a start time in the past with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a start time in the past with 400",
-          "startAt": 1796927198069
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 47,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id rejects a negative price with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a negative price with 400",
-          "startAt": 1796927198114
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 47,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id rejects an unknown category with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects an unknown category with 400",
-          "startAt": 1796927198161
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 50,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id refuses to modify an event that has already started (409 EVENT_ALREADY_STARTED)",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "refuses to modify an event that has already started (409 EVENT_ALREADY_STARTED)",
-          "startAt": 1796927198209
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 60,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id returns 404 EVENT_NOT_FOUND for unknown and deleted events",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "returns 404 EVENT_NOT_FOUND for unknown and deleted events",
-          "startAt": 1796927198260
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 43,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id rejects a malformed event id with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 0,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a malformed event id with 400",
-          "startAt": 1796927198321
-        },
-        {
-          "ancestorTitles": [
-            "PUT /api/events/:id"
-          ],
-          "duration": 45,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "PUT /api/events/:id forbids customers from updating events",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "forbids customers from updating events",
-          "startAt": 1796927198365
-        }
-      ],
-      "endTime": 1796927198414,
-      "message": "",
-      "name": "backend/test/events-update.e2e-spec.ts",
-      "startTime": 1796927197262,
-      "status": "passed",
-      "summary": ""
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 104,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel cancels the booking and returns its tickets to the event",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "cancels the booking and returns its tickets to the event",
-          "startAt": 1796927198862
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 80,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel keeps the booking record and its price history instead of deleting it",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "keeps the booking record and its price history instead of deleting it",
-          "startAt": 1796927198967
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 88,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel rejects a second cancellation without touching inventory again",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a second cancellation without touching inventory again",
-          "startAt": 1796927199047
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 75,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel only lets the booking owner cancel (rejects another customer with 403)",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "only lets the booking owner cancel (rejects another customer with 403)",
-          "startAt": 1796927199135
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 83,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel only lets the booking owner cancel (rejects an admin with 403)",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "only lets the booking owner cancel (rejects an admin with 403)",
-          "startAt": 1796927199210
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 85,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel rejects cancellation once the event has started, leaving inventory unchanged",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects cancellation once the event has started, leaving inventory unchanged",
-          "startAt": 1796927199294
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 82,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel allows cancellation up to the last millisecond before the start",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 0,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "allows cancellation up to the last millisecond before the start",
-          "startAt": 1796927199379
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 67,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel returns 404 BOOKING_NOT_FOUND for an unknown booking and 400 for a malformed id",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "returns 404 BOOKING_NOT_FOUND for an unknown booking and 400 for a malformed id",
-          "startAt": 1796927199461
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 73,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel requires authentication",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 0,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "requires authentication",
-          "startAt": 1796927199528
-        },
-        {
-          "ancestorTitles": [
-            "POST /api/bookings/:id/cancel"
-          ],
-          "duration": 104,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "POST /api/bookings/:id/cancel rolls back the status change when restoring seats fails",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rolls back the status change when restoring seats fails",
-          "startAt": 1796927199602
-        }
-      ],
-      "endTime": 1796927199710,
-      "message": "",
-      "name": "backend/test/cancellations.e2e-spec.ts",
-      "startTime": 1796927198457,
+      "startTime": 1796927952284,
       "status": "passed",
       "summary": ""
     },
@@ -1546,7 +1112,7 @@
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 69,
+          "duration": 157,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1558,13 +1124,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "increases available seats and returns the updated event",
-          "startAt": 1796927200268
+          "startAt": 1796927955706
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 69,
+          "duration": 176,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1576,13 +1142,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "re-opens a sold-out event for booking",
-          "startAt": 1796927200337
+          "startAt": 1796927955864
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 56,
+          "duration": 87,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1594,13 +1160,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "does not alter existing bookings",
-          "startAt": 1796927200407
+          "startAt": 1796927956041
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 46,
+          "duration": 182,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1612,13 +1178,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "forbids customers from adding seats",
-          "startAt": 1796927200463
+          "startAt": 1796927956128
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 45,
+          "duration": 57,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1630,13 +1196,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "requires authentication",
-          "startAt": 1796927200509
+          "startAt": 1796927956310
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 50,
+          "duration": 124,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1648,13 +1214,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects zero with 400 and leaves seats unchanged",
-          "startAt": 1796927200554
+          "startAt": 1796927956368
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 49,
+          "duration": 94,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1666,13 +1232,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a negative number with 400 and leaves seats unchanged",
-          "startAt": 1796927200604
+          "startAt": 1796927956492
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 49,
+          "duration": 80,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1684,13 +1250,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a decimal with 400 and leaves seats unchanged",
-          "startAt": 1796927200653
+          "startAt": 1796927956586
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 49,
+          "duration": 167,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1702,13 +1268,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a string with 400 and leaves seats unchanged",
-          "startAt": 1796927200702
+          "startAt": 1796927956667
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 49,
+          "duration": 68,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1720,13 +1286,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a missing value with 400 and leaves seats unchanged",
-          "startAt": 1796927200752
+          "startAt": 1796927956835
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 48,
+          "duration": 94,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1738,13 +1304,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects an unexpected property with 400 and leaves seats unchanged",
-          "startAt": 1796927200802
+          "startAt": 1796927956903
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 57,
+          "duration": 159,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1756,13 +1322,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns 404 EVENT_NOT_FOUND for unknown or deleted events",
-          "startAt": 1796927200850
+          "startAt": 1796927956997
         },
         {
           "ancestorTitles": [
             "POST /api/events/:id/add-seats"
           ],
-          "duration": 51,
+          "duration": 98,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1774,13 +1340,447 @@
           "retryReasons": [],
           "status": "passed",
           "title": "refuses to add seats to an event that has already started",
-          "startAt": 1796927200907
+          "startAt": 1796927957156
         }
       ],
-      "endTime": 1796927200962,
+      "endTime": 1796927957261,
       "message": "",
       "name": "backend/test/events-seats.e2e-spec.ts",
-      "startTime": 1796927199792,
+      "startTime": 1796927954661,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 314,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel cancels the booking and returns its tickets to the event",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "cancels the booking and returns its tickets to the event",
+          "startAt": 1796927958676
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 316,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel keeps the booking record and its price history instead of deleting it",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "keeps the booking record and its price history instead of deleting it",
+          "startAt": 1796927958991
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 149,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel rejects a second cancellation without touching inventory again",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a second cancellation without touching inventory again",
+          "startAt": 1796927959307
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 171,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel only lets the booking owner cancel (rejects another customer with 403)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "only lets the booking owner cancel (rejects another customer with 403)",
+          "startAt": 1796927959456
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 169,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel only lets the booking owner cancel (rejects an admin with 403)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "only lets the booking owner cancel (rejects an admin with 403)",
+          "startAt": 1796927959627
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 169,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel rejects cancellation once the event has started, leaving inventory unchanged",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects cancellation once the event has started, leaving inventory unchanged",
+          "startAt": 1796927959796
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 252,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel allows cancellation up to the last millisecond before the start",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "allows cancellation up to the last millisecond before the start",
+          "startAt": 1796927959965
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 104,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel returns 404 BOOKING_NOT_FOUND for an unknown booking and 400 for a malformed id",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "returns 404 BOOKING_NOT_FOUND for an unknown booking and 400 for a malformed id",
+          "startAt": 1796927960217
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 111,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel requires authentication",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "requires authentication",
+          "startAt": 1796927960321
+        },
+        {
+          "ancestorTitles": [
+            "POST /api/bookings/:id/cancel"
+          ],
+          "duration": 150,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "POST /api/bookings/:id/cancel rolls back the status change when restoring seats fails",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rolls back the status change when restoring seats fails",
+          "startAt": 1796927960432
+        }
+      ],
+      "endTime": 1796927960586,
+      "message": "",
+      "name": "backend/test/cancellations.e2e-spec.ts",
+      "startTime": 1796927957335,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 259,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id lets an admin update event details",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "lets an admin update event details",
+          "startAt": 1796927961857
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 81,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id allows a partial update and keeps the event code when it is resubmitted unchanged",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "allows a partial update and keeps the event code when it is resubmitted unchanged",
+          "startAt": 1796927962117
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 96,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id rejects taking another event’s code with 409 EVENT_CODE_TAKEN",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects taking another event’s code with 409 EVENT_CODE_TAKEN",
+          "startAt": 1796927962199
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 62,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id keeps the price already paid on existing bookings when the ticket price changes",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "keeps the price already paid on existing bookings when the ticket price changes",
+          "startAt": 1796927962295
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 59,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id does not allow overwriting seat availability (use add-seats instead)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "does not allow overwriting seat availability (use add-seats instead)",
+          "startAt": 1796927962357
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 110,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id rejects an empty body with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects an empty body with 400",
+          "startAt": 1796927962416
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 63,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id rejects a start time in the past with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a start time in the past with 400",
+          "startAt": 1796927962526
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 66,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id rejects a negative price with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a negative price with 400",
+          "startAt": 1796927962589
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 65,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id rejects an unknown category with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects an unknown category with 400",
+          "startAt": 1796927962655
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 74,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id refuses to modify an event that has already started (409 EVENT_ALREADY_STARTED)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "refuses to modify an event that has already started (409 EVENT_ALREADY_STARTED)",
+          "startAt": 1796927962720
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 95,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id returns 404 EVENT_NOT_FOUND for unknown and deleted events",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "returns 404 EVENT_NOT_FOUND for unknown and deleted events",
+          "startAt": 1796927962794
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 78,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id rejects a malformed event id with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a malformed event id with 400",
+          "startAt": 1796927962890
+        },
+        {
+          "ancestorTitles": [
+            "PUT /api/events/:id"
+          ],
+          "duration": 101,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "PUT /api/events/:id forbids customers from updating events",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "forbids customers from updating events",
+          "startAt": 1796927962968
+        }
+      ],
+      "endTime": 1796927963074,
+      "message": "",
+      "name": "backend/test/events-update.e2e-spec.ts",
+      "startTime": 1796927960711,
       "status": "passed",
       "summary": ""
     },
@@ -1791,7 +1791,7 @@
             "Authentication",
             "POST /api/auth/login"
           ],
-          "duration": 48,
+          "duration": 82,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1803,14 +1803,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns a signed JWT and safe user details for valid credentials",
-          "startAt": 1796927201430
+          "startAt": 1796927963949
         },
         {
           "ancestorTitles": [
             "Authentication",
             "POST /api/auth/login"
           ],
-          "duration": 28,
+          "duration": 145,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1822,14 +1822,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "accepts the email in any letter case",
-          "startAt": 1796927201478
+          "startAt": 1796927964031
         },
         {
           "ancestorTitles": [
             "Authentication",
             "POST /api/auth/login"
           ],
-          "duration": 380,
+          "duration": 586,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1841,14 +1841,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a wrong password and an unknown email with the same generic 401",
-          "startAt": 1796927201507
+          "startAt": 1796927964176
         },
         {
           "ancestorTitles": [
             "Authentication",
             "POST /api/auth/login"
           ],
-          "duration": 20,
+          "duration": 21,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1860,14 +1860,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a malformed login request with 400",
-          "startAt": 1796927201888
+          "startAt": 1796927964763
         },
         {
           "ancestorTitles": [
             "Authentication",
             "protected endpoints (GET /api/auth/me)"
           ],
-          "duration": 34,
+          "duration": 33,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1879,14 +1879,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns the current user for a valid token",
-          "startAt": 1796927201908
+          "startAt": 1796927964784
         },
         {
           "ancestorTitles": [
             "Authentication",
             "protected endpoints (GET /api/auth/me)"
           ],
-          "duration": 20,
+          "duration": 18,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1898,14 +1898,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects requests without a token",
-          "startAt": 1796927201942
+          "startAt": 1796927964818
         },
         {
           "ancestorTitles": [
             "Authentication",
             "protected endpoints (GET /api/auth/me)"
           ],
-          "duration": 19,
+          "duration": 17,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1917,14 +1917,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a malformed token",
-          "startAt": 1796927201962
+          "startAt": 1796927964836
         },
         {
           "ancestorTitles": [
             "Authentication",
             "protected endpoints (GET /api/auth/me)"
           ],
-          "duration": 20,
+          "duration": 54,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1936,14 +1936,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a non-bearer scheme",
-          "startAt": 1796927201981
+          "startAt": 1796927964853
         },
         {
           "ancestorTitles": [
             "Authentication",
             "protected endpoints (GET /api/auth/me)"
           ],
-          "duration": 25,
+          "duration": 31,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1955,14 +1955,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a token signed with a different secret",
-          "startAt": 1796927202001
+          "startAt": 1796927964908
         },
         {
           "ancestorTitles": [
             "Authentication",
             "protected endpoints (GET /api/auth/me)"
           ],
-          "duration": 25,
+          "duration": 26,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1974,14 +1974,14 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects an expired token",
-          "startAt": 1796927202026
+          "startAt": 1796927964939
         },
         {
           "ancestorTitles": [
             "Authentication",
             "protected endpoints (GET /api/auth/me)"
           ],
-          "duration": 24,
+          "duration": 23,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -1993,13 +1993,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a valid token whose user no longer exists",
-          "startAt": 1796927202051
+          "startAt": 1796927964965
         }
       ],
-      "endTime": 1796927202079,
+      "endTime": 1796927964994,
       "message": "",
       "name": "backend/test/auth-login.e2e-spec.ts",
-      "startTime": 1796927201005,
+      "startTime": 1796927963134,
       "status": "passed",
       "summary": ""
     },
@@ -2009,7 +2009,7 @@
           "ancestorTitles": [
             "DELETE /api/events/:id"
           ],
-          "duration": 85,
+          "duration": 80,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2021,13 +2021,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "removes an event without bookings from listings (204) but keeps the row",
-          "startAt": 1796927202543
+          "startAt": 1796927965779
         },
         {
           "ancestorTitles": [
             "DELETE /api/events/:id"
           ],
-          "duration": 65,
+          "duration": 61,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2039,13 +2039,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "preserves cancelled booking history of a deleted event",
-          "startAt": 1796927202628
+          "startAt": 1796927965859
         },
         {
           "ancestorTitles": [
             "DELETE /api/events/:id"
           ],
-          "duration": 58,
+          "duration": 54,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2057,13 +2057,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "refuses to delete an event that still has confirmed bookings (409)",
-          "startAt": 1796927202694
+          "startAt": 1796927965920
         },
         {
           "ancestorTitles": [
             "DELETE /api/events/:id"
           ],
-          "duration": 89,
+          "duration": 82,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2075,13 +2075,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "makes a deleted event unavailable for booking and updates",
-          "startAt": 1796927202752
+          "startAt": 1796927965974
         },
         {
           "ancestorTitles": [
             "DELETE /api/events/:id"
           ],
-          "duration": 66,
+          "duration": 64,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2093,13 +2093,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns 404 for an already deleted or unknown event and 400 for a malformed id",
-          "startAt": 1796927202841
+          "startAt": 1796927966057
         },
         {
           "ancestorTitles": [
             "DELETE /api/events/:id"
           ],
-          "duration": 48,
+          "duration": 46,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2111,13 +2111,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "forbids customers from deleting events",
-          "startAt": 1796927202907
+          "startAt": 1796927966121
         }
       ],
-      "endTime": 1796927202958,
+      "endTime": 1796927966171,
       "message": "",
       "name": "backend/test/events-delete.e2e-spec.ts",
-      "startTime": 1796927202125,
+      "startTime": 1796927965056,
       "status": "passed",
       "summary": ""
     },
@@ -2127,7 +2127,7 @@
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 41,
+          "duration": 35,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2139,13 +2139,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "registers a customer and returns an access token with safe user details",
-          "startAt": 1796927203422
+          "startAt": 1796927966629
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 30,
+          "duration": 35,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2157,13 +2157,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "stores a bcrypt hash, never the plain password",
-          "startAt": 1796927203463
+          "startAt": 1796927966664
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 26,
+          "duration": 25,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2175,7 +2175,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "normalises the email address (trimmed, lower-case)",
-          "startAt": 1796927203493
+          "startAt": 1796927966699
         },
         {
           "ancestorTitles": [
@@ -2193,13 +2193,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a duplicate email regardless of letter case with 409",
-          "startAt": 1796927203519
+          "startAt": 1796927966724
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 26,
+          "duration": 21,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2211,13 +2211,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects missing name with 400 VALIDATION_FAILED",
-          "startAt": 1796927203596
+          "startAt": 1796927966801
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 21,
+          "duration": 23,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2229,7 +2229,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects blank name with 400 VALIDATION_FAILED",
-          "startAt": 1796927203622
+          "startAt": 1796927966822
         },
         {
           "ancestorTitles": [
@@ -2247,13 +2247,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects invalid email with 400 VALIDATION_FAILED",
-          "startAt": 1796927203643
+          "startAt": 1796927966845
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 22,
+          "duration": 18,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2265,13 +2265,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects missing password with 400 VALIDATION_FAILED",
-          "startAt": 1796927203664
+          "startAt": 1796927966866
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 22,
+          "duration": 18,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2283,13 +2283,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects password shorter than 8 characters with 400 VALIDATION_FAILED",
-          "startAt": 1796927203686
+          "startAt": 1796927966884
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 21,
+          "duration": 20,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2301,13 +2301,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects password without a digit with 400 VALIDATION_FAILED",
-          "startAt": 1796927203708
+          "startAt": 1796927966902
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 21,
+          "duration": 22,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2319,13 +2319,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects password without a letter with 400 VALIDATION_FAILED",
-          "startAt": 1796927203729
+          "startAt": 1796927966922
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 22,
+          "duration": 20,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2337,13 +2337,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects password longer than 72 bytes with 400 VALIDATION_FAILED",
-          "startAt": 1796927203750
+          "startAt": 1796927966944
         },
         {
           "ancestorTitles": [
             "POST /api/auth/register"
           ],
-          "duration": 20,
+          "duration": 19,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -2355,637 +2355,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "prevents privilege escalation: a client-supplied role is rejected and no admin is created",
-          "startAt": 1796927203772
+          "startAt": 1796927966964
         }
       ],
-      "endTime": 1796927203796,
+      "endTime": 1796927966987,
       "message": "",
       "name": "backend/test/auth-register.e2e-spec.ts",
-      "startTime": 1796927203003,
-      "status": "passed",
-      "summary": ""
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 15,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search returns all upcoming events when no filters are given",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "returns all upcoming events when no filters are given",
-          "startAt": 1796927204316
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 12,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search matches the name case-insensitively and ignores past and deleted events",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "matches the name case-insensitively and ignores past and deleted events",
-          "startAt": 1796927204331
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 11,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search filters by venue",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "filters by venue",
-          "startAt": 1796927204343
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 9,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search filters by category",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "filters by category",
-          "startAt": 1796927204354
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 14,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search filters by date range",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "filters by date range",
-          "startAt": 1796927204363
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 12,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search filters by an inclusive price range",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "filters by an inclusive price range",
-          "startAt": 1796927204377
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 8,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search includes free events when filtering by a maximum price",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "includes free events when filtering by a maximum price",
-          "startAt": 1796927204389
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 11,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search combines several filters",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "combines several filters",
-          "startAt": 1796927204398
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 11,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search returns an empty page when nothing matches",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "returns an empty page when nothing matches",
-          "startAt": 1796927204409
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 8,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search treats SQL/LIKE metacharacters as plain text",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "treats SQL/LIKE metacharacters as plain text",
-          "startAt": 1796927204420
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 10,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search rejects an unknown category with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects an unknown category with 400",
-          "startAt": 1796927204428
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 5,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search rejects an invalid date with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects an invalid date with 400",
-          "startAt": 1796927204438
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 4,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search rejects a reversed date range with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a reversed date range with 400",
-          "startAt": 1796927204443
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 6,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search rejects a non-numeric price with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a non-numeric price with 400",
-          "startAt": 1796927204448
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 5,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search rejects a negative price with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a negative price with 400",
-          "startAt": 1796927204454
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 5,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search rejects a reversed price range with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a reversed price range with 400",
-          "startAt": 1796927204459
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 7,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search rejects an unknown filter with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects an unknown filter with 400",
-          "startAt": 1796927204464
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/events/search"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/events/search requires authentication",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 0,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "requires authentication",
-          "startAt": 1796927204472
-        }
-      ],
-      "endTime": 1796927204478,
-      "message": "",
-      "name": "backend/test/events-search.e2e-spec.ts",
-      "startTime": 1796927203840,
-      "status": "passed",
-      "summary": ""
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "OpenAPI"
-          ],
-          "duration": 12,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation OpenAPI publishes a public OpenAPI document describing every required endpoint",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "publishes a public OpenAPI document describing every required endpoint",
-          "startAt": 1796927205007
-        },
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "OpenAPI"
-          ],
-          "duration": 3,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation OpenAPI serves the interactive Swagger UI",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 0,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "serves the interactive Swagger UI",
-          "startAt": 1796927205019
-        },
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "security headers"
-          ],
-          "duration": 5,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation security headers sets protective headers and hides the framework",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "sets protective headers and hides the framework",
-          "startAt": 1796927205023
-        },
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "CORS"
-          ],
-          "duration": 3,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation CORS allows the configured frontend origin",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "allows the configured frontend origin",
-          "startAt": 1796927205028
-        },
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "CORS"
-          ],
-          "duration": 5,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation CORS does not allow other origins",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "does not allow other origins",
-          "startAt": 1796927205031
-        },
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "request handling"
-          ],
-          "duration": 8,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation request handling rejects oversized JSON bodies with 413 PAYLOAD_TOO_LARGE",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects oversized JSON bodies with 413 PAYLOAD_TOO_LARGE",
-          "startAt": 1796927205036
-        },
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "request handling"
-          ],
-          "duration": 9,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation request handling rejects malformed JSON with 400",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects malformed JSON with 400",
-          "startAt": 1796927205044
-        },
-        {
-          "ancestorTitles": [
-            "HTTP hardening and API documentation",
-            "request handling"
-          ],
-          "duration": 3,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "HTTP hardening and API documentation request handling answers unknown routes with the standard 404 error shape",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "answers unknown routes with the standard 404 error shape",
-          "startAt": 1796927205053
-        }
-      ],
-      "endTime": 1796927205059,
-      "message": "",
-      "name": "backend/test/http-hardening.e2e-spec.ts",
-      "startTime": 1796927204528,
-      "status": "passed",
-      "summary": ""
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "GET /api/health"
-          ],
-          "duration": 9,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/health is public and reports the API and database as healthy",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "is public and reports the API and database as healthy",
-          "startAt": 1796927205552
-        },
-        {
-          "ancestorTitles": [
-            "GET /api/health"
-          ],
-          "duration": 6,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "GET /api/health does not leak configuration or secrets",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "does not leak configuration or secrets",
-          "startAt": 1796927205561
-        }
-      ],
-      "endTime": 1796927205571,
-      "message": "",
-      "name": "backend/test/health.e2e-spec.ts",
-      "startTime": 1796927205112,
-      "status": "passed",
-      "summary": ""
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "RolesGuard"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "RolesGuard allows any authenticated user when the route declares no roles",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "allows any authenticated user when the route declares no roles",
-          "startAt": 1796927205860
-        },
-        {
-          "ancestorTitles": [
-            "RolesGuard"
-          ],
-          "duration": 0,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "RolesGuard allows a user holding one of the required roles",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "allows a user holding one of the required roles",
-          "startAt": 1796927205863
-        },
-        {
-          "ancestorTitles": [
-            "RolesGuard"
-          ],
-          "duration": 7,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "RolesGuard forbids a user without the required role with 403 FORBIDDEN",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 2,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "forbids a user without the required role with 403 FORBIDDEN",
-          "startAt": 1796927205863
-        },
-        {
-          "ancestorTitles": [
-            "RolesGuard"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "RolesGuard forbids when no user is present on a role-restricted route",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "forbids when no user is present on a role-restricted route",
-          "startAt": 1796927205870
-        }
-      ],
-      "endTime": 1796927205871,
-      "message": "",
-      "name": "backend/src/auth/guards/roles.guard.spec.ts",
-      "startTime": 1796927205634,
+      "startTime": 1796927966212,
       "status": "passed",
       "summary": ""
     },
@@ -3007,7 +2383,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "hides the details of unexpected errors behind a generic 500",
-          "startAt": 1796927205972
+          "startAt": 1796927967249
         },
         {
           "ancestorTitles": [
@@ -3025,13 +2401,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "does not expose messages of framework 5xx exceptions",
-          "startAt": 1796927205977
+          "startAt": 1796927967253
         },
         {
           "ancestorTitles": [
             "AllExceptionsFilter"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3043,7 +2419,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "assigns a default code to framework exceptions and strips the query string from the path",
-          "startAt": 1796927205979
+          "startAt": 1796927967254
         },
         {
           "ancestorTitles": [
@@ -3061,7 +2437,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "maps Prisma error P2002 to 409 CONFLICT",
-          "startAt": 1796927205979
+          "startAt": 1796927967255
         },
         {
           "ancestorTitles": [
@@ -3079,7 +2455,43 @@
           "retryReasons": [],
           "status": "passed",
           "title": "maps Prisma error P2025 to 404 NOT_FOUND",
-          "startAt": 1796927205980
+          "startAt": 1796927967256
+        },
+        {
+          "ancestorTitles": [
+            "AllExceptionsFilter"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "AllExceptionsFilter maps Prisma error P2024 to 503 SERVICE_UNAVAILABLE",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "maps Prisma error P2024 to 503 SERVICE_UNAVAILABLE",
+          "startAt": 1796927967257
+        },
+        {
+          "ancestorTitles": [
+            "AllExceptionsFilter"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "AllExceptionsFilter maps Prisma error P2028 to 503 SERVICE_UNAVAILABLE",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "maps Prisma error P2028 to 503 SERVICE_UNAVAILABLE",
+          "startAt": 1796927967258
         },
         {
           "ancestorTitles": [
@@ -3097,13 +2509,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "maps Prisma error P2034 to 500 INTERNAL_ERROR",
-          "startAt": 1796927205981
+          "startAt": 1796927967259
         },
         {
           "ancestorTitles": [
             "AllExceptionsFilter"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3115,13 +2527,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "honours client errors raised by Express middleware such as body-parser",
-          "startAt": 1796927205982
+          "startAt": 1796927967260
         },
         {
           "ancestorTitles": [
             "AllExceptionsFilter"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3133,13 +2545,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "does not trust middleware errors that are not marked as exposable",
-          "startAt": 1796927205985
+          "startAt": 1796927967261
         }
       ],
-      "endTime": 1796927205986,
+      "endTime": 1796927967263,
       "message": "",
       "name": "backend/src/common/filters/all-exceptions.filter.spec.ts",
-      "startTime": 1796927205879,
+      "startTime": 1796927967027,
       "status": "passed",
       "summary": ""
     },
@@ -3147,27 +2559,623 @@
       "assertionResults": [
         {
           "ancestorTitles": [
-            "HealthService"
+            "GET /api/events/search"
           ],
-          "duration": 1,
+          "duration": 13,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
-          "fullName": "HealthService reports a degraded status when the database cannot be reached",
+          "fullName": "GET /api/events/search returns all upcoming events when no filters are given",
           "invocations": 1,
           "location": null,
           "numPassingAsserts": 1,
           "retryMessages": [],
           "retryReasons": [],
           "status": "passed",
-          "title": "reports a degraded status when the database cannot be reached",
-          "startAt": 1796927206085
+          "title": "returns all upcoming events when no filters are given",
+          "startAt": 1796927967751
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 13,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search matches the name case-insensitively and ignores past and deleted events",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "matches the name case-insensitively and ignores past and deleted events",
+          "startAt": 1796927967764
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search filters by venue",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "filters by venue",
+          "startAt": 1796927967777
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 26,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search filters by category",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "filters by category",
+          "startAt": 1796927967787
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search filters by date range",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "filters by date range",
+          "startAt": 1796927967813
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search filters by an inclusive price range",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "filters by an inclusive price range",
+          "startAt": 1796927967824
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 11,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search includes free events when filtering by a maximum price",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "includes free events when filtering by a maximum price",
+          "startAt": 1796927967833
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 9,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search combines several filters",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "combines several filters",
+          "startAt": 1796927967844
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search returns an empty page when nothing matches",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "returns an empty page when nothing matches",
+          "startAt": 1796927967853
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search treats SQL/LIKE metacharacters as plain text",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "treats SQL/LIKE metacharacters as plain text",
+          "startAt": 1796927967861
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search rejects an unknown category with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects an unknown category with 400",
+          "startAt": 1796927967868
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search rejects an invalid date with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects an invalid date with 400",
+          "startAt": 1796927967873
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search rejects a reversed date range with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a reversed date range with 400",
+          "startAt": 1796927967878
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 6,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search rejects a non-numeric price with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a non-numeric price with 400",
+          "startAt": 1796927967882
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search rejects a negative price with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a negative price with 400",
+          "startAt": 1796927967888
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search rejects a reversed price range with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a reversed price range with 400",
+          "startAt": 1796927967893
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search rejects an unknown filter with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects an unknown filter with 400",
+          "startAt": 1796927967898
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/events/search"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/events/search requires authentication",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "requires authentication",
+          "startAt": 1796927967902
         }
       ],
-      "endTime": 1796927206087,
+      "endTime": 1796927967909,
       "message": "",
-      "name": "backend/src/health/health.service.spec.ts",
-      "startTime": 1796927205994,
+      "name": "backend/test/events-search.e2e-spec.ts",
+      "startTime": 1796927967291,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "OpenAPI"
+          ],
+          "duration": 8,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation OpenAPI publishes a public OpenAPI document describing every required endpoint",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "publishes a public OpenAPI document describing every required endpoint",
+          "startAt": 1796927968395
+        },
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "OpenAPI"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation OpenAPI serves the interactive Swagger UI",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "serves the interactive Swagger UI",
+          "startAt": 1796927968403
+        },
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "security headers"
+          ],
+          "duration": 5,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation security headers sets protective headers and hides the framework",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "sets protective headers and hides the framework",
+          "startAt": 1796927968407
+        },
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "CORS"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation CORS allows the configured frontend origin",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "allows the configured frontend origin",
+          "startAt": 1796927968412
+        },
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "CORS"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation CORS does not allow other origins",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "does not allow other origins",
+          "startAt": 1796927968415
+        },
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "request handling"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation request handling rejects oversized JSON bodies with 413 PAYLOAD_TOO_LARGE",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects oversized JSON bodies with 413 PAYLOAD_TOO_LARGE",
+          "startAt": 1796927968419
+        },
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "request handling"
+          ],
+          "duration": 7,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation request handling rejects malformed JSON with 400",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects malformed JSON with 400",
+          "startAt": 1796927968426
+        },
+        {
+          "ancestorTitles": [
+            "HTTP hardening and API documentation",
+            "request handling"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HTTP hardening and API documentation request handling answers unknown routes with the standard 404 error shape",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "answers unknown routes with the standard 404 error shape",
+          "startAt": 1796927968433
+        }
+      ],
+      "endTime": 1796927968440,
+      "message": "",
+      "name": "backend/test/http-hardening.e2e-spec.ts",
+      "startTime": 1796927967960,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "GET /api/health"
+          ],
+          "duration": 10,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/health is public and reports the API and database as healthy",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "is public and reports the API and database as healthy",
+          "startAt": 1796927968884
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/health"
+          ],
+          "duration": 4,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "GET /api/health does not leak configuration or secrets",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "does not leak configuration or secrets",
+          "startAt": 1796927968894
+        }
+      ],
+      "endTime": 1796927968901,
+      "message": "",
+      "name": "backend/test/health.e2e-spec.ts",
+      "startTime": 1796927968482,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "RolesGuard"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "RolesGuard allows any authenticated user when the route declares no roles",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "allows any authenticated user when the route declares no roles",
+          "startAt": 1796927969168
+        },
+        {
+          "ancestorTitles": [
+            "RolesGuard"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "RolesGuard allows a user holding one of the required roles",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "allows a user holding one of the required roles",
+          "startAt": 1796927969169
+        },
+        {
+          "ancestorTitles": [
+            "RolesGuard"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "RolesGuard forbids a user without the required role with 403 FORBIDDEN",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "forbids a user without the required role with 403 FORBIDDEN",
+          "startAt": 1796927969170
+        },
+        {
+          "ancestorTitles": [
+            "RolesGuard"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "RolesGuard forbids when no user is present on a role-restricted route",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "forbids when no user is present on a role-restricted route",
+          "startAt": 1796927969173
+        }
+      ],
+      "endTime": 1796927969175,
+      "message": "",
+      "name": "backend/src/auth/guards/roles.guard.spec.ts",
+      "startTime": 1796927968949,
       "status": "passed",
       "summary": ""
     },
@@ -3189,7 +3197,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "restricts results to upcoming, non-deleted events when no filters are given",
-          "startAt": 1796927206189
+          "startAt": 1796927969299
         },
         {
           "ancestorTitles": [
@@ -3207,7 +3215,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "matches name and venue as case-insensitive substrings",
-          "startAt": 1796927206191
+          "startAt": 1796927969301
         },
         {
           "ancestorTitles": [
@@ -3225,7 +3233,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "filters by category",
-          "startAt": 1796927206191
+          "startAt": 1796927969301
         },
         {
           "ancestorTitles": [
@@ -3243,7 +3251,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "combines a date range with the upcoming-only rule",
-          "startAt": 1796927206192
+          "startAt": 1796927969302
         },
         {
           "ancestorTitles": [
@@ -3261,13 +3269,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "filters by an inclusive price range using exact decimals",
-          "startAt": 1796927206192
+          "startAt": 1796927969302
         },
         {
           "ancestorTitles": [
             "buildEventSearchWhere"
           ],
-          "duration": 4,
+          "duration": 3,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3279,13 +3287,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a date range whose start is after its end",
-          "startAt": 1796927206193
+          "startAt": 1796927969303
         },
         {
           "ancestorTitles": [
             "buildEventSearchWhere"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3297,13 +3305,41 @@
           "retryReasons": [],
           "status": "passed",
           "title": "rejects a price range whose minimum exceeds its maximum",
-          "startAt": 1796927206197
+          "startAt": 1796927969306
         }
       ],
-      "endTime": 1796927206200,
+      "endTime": 1796927969307,
       "message": "",
       "name": "backend/src/events/event-search.spec.ts",
-      "startTime": 1796927206094,
+      "startTime": 1796927969183,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "HealthService"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "HealthService reports a degraded status when the database cannot be reached",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reports a degraded status when the database cannot be reached",
+          "startAt": 1796927969448
+        }
+      ],
+      "endTime": 1796927969450,
+      "message": "",
+      "name": "backend/src/health/health.service.spec.ts",
+      "startTime": 1796927969316,
       "status": "passed",
       "summary": ""
     },
@@ -3325,7 +3361,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "reports a missing event as not found",
-          "startAt": 1796927206320
+          "startAt": 1796927969573
         },
         {
           "ancestorTitles": [
@@ -3343,7 +3379,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "reports a deleted event as not found",
-          "startAt": 1796927206321
+          "startAt": 1796927969574
         },
         {
           "ancestorTitles": [
@@ -3361,13 +3397,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "reports an event starting exactly now as already started",
-          "startAt": 1796927206322
+          "startAt": 1796927969575
         },
         {
           "ancestorTitles": [
             "closedEventReason"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3379,149 +3415,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "returns null for a live upcoming event",
-          "startAt": 1796927206322
+          "startAt": 1796927969575
         }
       ],
-      "endTime": 1796927206323,
+      "endTime": 1796927969576,
       "message": "",
       "name": "backend/src/events/event-availability.spec.ts",
-      "startTime": 1796927206231,
-      "status": "passed",
-      "summary": ""
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "validateEnvironment"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "validateEnvironment applies safe defaults for optional settings",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "applies safe defaults for optional settings",
-          "startAt": 1796927206356
-        },
-        {
-          "ancestorTitles": [
-            "validateEnvironment"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "validateEnvironment parses numbers and a comma-separated list of CORS origins",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 3,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "parses numbers and a comma-separated list of CORS origins",
-          "startAt": 1796927206357
-        },
-        {
-          "ancestorTitles": [
-            "validateEnvironment"
-          ],
-          "duration": 6,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "validateEnvironment fails fast when DATABASE_URL is missing",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "fails fast when DATABASE_URL is missing",
-          "startAt": 1796927206358
-        },
-        {
-          "ancestorTitles": [
-            "validateEnvironment"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "validateEnvironment fails fast when JWT_SECRET is missing",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "fails fast when JWT_SECRET is missing",
-          "startAt": 1796927206364
-        },
-        {
-          "ancestorTitles": [
-            "validateEnvironment"
-          ],
-          "duration": 2,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "validateEnvironment rejects a JWT secret shorter than 32 characters",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects a JWT secret shorter than 32 characters",
-          "startAt": 1796927206365
-        },
-        {
-          "ancestorTitles": [
-            "validateEnvironment"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "validateEnvironment rejects non-numeric numeric settings",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects non-numeric numeric settings",
-          "startAt": 1796927206367
-        },
-        {
-          "ancestorTitles": [
-            "validateEnvironment"
-          ],
-          "duration": 1,
-          "failing": false,
-          "failureDetails": [],
-          "failureMessages": [],
-          "fullName": "validateEnvironment rejects an unknown NODE_ENV",
-          "invocations": 1,
-          "location": null,
-          "numPassingAsserts": 1,
-          "retryMessages": [],
-          "retryReasons": [],
-          "status": "passed",
-          "title": "rejects an unknown NODE_ENV",
-          "startAt": 1796927206368
-        }
-      ],
-      "endTime": 1796927206370,
-      "message": "",
-      "name": "backend/src/config/environment.spec.ts",
-      "startTime": 1796927206330,
+      "startTime": 1796927969476,
       "status": "passed",
       "summary": ""
     },
@@ -3543,7 +3443,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "multiplies the unit price by the number of tickets",
-          "startAt": 1796927206408
+          "startAt": 1796927969627
         },
         {
           "ancestorTitles": [
@@ -3561,7 +3461,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "is exact where binary floating point is not (0.1 x 3 = 0.30)",
-          "startAt": 1796927206410
+          "startAt": 1796927969629
         },
         {
           "ancestorTitles": [
@@ -3579,13 +3479,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "handles free events",
-          "startAt": 1796927206410
+          "startAt": 1796927969629
         },
         {
           "ancestorTitles": [
             "calculateTotalPrice"
           ],
-          "duration": 4,
+          "duration": 3,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3597,7 +3497,7 @@
           "retryReasons": [],
           "status": "passed",
           "title": "refuses an invalid ticket count (0)",
-          "startAt": 1796927206411
+          "startAt": 1796927969630
         },
         {
           "ancestorTitles": [
@@ -3615,13 +3515,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "refuses an invalid ticket count (-1)",
-          "startAt": 1796927206415
+          "startAt": 1796927969633
         },
         {
           "ancestorTitles": [
             "calculateTotalPrice"
           ],
-          "duration": 2,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3633,13 +3533,149 @@
           "retryReasons": [],
           "status": "passed",
           "title": "refuses an invalid ticket count (1.5)",
-          "startAt": 1796927206416
+          "startAt": 1796927969633
         }
       ],
-      "endTime": 1796927206419,
+      "endTime": 1796927969635,
       "message": "",
       "name": "backend/src/bookings/pricing.spec.ts",
-      "startTime": 1796927206376,
+      "startTime": 1796927969583,
+      "status": "passed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "validateEnvironment"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "validateEnvironment applies safe defaults for optional settings",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "applies safe defaults for optional settings",
+          "startAt": 1796927969702
+        },
+        {
+          "ancestorTitles": [
+            "validateEnvironment"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "validateEnvironment parses numbers and a comma-separated list of CORS origins",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "parses numbers and a comma-separated list of CORS origins",
+          "startAt": 1796927969704
+        },
+        {
+          "ancestorTitles": [
+            "validateEnvironment"
+          ],
+          "duration": 3,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "validateEnvironment fails fast when DATABASE_URL is missing",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "fails fast when DATABASE_URL is missing",
+          "startAt": 1796927969705
+        },
+        {
+          "ancestorTitles": [
+            "validateEnvironment"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "validateEnvironment fails fast when JWT_SECRET is missing",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "fails fast when JWT_SECRET is missing",
+          "startAt": 1796927969708
+        },
+        {
+          "ancestorTitles": [
+            "validateEnvironment"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "validateEnvironment rejects a JWT secret shorter than 32 characters",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a JWT secret shorter than 32 characters",
+          "startAt": 1796927969709
+        },
+        {
+          "ancestorTitles": [
+            "validateEnvironment"
+          ],
+          "duration": 0,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "validateEnvironment rejects non-numeric numeric settings",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects non-numeric numeric settings",
+          "startAt": 1796927969711
+        },
+        {
+          "ancestorTitles": [
+            "validateEnvironment"
+          ],
+          "duration": 1,
+          "failing": false,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "validateEnvironment rejects an unknown NODE_ENV",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryMessages": [],
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects an unknown NODE_ENV",
+          "startAt": 1796927969711
+        }
+      ],
+      "endTime": 1796927969713,
+      "message": "",
+      "name": "backend/src/config/environment.spec.ts",
+      "startTime": 1796927969640,
       "status": "passed",
       "summary": ""
     },
@@ -3661,13 +3697,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "allows cancelling a confirmed booking before the event starts",
-          "startAt": 1796927206456
+          "startAt": 1796927969762
         },
         {
           "ancestorTitles": [
             "isCancellable"
           ],
-          "duration": 1,
+          "duration": 0,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3679,13 +3715,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "does not allow cancelling once the event has started",
-          "startAt": 1796927206457
+          "startAt": 1796927969763
         },
         {
           "ancestorTitles": [
             "isCancellable"
           ],
-          "duration": 0,
+          "duration": 1,
           "failing": false,
           "failureDetails": [],
           "failureMessages": [],
@@ -3697,13 +3733,13 @@
           "retryReasons": [],
           "status": "passed",
           "title": "does not allow cancelling a booking twice",
-          "startAt": 1796927206458
+          "startAt": 1796927969763
         }
       ],
-      "endTime": 1796927206458,
+      "endTime": 1796927969764,
       "message": "",
       "name": "backend/src/bookings/booking-policy.spec.ts",
-      "startTime": 1796927206424,
+      "startTime": 1796927969719,
       "status": "passed",
       "summary": ""
     }
@@ -4377,17 +4413,17 @@
         "1": 16,
         "2": 157,
         "3": 16,
-        "4": 14,
+        "4": 16,
         "5": 16,
-        "6": 63,
+        "6": 61,
         "7": 16,
         "8": 53,
         "9": 16
       },
       "f": {
         "0": 157,
-        "1": 14,
-        "2": 63,
+        "1": 16,
+        "2": 61,
         "3": 53
       },
       "b": {
@@ -4501,11 +4537,11 @@
         },
         "10": {
           "start": {
-            "line": 16,
+            "line": 15,
             "column": 2
           },
           "end": {
-            "line": 16,
+            "line": 15,
             "column": null
           }
         },
@@ -4588,6 +4624,16 @@
             "line": 24,
             "column": null
           }
+        },
+        "19": {
+          "start": {
+            "line": 25,
+            "column": 2
+          },
+          "end": {
+            "line": 25,
+            "column": null
+          }
         }
       },
       "fnMap": {
@@ -4609,7 +4655,7 @@
               "column": 21
             },
             "end": {
-              "line": 25,
+              "line": 26,
               "column": 1
             }
           }
@@ -4671,7 +4717,8 @@
         "15": 17,
         "16": 17,
         "17": 17,
-        "18": 17
+        "18": 17,
+        "19": 17
       },
       "f": {
         "0": 17
@@ -11290,9 +11337,9 @@
         "14": 87,
         "15": 87,
         "16": 87,
-        "17": 35,
-        "18": 52,
-        "19": 51,
+        "17": 37,
+        "18": 50,
+        "19": 49,
         "20": 25,
         "21": 25,
         "22": 25,
@@ -11314,10 +11361,10 @@
         "38": 4,
         "39": 4,
         "40": 4,
-        "41": 35,
-        "42": 35,
-        "43": 35,
-        "44": 6,
+        "41": 37,
+        "42": 37,
+        "43": 37,
+        "44": 8,
         "45": 29,
         "46": 21,
         "47": 8,
@@ -11333,13 +11380,13 @@
         "4": 25,
         "5": 4,
         "6": 4,
-        "7": 35,
+        "7": 37,
         "8": 10
       },
       "b": {
         "0": [
-          35,
-          52
+          37,
+          50
         ],
         "1": [
           1,
@@ -11362,15 +11409,15 @@
           11
         ],
         "6": [
-          6,
+          8,
           29
         ],
         "7": [
-          35,
+          37,
           29
         ],
         "8": [
-          6,
+          8,
           0
         ],
         "9": [
@@ -11813,30 +11860,30 @@
         "1": 14,
         "2": 14,
         "3": 14,
-        "4": 13,
+        "4": 15,
         "5": 14,
         "6": 14,
         "7": 6,
         "8": 14,
-        "9": 46,
-        "10": 11,
+        "9": 48,
+        "10": 13,
         "11": 35,
         "12": 5,
         "13": 30
       },
       "f": {
-        "0": 13,
+        "0": 15,
         "1": 6,
-        "2": 46
+        "2": 48
       },
       "b": {
         "0": [
-          11,
+          13,
           35
         ],
         "1": [
-          46,
-          42
+          48,
+          44
         ],
         "2": [
           5,
@@ -11953,16 +12000,16 @@
       "s": {
         "0": 13,
         "1": 13,
-        "2": 65,
-        "3": 65
+        "2": 63,
+        "3": 63
       },
       "f": {
-        "0": 65
+        "0": 63
       },
       "b": {
         "0": [
-          65,
-          53
+          63,
+          51
         ]
       }
     },
@@ -12065,15 +12112,15 @@
       "s": {
         "0": 14,
         "1": 14,
-        "2": 68
+        "2": 66
       },
       "f": {
-        "0": 68
+        "0": 66
       },
       "b": {
         "0": [
-          68,
-          55
+          66,
+          53
         ]
       }
     },
@@ -12214,21 +12261,21 @@
       },
       "s": {
         "0": 14,
-        "1": 58,
+        "1": 56,
         "2": 3,
-        "3": 55
+        "3": 53
       },
       "f": {
-        "0": 58
+        "0": 56
       },
       "b": {
         "0": [
           3,
-          55
+          53
         ],
         "1": [
-          58,
-          57
+          56,
+          55
         ]
       }
     },
@@ -16591,7 +16638,7 @@
         "46": 2,
         "47": 15,
         "48": 15,
-        "49": 10,
+        "49": 8,
         "50": 4,
         "51": 12,
         "52": 14,
@@ -16666,8 +16713,8 @@
           15
         ],
         "9": [
-          10,
-          5
+          8,
+          7
         ],
         "10": [
           7,
@@ -18657,7 +18704,7 @@
             "column": 32
           },
           "end": {
-            "line": 124,
+            "line": 131,
             "column": null
           }
         },
@@ -18917,7 +18964,7 @@
             "column": 4
           },
           "end": {
-            "line": 122,
+            "line": 129,
             "column": 5
           }
         },
@@ -18933,25 +18980,35 @@
         },
         "32": {
           "start": {
-            "line": 115,
+            "line": 116,
             "column": 8
           },
           "end": {
-            "line": 119,
+            "line": 120,
             "column": 10
           }
         },
         "33": {
           "start": {
-            "line": 121,
+            "line": 122,
             "column": 8
           },
           "end": {
-            "line": 121,
-            "column": 31
+            "line": 126,
+            "column": 10
           }
         },
         "34": {
+          "start": {
+            "line": 128,
+            "column": 8
+          },
+          "end": {
+            "line": 128,
+            "column": 31
+          }
+        },
+        "35": {
           "start": {
             "line": 40,
             "column": 13
@@ -18961,63 +19018,63 @@
             "column": 32
           }
         },
-        "35": {
+        "36": {
           "start": {
             "line": 40,
             "column": 13
           },
           "end": {
-            "line": 124,
+            "line": 131,
             "column": null
-          }
-        },
-        "36": {
-          "start": {
-            "line": 130,
-            "column": 2
-          },
-          "end": {
-            "line": 130,
-            "column": 64
           }
         },
         "37": {
           "start": {
-            "line": 130,
-            "column": 51
+            "line": 137,
+            "column": 2
           },
           "end": {
-            "line": 130,
+            "line": 137,
             "column": 64
           }
         },
         "38": {
           "start": {
-            "line": 131,
-            "column": 29
+            "line": 137,
+            "column": 51
           },
           "end": {
-            "line": 131,
-            "column": 76
+            "line": 137,
+            "column": 64
           }
         },
         "39": {
           "start": {
-            "line": 132,
-            "column": 2
+            "line": 138,
+            "column": 29
           },
           "end": {
-            "line": 132,
-            "column": 88
+            "line": 138,
+            "column": 76
           }
         },
         "40": {
           "start": {
-            "line": 136,
+            "line": 139,
             "column": 2
           },
           "end": {
-            "line": 140,
+            "line": 139,
+            "column": 88
+          }
+        },
+        "41": {
+          "start": {
+            "line": 143,
+            "column": 2
+          },
+          "end": {
+            "line": 147,
             "column": 4
           }
         }
@@ -19110,7 +19167,7 @@
               "column": 69
             },
             "end": {
-              "line": 123,
+              "line": 130,
               "column": 3
             }
           }
@@ -19119,21 +19176,21 @@
           "name": "isExposedClientError",
           "decl": {
             "start": {
-              "line": 127,
+              "line": 134,
               "column": 9
             },
             "end": {
-              "line": 127,
+              "line": 134,
               "column": 29
             }
           },
           "loc": {
             "start": {
-              "line": 128,
+              "line": 135,
               "column": 16
             },
             "end": {
-              "line": 133,
+              "line": 140,
               "column": 1
             }
           }
@@ -19142,21 +19199,21 @@
           "name": "internalError",
           "decl": {
             "start": {
-              "line": 135,
+              "line": 142,
               "column": 9
             },
             "end": {
-              "line": 135,
+              "line": 142,
               "column": 22
             }
           },
           "loc": {
             "start": {
-              "line": 135,
+              "line": 142,
               "column": 22
             },
             "end": {
-              "line": 141,
+              "line": 148,
               "column": 1
             }
           }
@@ -19659,7 +19716,7 @@
               "column": 4
             },
             "end": {
-              "line": 122,
+              "line": 129,
               "column": 5
             }
           },
@@ -19681,17 +19738,37 @@
                 "column": 6
               },
               "end": {
-                "line": 119,
+                "line": 114,
+                "column": 19
+              }
+            },
+            {
+              "start": {
+                "line": 115,
+                "column": 6
+              },
+              "end": {
+                "line": 120,
                 "column": 10
               }
             },
             {
               "start": {
-                "line": 120,
+                "line": 121,
                 "column": 6
               },
               "end": {
-                "line": 121,
+                "line": 126,
+                "column": 10
+              }
+            },
+            {
+              "start": {
+                "line": 127,
+                "column": 6
+              },
+              "end": {
+                "line": 128,
                 "column": 31
               }
             }
@@ -19700,11 +19777,11 @@
         "16": {
           "loc": {
             "start": {
-              "line": 130,
+              "line": 137,
               "column": 2
             },
             "end": {
-              "line": 130,
+              "line": 137,
               "column": 64
             }
           },
@@ -19712,11 +19789,11 @@
           "locations": [
             {
               "start": {
-                "line": 130,
+                "line": 137,
                 "column": 2
               },
               "end": {
-                "line": 130,
+                "line": 137,
                 "column": 64
               }
             },
@@ -19729,11 +19806,11 @@
         "17": {
           "loc": {
             "start": {
-              "line": 130,
+              "line": 137,
               "column": 6
             },
             "end": {
-              "line": 130,
+              "line": 137,
               "column": 49
             }
           },
@@ -19741,21 +19818,21 @@
           "locations": [
             {
               "start": {
-                "line": 130,
+                "line": 137,
                 "column": 6
               },
               "end": {
-                "line": 130,
+                "line": 137,
                 "column": 31
               }
             },
             {
               "start": {
-                "line": 130,
+                "line": 137,
                 "column": 35
               },
               "end": {
-                "line": 130,
+                "line": 137,
                 "column": 49
               }
             }
@@ -19764,11 +19841,11 @@
         "18": {
           "loc": {
             "start": {
-              "line": 132,
+              "line": 139,
               "column": 9
             },
             "end": {
-              "line": 132,
+              "line": 139,
               "column": 87
             }
           },
@@ -19776,41 +19853,41 @@
           "locations": [
             {
               "start": {
-                "line": 132,
+                "line": 139,
                 "column": 9
               },
               "end": {
-                "line": 132,
+                "line": 139,
                 "column": 24
               }
             },
             {
               "start": {
-                "line": 132,
+                "line": 139,
                 "column": 28
               },
               "end": {
-                "line": 132,
+                "line": 139,
                 "column": 54
               }
             },
             {
               "start": {
-                "line": 132,
+                "line": 139,
                 "column": 58
               },
               "end": {
-                "line": 132,
+                "line": 139,
                 "column": 71
               }
             },
             {
               "start": {
-                "line": 132,
+                "line": 139,
                 "column": 75
               },
               "end": {
-                "line": 132,
+                "line": 139,
                 "column": 87
               }
             }
@@ -19824,18 +19901,18 @@
         "3": 14,
         "4": 14,
         "5": 14,
-        "6": 166,
-        "7": 166,
-        "8": 166,
-        "9": 166,
-        "10": 166,
-        "11": 6,
-        "12": 166,
-        "13": 166,
-        "14": 166,
+        "6": 168,
+        "7": 168,
+        "8": 168,
+        "9": 168,
+        "10": 168,
+        "11": 8,
+        "12": 168,
+        "13": 168,
+        "14": 168,
         "15": 157,
-        "16": 9,
-        "17": 3,
+        "16": 11,
+        "17": 5,
         "18": 6,
         "19": 2,
         "20": 4,
@@ -19848,41 +19925,42 @@
         "27": 1,
         "28": 155,
         "29": 155,
-        "30": 3,
+        "30": 5,
         "31": 1,
-        "32": 1,
+        "32": 2,
         "33": 1,
-        "34": 14,
+        "34": 1,
         "35": 14,
-        "36": 6,
-        "37": 0,
-        "38": 6,
+        "36": 14,
+        "37": 6,
+        "38": 0,
         "39": 6,
-        "40": 6
+        "40": 6,
+        "41": 6
       },
       "f": {
-        "0": 166,
-        "1": 166,
+        "0": 168,
+        "1": 168,
         "2": 157,
-        "3": 3,
+        "3": 5,
         "4": 6,
         "5": 6
       },
       "b": {
         "0": [
-          6,
+          8,
           160
         ],
         "1": [
-          6,
+          8,
           0
         ],
         "2": [
           157,
-          9
+          11
         ],
         "3": [
-          3,
+          5,
           6
         ],
         "4": [
@@ -19931,6 +20009,8 @@
         ],
         "15": [
           1,
+          1,
+          2,
           1,
           1
         ],

@@ -1,0 +1,73 @@
+import {
+  ArgumentsHost,
+  ForbiddenException,
+  HttpStatus,
+  InternalServerErrorException,
+  Logger,
+} from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { AllExceptionsFilter, ErrorResponse } from './all-exceptions.filter';
+
+function createHost() {
+  const json = jest.fn();
+  const status = jest.fn().mockReturnValue({ json });
+  const host = {
+    switchToHttp: () => ({
+      getRequest: () => ({ method: 'GET', originalUrl: '/api/things?x=1' }),
+      getResponse: () => ({ status }),
+    }),
+  } as unknown as ArgumentsHost;
+  return { host, status, body: () => json.mock.calls[0][0] as ErrorResponse };
+}
+
+const prismaError = (code: string) =>
+  new Prisma.PrismaClientKnownRequestError('db failure', { code, clientVersion: 'test' });
+
+describe('AllExceptionsFilter', () => {
+  const filter = new AllExceptionsFilter();
+
+  beforeAll(() => jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined));
+
+  it('hides the details of unexpected errors behind a generic 500', () => {
+    const { host, status, body } = createHost();
+
+    filter.catch(new Error('password=hunter2 at db.internal:5432'), host);
+
+    expect(status).toHaveBeenCalledWith(HttpStatus.INTERNAL_SERVER_ERROR);
+    expect(body()).toMatchObject({
+      code: 'INTERNAL_ERROR',
+      message: 'An unexpected error occurred',
+    });
+    expect(JSON.stringify(body())).not.toContain('hunter2');
+  });
+
+  it('does not expose messages of framework 5xx exceptions', () => {
+    const { host, body } = createHost();
+
+    filter.catch(new InternalServerErrorException('secret internals'), host);
+
+    expect(body().message).toBe('An unexpected error occurred');
+  });
+
+  it('assigns a default code to framework exceptions and strips the query string from the path', () => {
+    const { host, body } = createHost();
+
+    filter.catch(new ForbiddenException(), host);
+
+    expect(body()).toMatchObject({ statusCode: 403, code: 'FORBIDDEN', path: '/api/things' });
+  });
+
+  it.each([
+    ['P2002', 409, 'CONFLICT'],
+    ['P2025', 404, 'NOT_FOUND'],
+    ['P2034', 500, 'INTERNAL_ERROR'],
+  ])('maps Prisma error %s to %i %s', (prismaCode, statusCode, code) => {
+    const { host, status, body } = createHost();
+
+    filter.catch(prismaError(prismaCode), host);
+
+    expect(status).toHaveBeenCalledWith(statusCode);
+    expect(body().code).toBe(code);
+    expect(body().message).not.toContain('db failure');
+  });
+});

@@ -15,7 +15,7 @@ browser.
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-327_passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-329_passing-brightgreen)
 
 |                                  |                                                                                                                                                              |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -260,7 +260,7 @@ assumptions and limitations): **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)**
 
 ## Testing and test reports
 
-**327 automated tests, all passing**: 207 backend, 113 frontend unit/component and a 7-section
+**329 automated tests, all passing**: 207 backend, 115 frontend unit/component and a 7-section
 Playwright journey (78 checked steps) through the real stack.
 
 ### Backend
@@ -286,8 +286,8 @@ npm run test:report         # unit + e2e + reports/frontend/TEST_REPORT.md
 npm run lint && npm run format:check && npm run typecheck
 ```
 
-- **113 unit and component tests** in 12 files, all passed. Coverage: **90.5 % statements,
-  81.1 % branches, 92.4 % functions, 92.6 % lines**.
+- **115 unit and component tests** in 13 files, all passed. Coverage: **90.6 % statements,
+  81.1 % branches, 92.5 % functions, 92.6 % lines**.
 - **Playwright journey** ([`frontend/e2e/app-journey.spec.ts`](frontend/e2e/app-journey.spec.ts)):
   one browser session, in the order a person uses the app, against Nginx + API + PostgreSQL with
   nothing mocked:
@@ -389,7 +389,7 @@ Taken from the running app with the seed data. All of them are in [`docs/screens
 
 ### How the output was verified
 
-Everything was run, not assumed: 207 backend tests against real PostgreSQL, 113 frontend tests,
+Everything was run, not assumed: 207 backend tests against real PostgreSQL, 115 frontend tests,
 the Playwright journey in a visible browser and headless, lint, format check, type-check,
 production builds, migrations on a fresh database, schema drift check, seed idempotency, the full
 Docker stack (health checks, smoke test of every endpoint through Nginx, restart and persistence)

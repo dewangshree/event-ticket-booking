@@ -1,10 +1,10 @@
 {
-  "numTotalTestSuites": 38,
-  "numPassedTestSuites": 38,
+  "numTotalTestSuites": 40,
+  "numPassedTestSuites": 40,
   "numFailedTestSuites": 0,
   "numPendingTestSuites": 0,
-  "numTotalTests": 113,
-  "numPassedTests": 113,
+  "numTotalTests": 115,
+  "numPassedTests": 115,
   "numFailedTests": 0,
   "numPendingTests": 0,
   "numTodoTests": 0,
@@ -24,7 +24,7 @@
     "updated": 0,
     "didUpdate": false
   },
-  "startTime": 1796987616449,
+  "startTime": 1796988811867,
   "success": true,
   "testResults": [
     {
@@ -36,7 +36,7 @@
           "fullName": "local date-time input conversion converts a datetime-local value to an ISO-8601 UTC timestamp",
           "status": "passed",
           "title": "converts a datetime-local value to an ISO-8601 UTC timestamp",
-          "duration": 21.88565599999947,
+          "duration": 45.57448099999965,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -49,7 +49,7 @@
           "fullName": "local date-time input conversion converts an ISO timestamp back to a datetime-local value in local time",
           "status": "passed",
           "title": "converts an ISO timestamp back to a datetime-local value in local time",
-          "duration": 1.7165890000005675,
+          "duration": 1.6939629999997123,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -62,7 +62,7 @@
           "fullName": "local date-time input conversion returns null for an empty or invalid value",
           "status": "passed",
           "title": "returns null for an empty or invalid value",
-          "duration": 2.076435999999376,
+          "duration": 0.9816270000001168,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -75,7 +75,7 @@
           "fullName": "hasStarted is true at and after the start instant",
           "status": "passed",
           "title": "is true at and after the start instant",
-          "duration": 10.137880000000223,
+          "duration": 0.521603000000141,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -88,15 +88,15 @@
           "fullName": "hasStarted is false before the start instant",
           "status": "passed",
           "title": "is false before the start instant",
-          "duration": 6.683310000000347,
+          "duration": 0.29847999999947206,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987672474,
-      "endTime": 1796987672518.6833,
+      "startTime": 1796988865348,
+      "endTime": 1796988865398.2986,
       "status": "passed",
       "message": "",
       "name": "frontend/src/lib/datetime.test.ts"
@@ -110,7 +110,7 @@
           "fullName": "multiplyMoney multiplies decimal strings exactly, without floating-point drift",
           "status": "passed",
           "title": "multiplies decimal strings exactly, without floating-point drift",
-          "duration": 6.564836999999898,
+          "duration": 7.920812999999725,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -123,7 +123,7 @@
           "fullName": "multiplyMoney keeps two decimal places for whole amounts and zero",
           "status": "passed",
           "title": "keeps two decimal places for whole amounts and zero",
-          "duration": 0.608368000000155,
+          "duration": 0.7433419999997568,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -136,7 +136,7 @@
           "fullName": "formatMoney formats a backend decimal string as Indian rupees",
           "status": "passed",
           "title": "formats a backend decimal string as Indian rupees",
-          "duration": 15.213192000000163,
+          "duration": 18.069021999999677,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -149,300 +149,18 @@
           "fullName": "formatPrice labels zero-priced tickets as free",
           "status": "passed",
           "title": "labels zero-priced tickets as free",
-          "duration": 0.7315199999993638,
+          "duration": 0.9592119999997522,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987668060,
-      "endTime": 1796987668083.7314,
+      "startTime": 1796988866840,
+      "endTime": 1796988866868.9592,
       "status": "passed",
       "message": "",
       "name": "frontend/src/lib/money.test.ts"
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "login"
-          ],
-          "fullName": "login validates required fields and email format before calling the API",
-          "status": "passed",
-          "title": "validates required fields and email format before calling the API",
-          "duration": 1942.4567669999997,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "login"
-          ],
-          "fullName": "login toggles password visibility",
-          "status": "passed",
-          "title": "toggles password visibility",
-          "duration": 327.05264999999963,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "login"
-          ],
-          "fullName": "login shows the backend message for wrong credentials and keeps the user on the form",
-          "status": "passed",
-          "title": "shows the backend message for wrong credentials and keeps the user on the form",
-          "duration": 1114.0800180000006,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "login"
-          ],
-          "fullName": "login explains rate limiting",
-          "status": "passed",
-          "title": "explains rate limiting",
-          "duration": 637.253181,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "login"
-          ],
-          "fullName": "login signs a customer in and opens event discovery",
-          "status": "passed",
-          "title": "signs a customer in and opens event discovery",
-          "duration": 1233.6887889999998,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "login"
-          ],
-          "fullName": "login sends an admin to event management",
-          "status": "passed",
-          "title": "sends an admin to event management",
-          "duration": 894.0287989999997,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "login"
-          ],
-          "fullName": "login returns to the page that was originally requested",
-          "status": "passed",
-          "title": "returns to the page that was originally requested",
-          "duration": 613.2631880000008,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "registration"
-          ],
-          "fullName": "registration enforces the backend password rules and matching confirmation",
-          "status": "passed",
-          "title": "enforces the backend password rules and matching confirmation",
-          "duration": 1125.4832529999985,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "registration"
-          ],
-          "fullName": "registration rejects a whitespace-only name",
-          "status": "passed",
-          "title": "rejects a whitespace-only name",
-          "duration": 556.3059620000022,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "registration"
-          ],
-          "fullName": "registration shows a duplicate email next to the email field",
-          "status": "passed",
-          "title": "shows a duplicate email next to the email field",
-          "duration": 1821.7769880000014,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "registration"
-          ],
-          "fullName": "registration registers with name, email and password only (never a role) and signs the user in",
-          "status": "passed",
-          "title": "registers with name, email and password only (never a role) and signs the user in",
-          "duration": 1184.9667919999993,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session sends anonymous visitors to the login page",
-          "status": "passed",
-          "title": "sends anonymous visitors to the login page",
-          "duration": 200.50587300000188,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session restores a stored session through /auth/me after a page refresh",
-          "status": "passed",
-          "title": "restores a stored session through /auth/me after a page refresh",
-          "duration": 232.0185620000011,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session shows customers only customer navigation",
-          "status": "passed",
-          "title": "shows customers only customer navigation",
-          "duration": 137.6052380000001,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session shows admins the event management navigation",
-          "status": "passed",
-          "title": "shows admins the event management navigation",
-          "duration": 231.03455400000166,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session refuses admin pages to customers",
-          "status": "passed",
-          "title": "refuses admin pages to customers",
-          "duration": 151.8475839999992,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session ends an expired session and explains why on the login page",
-          "status": "passed",
-          "title": "ends an expired session and explains why on the login page",
-          "duration": 338.39838800000143,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session logs out, clears the session and returns to login",
-          "status": "passed",
-          "title": "logs out, clears the session and returns to login",
-          "duration": 1204.1144969999987,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "route protection and session"
-          ],
-          "fullName": "route protection and session shows a not-found page for unknown routes",
-          "status": "passed",
-          "title": "shows a not-found page for unknown routes",
-          "duration": 439.85067100000015,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "account menu"
-          ],
-          "fullName": "account menu names the menu with the visible user name, then signs out from it (WCAG 2.5.3 label in name)",
-          "status": "passed",
-          "title": "names the menu with the visible user name, then signs out from it (WCAG 2.5.3 label in name)",
-          "duration": 681.9953999999998,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "account menu"
-          ],
-          "fullName": "account menu does not repeat \"My bookings\", which is already a main tab",
-          "status": "passed",
-          "title": "does not repeat \"My bookings\", which is already a main tab",
-          "duration": 617.4052250000022,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        }
-      ],
-      "startTime": 1796987627169,
-      "endTime": 1796987642855.4053,
-      "status": "passed",
-      "message": "",
-      "name": "frontend/src/features/auth/auth.test.tsx"
     },
     {
       "assertionResults": [
@@ -453,7 +171,7 @@
           "fullName": "admin event list lists events with code, schedule, price, seats and status",
           "status": "passed",
           "title": "lists events with code, schedule, price, seats and status",
-          "duration": 3202.1703279999983,
+          "duration": 2985.3184340000007,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -466,7 +184,7 @@
           "fullName": "admin event list searches events by name on the server",
           "status": "passed",
           "title": "searches events by name on the server",
-          "duration": 1083.2008289999994,
+          "duration": 1053.182272,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -479,7 +197,7 @@
           "fullName": "create event validates every field before submitting",
           "status": "passed",
           "title": "validates every field before submitting",
-          "duration": 781.0952130000005,
+          "duration": 900.650846999999,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -492,7 +210,7 @@
           "fullName": "create event rejects Event code = A!",
           "status": "passed",
           "title": "rejects Event code = A!",
-          "duration": 637.3218209999995,
+          "duration": 646.7921620000016,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -505,7 +223,7 @@
           "fullName": "create event rejects Ticket price (₹) = -1",
           "status": "passed",
           "title": "rejects Ticket price (₹) = -1",
-          "duration": 344.5395609999996,
+          "duration": 405.0176819999979,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -518,7 +236,7 @@
           "fullName": "create event rejects Ticket price (₹) = 10.555",
           "status": "passed",
           "title": "rejects Ticket price (₹) = 10.555",
-          "duration": 479.2079840000006,
+          "duration": 468.4311799999996,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -531,7 +249,7 @@
           "fullName": "create event rejects Ticket price (₹) = 1000001",
           "status": "passed",
           "title": "rejects Ticket price (₹) = 1000001",
-          "duration": 367.51712000000043,
+          "duration": 412.5741250000028,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -544,7 +262,7 @@
           "fullName": "create event rejects Seats available = 2.5",
           "status": "passed",
           "title": "rejects Seats available = 2.5",
-          "duration": 378.74086499999976,
+          "duration": 467.49261900000056,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -557,7 +275,7 @@
           "fullName": "create event rejects a start time in the past",
           "status": "passed",
           "title": "rejects a start time in the past",
-          "duration": 424.4789290000008,
+          "duration": 391.1260660000007,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -570,7 +288,7 @@
           "fullName": "create event creates the event with a normalised body and returns to the list",
           "status": "passed",
           "title": "creates the event with a normalised body and returns to the list",
-          "duration": 3490.917811000003,
+          "duration": 1563.123087,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -583,7 +301,7 @@
           "fullName": "create event shows a duplicate event code next to the code field",
           "status": "passed",
           "title": "shows a duplicate event code next to the code field",
-          "duration": 1347.5690020000002,
+          "duration": 1350.8225270000003,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -596,7 +314,7 @@
           "fullName": "edit event prefills the current details and has no seat field",
           "status": "passed",
           "title": "prefills the current details and has no seat field",
-          "duration": 636.0266589999992,
+          "duration": 744.6137130000025,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -609,7 +327,20 @@
           "fullName": "edit event sends only the fields that changed",
           "status": "passed",
           "title": "sends only the fields that changed",
-          "duration": 1121.708939,
+          "duration": 865.8248400000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "edit event"
+          ],
+          "fullName": "edit event shows the saved change even when a table search was still loading during the save",
+          "status": "passed",
+          "title": "shows the saved change even when a table search was still loading during the save",
+          "duration": 1114.057718,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -622,7 +353,7 @@
           "fullName": "edit event maps a duplicate code to the code field",
           "status": "passed",
           "title": "maps a duplicate code to the code field",
-          "duration": 1194.6505829999987,
+          "duration": 1394.7512929999975,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -635,7 +366,7 @@
           "fullName": "edit event explains that started events cannot be edited",
           "status": "passed",
           "title": "explains that started events cannot be edited",
-          "duration": 997.2020410000005,
+          "duration": 1130.1569359999994,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -648,7 +379,7 @@
           "fullName": "add seats rejects 0",
           "status": "passed",
           "title": "rejects 0",
-          "duration": 542.9049950000008,
+          "duration": 1046.8597329999975,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -661,7 +392,7 @@
           "fullName": "add seats rejects 1.5",
           "status": "passed",
           "title": "rejects 1.5",
-          "duration": 1230.4412900000025,
+          "duration": 714.3459049999983,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -674,7 +405,7 @@
           "fullName": "add seats rejects abc",
           "status": "passed",
           "title": "rejects abc",
-          "duration": 733.4946679999994,
+          "duration": 993.1240099999995,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -687,7 +418,7 @@
           "fullName": "add seats previews the new total, sends the seat count and refreshes the list",
           "status": "passed",
           "title": "previews the new total, sends the seat count and refreshes the list",
-          "duration": 1050.2089159999996,
+          "duration": 1267.8636850000003,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -700,7 +431,7 @@
           "fullName": "delete event names the event and deletes it only after confirmation",
           "status": "passed",
           "title": "names the event and deletes it only after confirmation",
-          "duration": 907.8588249999993,
+          "duration": 1261.4400260000002,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -713,18 +444,470 @@
           "fullName": "delete event explains why an event with confirmed bookings cannot be deleted and keeps it listed",
           "status": "passed",
           "title": "explains why an event with confirmed bookings cannot be deleted and keeps it listed",
-          "duration": 585.3824989999994,
+          "duration": 772.3403279999984,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987627180,
-      "endTime": 1796987648718.3826,
+      "startTime": 1796988824303,
+      "endTime": 1796988846255.3403,
       "status": "passed",
       "message": "",
       "name": "frontend/src/features/admin/admin.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "login"
+          ],
+          "fullName": "login validates required fields and email format before calling the API",
+          "status": "passed",
+          "title": "validates required fields and email format before calling the API",
+          "duration": 2220.2363139999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "login"
+          ],
+          "fullName": "login toggles password visibility",
+          "status": "passed",
+          "title": "toggles password visibility",
+          "duration": 166.42703299999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "login"
+          ],
+          "fullName": "login shows the backend message for wrong credentials and keeps the user on the form",
+          "status": "passed",
+          "title": "shows the backend message for wrong credentials and keeps the user on the form",
+          "duration": 795.0679820000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "login"
+          ],
+          "fullName": "login explains rate limiting",
+          "status": "passed",
+          "title": "explains rate limiting",
+          "duration": 806.971488000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "login"
+          ],
+          "fullName": "login signs a customer in and opens event discovery",
+          "status": "passed",
+          "title": "signs a customer in and opens event discovery",
+          "duration": 1455.9622209999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "login"
+          ],
+          "fullName": "login sends an admin to event management",
+          "status": "passed",
+          "title": "sends an admin to event management",
+          "duration": 704.9365420000031,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "login"
+          ],
+          "fullName": "login returns to the page that was originally requested",
+          "status": "passed",
+          "title": "returns to the page that was originally requested",
+          "duration": 674.1658620000017,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "registration"
+          ],
+          "fullName": "registration enforces the backend password rules and matching confirmation",
+          "status": "passed",
+          "title": "enforces the backend password rules and matching confirmation",
+          "duration": 1231.3306440000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "registration"
+          ],
+          "fullName": "registration rejects a whitespace-only name",
+          "status": "passed",
+          "title": "rejects a whitespace-only name",
+          "duration": 285.519102000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "registration"
+          ],
+          "fullName": "registration shows a duplicate email next to the email field",
+          "status": "passed",
+          "title": "shows a duplicate email next to the email field",
+          "duration": 765.5830739999983,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "registration"
+          ],
+          "fullName": "registration registers with name, email and password only (never a role) and signs the user in",
+          "status": "passed",
+          "title": "registers with name, email and password only (never a role) and signs the user in",
+          "duration": 766.838125000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session sends anonymous visitors to the login page",
+          "status": "passed",
+          "title": "sends anonymous visitors to the login page",
+          "duration": 126.32584099999804,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session restores a stored session through /auth/me after a page refresh",
+          "status": "passed",
+          "title": "restores a stored session through /auth/me after a page refresh",
+          "duration": 221.5317729999988,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session shows customers only customer navigation",
+          "status": "passed",
+          "title": "shows customers only customer navigation",
+          "duration": 223.20255799999723,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session shows admins the event management navigation",
+          "status": "passed",
+          "title": "shows admins the event management navigation",
+          "duration": 178.1637980000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session refuses admin pages to customers",
+          "status": "passed",
+          "title": "refuses admin pages to customers",
+          "duration": 100.31611100000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session ends an expired session and explains why on the login page",
+          "status": "passed",
+          "title": "ends an expired session and explains why on the login page",
+          "duration": 406.71772200000123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session logs out, clears the session and returns to login",
+          "status": "passed",
+          "title": "logs out, clears the session and returns to login",
+          "duration": 956.9985479999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "route protection and session"
+          ],
+          "fullName": "route protection and session shows a not-found page for unknown routes",
+          "status": "passed",
+          "title": "shows a not-found page for unknown routes",
+          "duration": 404.82898099999875,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "account menu"
+          ],
+          "fullName": "account menu names the menu with the visible user name, then signs out from it (WCAG 2.5.3 label in name)",
+          "status": "passed",
+          "title": "names the menu with the visible user name, then signs out from it (WCAG 2.5.3 label in name)",
+          "duration": 382.21215400000074,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "account menu"
+          ],
+          "fullName": "account menu does not repeat \"My bookings\", which is already a main tab",
+          "status": "passed",
+          "title": "does not repeat \"My bookings\", which is already a main tab",
+          "duration": 389.03365399999893,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796988824287,
+      "endTime": 1796988837551.0337,
+      "status": "passed",
+      "message": "",
+      "name": "frontend/src/features/auth/auth.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "refreshAfterWrite"
+          ],
+          "fullName": "refreshAfterWrite does not keep data read before a write, even from a query that is still loading",
+          "status": "passed",
+          "title": "does not keep data read before a write, even from a query that is still loading",
+          "duration": 17.736743999999817,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796988871240,
+      "endTime": 1796988871257.7368,
+      "status": "passed",
+      "message": "",
+      "name": "frontend/src/lib/query/refresh-after-write.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "configured zod"
+          ],
+          "fullName": "configured zod runs without the eval-based JIT, so the strict CSP (no unsafe-eval) is never probed",
+          "status": "passed",
+          "title": "runs without the eval-based JIT, so the strict CSP (no unsafe-eval) is never probed",
+          "duration": 3.9483359999999266,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "configured zod"
+          ],
+          "fullName": "configured zod still validates objects",
+          "status": "passed",
+          "title": "still validates objects",
+          "duration": 9.838533000000098,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796988871598,
+      "endTime": 1796988871611.8386,
+      "status": "passed",
+      "message": "",
+      "name": "frontend/src/lib/validation/zod.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError keeps the backend error code, message, details and request id",
+          "status": "passed",
+          "title": "keeps the backend error code, message, details and request id",
+          "duration": 101.55257600000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError exposes validation details",
+          "status": "passed",
+          "title": "exposes validation details",
+          "duration": 2.8756499999999505,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError treats a response without the API error shape as a generic failure for its status",
+          "status": "passed",
+          "title": "treats a response without the API error shape as a generic failure for its status",
+          "duration": 2.1736030000001847,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError marks a request that got no response as a network failure whose outcome is unknown",
+          "status": "passed",
+          "title": "marks a request that got no response as a network failure whose outcome is unknown",
+          "duration": 0.7039719999993395,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError marks a timed-out request as a failure whose outcome is unknown",
+          "status": "passed",
+          "title": "marks a timed-out request as a failure whose outcome is unknown",
+          "duration": 0.5458370000005743,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError recognises a cancelled request",
+          "status": "passed",
+          "title": "recognises a cancelled request",
+          "duration": 0.6233189999993556,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError wraps unexpected non-HTTP errors without leaking internals",
+          "status": "passed",
+          "title": "wraps unexpected non-HTTP errors without leaking internals",
+          "duration": 0.8703569999997853,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "toApiError"
+          ],
+          "fullName": "toApiError returns an existing ApiError unchanged",
+          "status": "passed",
+          "title": "returns an existing ApiError unchanged",
+          "duration": 0.48475899999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796988870356,
+      "endTime": 1796988870465.4849,
+      "status": "passed",
+      "message": "",
+      "name": "frontend/src/lib/api/errors.test.ts"
     },
     {
       "assertionResults": [
@@ -735,7 +918,7 @@
           "fullName": "booking dialog summarises the event and prices one ticket by default",
           "status": "passed",
           "title": "summarises the event and prices one ticket by default",
-          "duration": 3977.6311940000014,
+          "duration": 3848.3579869999994,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -748,7 +931,7 @@
           "fullName": "booking dialog computes the total exactly as tickets change",
           "status": "passed",
           "title": "computes the total exactly as tickets change",
-          "duration": 1033.1010320000005,
+          "duration": 1178.8833029999987,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -761,7 +944,7 @@
           "fullName": "booking dialog rejects 0 tickets",
           "status": "passed",
           "title": "rejects 0 tickets",
-          "duration": 975.9376319999992,
+          "duration": 1018.2218909999974,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -774,7 +957,7 @@
           "fullName": "booking dialog rejects 1.5 tickets",
           "status": "passed",
           "title": "rejects 1.5 tickets",
-          "duration": 819.8445599999977,
+          "duration": 920.4221919999982,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -787,7 +970,7 @@
           "fullName": "booking dialog rejects -2 tickets",
           "status": "passed",
           "title": "rejects -2 tickets",
-          "duration": 660.2418959999995,
+          "duration": 821.7391300000018,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -800,7 +983,7 @@
           "fullName": "booking dialog rejects abc tickets",
           "status": "passed",
           "title": "rejects abc tickets",
-          "duration": 1185.8098059999975,
+          "duration": 929.1020519999984,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -813,7 +996,7 @@
           "fullName": "booking dialog rejects 6 tickets",
           "status": "passed",
           "title": "rejects 6 tickets",
-          "duration": 2385.2720590000026,
+          "duration": 921.5049919999983,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -826,7 +1009,7 @@
           "fullName": "booking dialog books only the ticket count, confirms with the backend result and refreshes availability",
           "status": "passed",
           "title": "books only the ticket count, confirms with the backend result and refreshes availability",
-          "duration": 1288.5780590000031,
+          "duration": 1155.7181920000003,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -839,7 +1022,7 @@
           "fullName": "booking dialog sends one booking even if the button is pressed repeatedly",
           "status": "passed",
           "title": "sends one booking even if the button is pressed repeatedly",
-          "duration": 1321.1589459999996,
+          "duration": 1184.880003000002,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -852,7 +1035,7 @@
           "fullName": "booking dialog shows insufficient seats next to the quantity and keeps the input",
           "status": "passed",
           "title": "shows insufficient seats next to the quantity and keeps the input",
-          "duration": 1039.6242490000004,
+          "duration": 901.0520079999988,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -865,7 +1048,7 @@
           "fullName": "booking dialog explains EVENT_SOLD_OUT from the backend",
           "status": "passed",
           "title": "explains EVENT_SOLD_OUT from the backend",
-          "duration": 1130.101450000002,
+          "duration": 1167.9959230000022,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -878,7 +1061,7 @@
           "fullName": "booking dialog explains EVENT_ALREADY_STARTED from the backend",
           "status": "passed",
           "title": "explains EVENT_ALREADY_STARTED from the backend",
-          "duration": 1021.1955480000033,
+          "duration": 1031.4951699999983,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -891,7 +1074,7 @@
           "fullName": "booking dialog does not retry after a lost response and tells the user to check their bookings",
           "status": "passed",
           "title": "does not retry after a lost response and tells the user to check their bookings",
-          "duration": 1655.1033610000013,
+          "duration": 1493.4357200000013,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -904,15 +1087,15 @@
           "fullName": "booking dialog keeps the quantity when the service is temporarily unavailable",
           "status": "passed",
           "title": "keeps the quantity when the service is temporarily unavailable",
-          "duration": 1122.6305629999988,
+          "duration": 1151.4037449999996,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987627193,
-      "endTime": 1796987646810.6306,
+      "startTime": 1796988824327,
+      "endTime": 1796988842052.4038,
       "status": "passed",
       "message": "",
       "name": "frontend/src/features/bookings/booking-dialog.test.tsx"
@@ -926,7 +1109,7 @@
           "fullName": "my bookings lists each booking with its event, tickets, prices paid, reference and status",
           "status": "passed",
           "title": "lists each booking with its event, tickets, prices paid, reference and status",
-          "duration": 1928.2222789999996,
+          "duration": 1642.2247900000002,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -939,7 +1122,7 @@
           "fullName": "my bookings offers cancellation only where the backend allows it",
           "status": "passed",
           "title": "offers cancellation only where the backend allows it",
-          "duration": 462.6829460000008,
+          "duration": 456.41627700000026,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -952,7 +1135,7 @@
           "fullName": "my bookings filters by status",
           "status": "passed",
           "title": "filters by status",
-          "duration": 492.86290499999996,
+          "duration": 592.3604889999988,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -965,7 +1148,7 @@
           "fullName": "my bookings cancels after confirmation and updates only once the server agrees",
           "status": "passed",
           "title": "cancels after confirmation and updates only once the server agrees",
-          "duration": 802.399077,
+          "duration": 1079.2508960000014,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -978,7 +1161,7 @@
           "fullName": "my bookings explains a BOOKING_ALREADY_CANCELLED rejection",
           "status": "passed",
           "title": "explains a BOOKING_ALREADY_CANCELLED rejection",
-          "duration": 633.6803240000008,
+          "duration": 819.2262520000004,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -991,7 +1174,7 @@
           "fullName": "my bookings explains a EVENT_ALREADY_STARTED rejection",
           "status": "passed",
           "title": "explains a EVENT_ALREADY_STARTED rejection",
-          "duration": 677.7146440000015,
+          "duration": 567.9025920000004,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1004,7 +1187,7 @@
           "fullName": "my bookings explains a FORBIDDEN rejection",
           "status": "passed",
           "title": "explains a FORBIDDEN rejection",
-          "duration": 736.1463679999997,
+          "duration": 485.501056000001,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1017,7 +1200,7 @@
           "fullName": "my bookings guides new customers back to discovery when there are no bookings",
           "status": "passed",
           "title": "guides new customers back to discovery when there are no bookings",
-          "duration": 297.9407510000001,
+          "duration": 244.72671199999968,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1030,15 +1213,15 @@
           "fullName": "my bookings offers a retry when bookings cannot be loaded",
           "status": "passed",
           "title": "offers a retry when bookings cannot be loaded",
-          "duration": 349.14957799999866,
+          "duration": 357.74416799999926,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987656001,
-      "endTime": 1796987662382.1497,
+      "startTime": 1796988853698,
+      "endTime": 1796988859944.7441,
       "status": "passed",
       "message": "",
       "name": "frontend/src/features/bookings/my-bookings.test.tsx"
@@ -1052,7 +1235,7 @@
           "fullName": "event photos gives every category at least two bundled photos",
           "status": "passed",
           "title": "gives every category at least two bundled photos",
-          "duration": 10.0710339999996,
+          "duration": 5.884555999999975,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1065,7 +1248,7 @@
           "fullName": "event photos always picks the same photo for the same event, from its own category",
           "status": "passed",
           "title": "always picks the same photo for the same event, from its own category",
-          "duration": 2.349865000000136,
+          "duration": 2.559411000000182,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1078,15 +1261,15 @@
           "fullName": "event photos spreads events of one category across its photos, so a grid does not repeat one image",
           "status": "passed",
           "title": "spreads events of one category across its photos, so a grid does not repeat one image",
-          "duration": 1.1297650000005888,
+          "duration": 0.814197000000604,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987662989,
-      "endTime": 1796987663003.13,
+      "startTime": 1796988861800,
+      "endTime": 1796988861809.8142,
       "status": "passed",
       "message": "",
       "name": "frontend/src/features/events/categories.test.ts"
@@ -1100,7 +1283,7 @@
           "fullName": "event discovery shows upcoming events with their real details",
           "status": "passed",
           "title": "shows upcoming events with their real details",
-          "duration": 3121.5741499999986,
+          "duration": 2810.0102190000016,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1113,7 +1296,7 @@
           "fullName": "event discovery shows a loading placeholder until events arrive",
           "status": "passed",
           "title": "shows a loading placeholder until events arrive",
-          "duration": 549.6521009999997,
+          "duration": 575.9377789999999,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1126,7 +1309,7 @@
           "fullName": "event discovery disables booking for sold-out and started events and says why",
           "status": "passed",
           "title": "disables booking for sold-out and started events and says why",
-          "duration": 573.562390000001,
+          "duration": 661.0730459999995,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1139,7 +1322,7 @@
           "fullName": "event discovery labels free events",
           "status": "passed",
           "title": "labels free events",
-          "duration": 525.8781419999996,
+          "duration": 419.16861400000016,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1152,7 +1335,7 @@
           "fullName": "event discovery offers a retry when events cannot be loaded",
           "status": "passed",
           "title": "offers a retry when events cannot be loaded",
-          "duration": 1001.9812980000006,
+          "duration": 738.533112000001,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1165,7 +1348,7 @@
           "fullName": "search and filters searches by name on the server after typing stops, and keeps it in the URL",
           "status": "passed",
           "title": "searches by name on the server after typing stops, and keeps it in the URL",
-          "duration": 1382.1042500000003,
+          "duration": 1404.5548969999982,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1178,7 +1361,7 @@
           "fullName": "search and filters filters by category",
           "status": "passed",
           "title": "filters by category",
-          "duration": 762.880122999999,
+          "duration": 891.5690649999997,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1191,7 +1374,7 @@
           "fullName": "search and filters combines venue, date range and price range filters",
           "status": "passed",
           "title": "combines venue, date range and price range filters",
-          "duration": 1463.7239899999986,
+          "duration": 1453.9242520000007,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1204,7 +1387,7 @@
           "fullName": "search and filters offers each upcoming venue once, alphabetically, plus any venue already in the URL",
           "status": "passed",
           "title": "offers each upcoming venue once, alphabetically, plus any venue already in the URL",
-          "duration": 497.43925399999716,
+          "duration": 420.4940960000022,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1217,7 +1400,7 @@
           "fullName": "search and filters offers preset prices, keeps a price from the URL, and disables a maximum below the minimum",
           "status": "passed",
           "title": "offers preset prices, keeps a price from the URL, and disables a maximum below the minimum",
-          "duration": 490.24775299999965,
+          "duration": 416.3583710000021,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1230,7 +1413,7 @@
           "fullName": "search and filters flags an invalid price range from a link and does not send it",
           "status": "passed",
           "title": "flags an invalid price range from a link and does not send it",
-          "duration": 772.3668529999995,
+          "duration": 677.1097139999983,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1243,7 +1426,7 @@
           "fullName": "search and filters flags an end date before the start date",
           "status": "passed",
           "title": "flags an end date before the start date",
-          "duration": 767.9190660000022,
+          "duration": 753.820631999999,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1256,7 +1439,7 @@
           "fullName": "search and filters restores filters from the URL, shows them as removable chips and clears them all",
           "status": "passed",
           "title": "restores filters from the URL, shows them as removable chips and clears them all",
-          "duration": 607.089093999999,
+          "duration": 555.9615329999979,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1269,15 +1452,15 @@
           "fullName": "search and filters explains when no events match and lets the user reset",
           "status": "passed",
           "title": "explains when no events match and lets the user reset",
-          "duration": 818.8469239999977,
+          "duration": 555.9199999999983,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987652266,
-      "endTime": 1796987665602.847,
+      "startTime": 1796988849703,
+      "endTime": 1796988862038.92,
       "status": "passed",
       "message": "",
       "name": "frontend/src/features/events/discover.test.tsx"
@@ -1291,7 +1474,7 @@
           "fullName": "parseFilters reads every supported filter from the URL",
           "status": "passed",
           "title": "reads every supported filter from the URL",
-          "duration": 7.154742999999144,
+          "duration": 6.557786999999735,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1304,7 +1487,7 @@
           "fullName": "parseFilters ignores unknown categories and invalid page numbers",
           "status": "passed",
           "title": "ignores unknown categories and invalid page numbers",
-          "duration": 11.30959299999995,
+          "duration": 1.1443329999992784,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1317,7 +1500,7 @@
           "fullName": "validateFilters rejects a minimum price above the maximum",
           "status": "passed",
           "title": "rejects a minimum price above the maximum",
-          "duration": 2.7799190000005183,
+          "duration": 1.2051309999997102,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1330,7 +1513,7 @@
           "fullName": "validateFilters rejects negative, non-numeric and over-precise prices",
           "status": "passed",
           "title": "rejects negative, non-numeric and over-precise prices",
-          "duration": 0.7571439999992435,
+          "duration": 3.3098900000004505,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1343,7 +1526,7 @@
           "fullName": "validateFilters rejects an end date before the start date",
           "status": "passed",
           "title": "rejects an end date before the start date",
-          "duration": 0.46253600000000006,
+          "duration": 0.5467739999994592,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1356,7 +1539,7 @@
           "fullName": "validateFilters accepts a valid combination",
           "status": "passed",
           "title": "accepts a valid combination",
-          "duration": 0.3757079999995767,
+          "duration": 1.7057939999995142,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1369,7 +1552,7 @@
           "fullName": "toSearchQuery converts dates to the start and end of the local day and prices to numbers",
           "status": "passed",
           "title": "converts dates to the start and end of the local day and prices to numbers",
-          "duration": 1.00381600000037,
+          "duration": 1.0576750000000175,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1382,7 +1565,7 @@
           "fullName": "toSearchQuery omits empty filters so the backend sees only what was chosen",
           "status": "passed",
           "title": "omits empty filters so the backend sees only what was chosen",
-          "duration": 0.4093930000008186,
+          "duration": 0.44324200000028213,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1395,7 +1578,7 @@
           "fullName": "hasActiveFilters / writeFilters detects active filters and ignores the page",
           "status": "passed",
           "title": "detects active filters and ignores the page",
-          "duration": 0.5757659999999305,
+          "duration": 0.535609999999906,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1408,166 +1591,18 @@
           "fullName": "hasActiveFilters / writeFilters writes only non-empty values back to the URL",
           "status": "passed",
           "title": "writes only non-empty values back to the URL",
-          "duration": 1.4978609999998298,
+          "duration": 0.5792220000002999,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987671150,
-      "endTime": 1796987671176.4978,
+      "startTime": 1796988867535,
+      "endTime": 1796988867552.579,
       "status": "passed",
       "message": "",
       "name": "frontend/src/features/events/filters.test.ts"
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError keeps the backend error code, message, details and request id",
-          "status": "passed",
-          "title": "keeps the backend error code, message, details and request id",
-          "duration": 15.028049999999894,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError exposes validation details",
-          "status": "passed",
-          "title": "exposes validation details",
-          "duration": 8.224589000000378,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError treats a response without the API error shape as a generic failure for its status",
-          "status": "passed",
-          "title": "treats a response without the API error shape as a generic failure for its status",
-          "duration": 2.7970439999999144,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError marks a request that got no response as a network failure whose outcome is unknown",
-          "status": "passed",
-          "title": "marks a request that got no response as a network failure whose outcome is unknown",
-          "duration": 0.7492319999992105,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError marks a timed-out request as a failure whose outcome is unknown",
-          "status": "passed",
-          "title": "marks a timed-out request as a failure whose outcome is unknown",
-          "duration": 0.46014199999990524,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError recognises a cancelled request",
-          "status": "passed",
-          "title": "recognises a cancelled request",
-          "duration": 0.5681519999998272,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError wraps unexpected non-HTTP errors without leaking internals",
-          "status": "passed",
-          "title": "wraps unexpected non-HTTP errors without leaking internals",
-          "duration": 0.7420740000006845,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "toApiError"
-          ],
-          "fullName": "toApiError returns an existing ApiError unchanged",
-          "status": "passed",
-          "title": "returns an existing ApiError unchanged",
-          "duration": 0.2940280000002531,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        }
-      ],
-      "startTime": 1796987668136,
-      "endTime": 1796987668165.294,
-      "status": "passed",
-      "message": "",
-      "name": "frontend/src/lib/api/errors.test.ts"
-    },
-    {
-      "assertionResults": [
-        {
-          "ancestorTitles": [
-            "configured zod"
-          ],
-          "fullName": "configured zod runs without the eval-based JIT, so the strict CSP (no unsafe-eval) is never probed",
-          "status": "passed",
-          "title": "runs without the eval-based JIT, so the strict CSP (no unsafe-eval) is never probed",
-          "duration": 4.640117000000828,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        },
-        {
-          "ancestorTitles": [
-            "configured zod"
-          ],
-          "fullName": "configured zod still validates objects",
-          "status": "passed",
-          "title": "still validates objects",
-          "duration": 8.946599000000788,
-          "failureMessages": [],
-          "meta": {},
-          "tags": [],
-          "benchmarks": []
-        }
-      ],
-      "startTime": 1796987672697,
-      "endTime": 1796987672710.9465,
-      "status": "passed",
-      "message": "",
-      "name": "frontend/src/lib/validation/zod.test.ts"
     },
     {
       "assertionResults": [
@@ -1578,7 +1613,7 @@
           "fullName": "event card disables booking at the moment the event starts, without waiting for a refresh",
           "status": "passed",
           "title": "disables booking at the moment the event starts, without waiting for a refresh",
-          "duration": 690.7693960000006,
+          "duration": 843.2510770000008,
           "failureMessages": [],
           "meta": {},
           "tags": [],
@@ -1591,15 +1626,15 @@
           "fullName": "event card disables booking for a sold-out event",
           "status": "passed",
           "title": "disables booking for a sold-out event",
-          "duration": 57.02209200000016,
+          "duration": 50.052647000000434,
           "failureMessages": [],
           "meta": {},
           "tags": [],
           "benchmarks": []
         }
       ],
-      "startTime": 1796987656729,
-      "endTime": 1796987657477.022,
+      "startTime": 1796988855811,
+      "endTime": 1796988856705.0527,
       "status": "passed",
       "message": "",
       "name": "frontend/src/features/events/components/event-card.test.tsx"

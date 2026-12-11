@@ -105,8 +105,8 @@ updates would conflict with the no-optimistic-booking rule.
 Vitest + React Testing Library, with MSW mocking the HTTP layer at the network boundary. Tests
 render the real router and providers (`src/test/render.tsx`) and query by role and label.
 
-Latest local run: **12 files, 113 tests, all passed**. Coverage (excluding `components/ui` and
-`main.tsx`): **90.5 % statements, 81.1 % branches, 92.4 % functions, 92.6 % lines**.
+Latest local run: **13 files, 115 tests, all passed**. Coverage (excluding `components/ui` and
+`main.tsx`): **90.6 % statements, 81.1 % branches, 92.5 % functions, 92.6 % lines**.
 
 The commit history pairs each `test(...)` commit, which failed when it was committed, with the
 `feat(...)` or `fix(...)` commit that made it pass.

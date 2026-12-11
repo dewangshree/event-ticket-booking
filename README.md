@@ -1,11 +1,10 @@
 # Event Ticket Booking System
 
-A full-stack ticket booking application built as Incubyte's TDD kata. This repository currently
-contains the **backend**: a NestJS REST API on PostgreSQL that lets customers find and book
-tickets for upcoming events and lets admins manage events and inventory. The React frontend is the
-next phase.
+A full-stack ticket booking application built as Incubyte's TDD kata: a NestJS REST API on
+PostgreSQL that lets customers find and book tickets for upcoming events and lets admins manage
+events and inventory, and **VenuePass**, a React + TypeScript frontend in `frontend/`.
 
-> **Status:** backend complete and tested · frontend pending · deployment pending
+> **Status:** backend complete and tested · frontend complete and tested · deployment pending
 
 | | |
 |---|---|
@@ -13,6 +12,7 @@ next phase.
 | API docs (local, via Nginx) | http://localhost:8088/api/docs |
 | Test report | [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) |
 | Frontend API contract | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) |
+| Frontend technical notes | [`docs/FRONTEND.md`](docs/FRONTEND.md) |
 
 ## Contents
 
@@ -212,7 +212,7 @@ Node.js ≥ 22 (developed on 24) and PostgreSQL 16 (or Docker).
 ```bash
 cp .env.example .env        # optional; defaults work for local use
 docker compose up --build
-# API http://localhost:8088/api · Swagger http://localhost:8088/api/docs (through Nginx)
+# App http://localhost:8088 · API http://localhost:8088/api · Swagger http://localhost:8088/api/docs
 
 # optional development data (admin + customers + sample events)
 docker compose run --rm migrate npx prisma db seed
@@ -220,7 +220,8 @@ docker compose run --rm migrate npx prisma db seed
 docker compose down         # stop (add -v to also delete the database volume)
 ```
 
-Nginx (`infrastructure/nginx/`) is the only HTTP entry point (`127.0.0.1:8088`); the API has no
+Nginx (`infrastructure/nginx/`, image built from `frontend/Dockerfile`) is the only HTTP entry
+point (`127.0.0.1:8088`): it serves the compiled SPA and proxies `/api`. The API has no
 host port and trusts exactly one proxy hop (`TRUST_PROXY=1`). The `migrate` service runs
 `prisma migrate deploy` once the database is healthy, and the API starts only after it succeeds.
 PostgreSQL is published on loopback port **5433** (avoids a local PostgreSQL on 5432), and a
@@ -240,6 +241,17 @@ npm run start:dev                 # http://localhost:3000/api
 
 The test database (`ticketing_test` by default) only needs to exist; the test run applies the
 migrations itself.
+
+### Frontend dev server
+
+```bash
+cd frontend
+npm ci
+npm run dev                       # http://localhost:5173, /api proxied to http://localhost:8088
+```
+
+Set `VITE_DEV_API_PROXY` to point the proxy elsewhere (e.g. `http://localhost:3000` for Option B).
+See [`docs/FRONTEND.md`](docs/FRONTEND.md).
 
 ### Development accounts (seed)
 
@@ -328,7 +340,23 @@ The commit history follows Red → Green → Refactor: each `test:` commit was r
 expected reason before the matching `feat:` commit. The concurrency suite was added after the
 implementation as verification, and its commit message says so.
 
+### Frontend
+
+```bash
+cd frontend
+npm test                    # Vitest + React Testing Library (MSW for HTTP)
+npm run test:cov            # with coverage (frontend/coverage/)
+npm run lint && npm run format:check && npm run typecheck
+```
+
+Latest local run: 10 files, **104 tests, all passed**. Coverage: 89.7 % statements, 80.4 %
+branches, 91.2 % functions, 92.0 % lines. Details in [`docs/FRONTEND.md`](docs/FRONTEND.md#testing).
+
 ## CI
+
+[`.github/workflows/frontend-ci.yml`](.github/workflows/frontend-ci.yml) runs `npm ci`, ESLint,
+Prettier check, type-check, tests with coverage and the production build. A second job builds the
+Nginx + SPA image, runs `nginx -t` inside it and validates `docker-compose.yml`.
 
 [`.github/workflows/backend-ci.yml`](.github/workflows/backend-ci.yml) runs on pushes to `main` and on
 pull requests that touch the backend:
@@ -372,7 +400,19 @@ will run on GitHub once the repository is pushed.
 
 ## Screenshots
 
-_Pending: added after the frontend phase._
+Captured in Chrome from the Docker stack with seed data, during the browser verification run.
+More are in [`docs/screenshots/`](docs/screenshots/).
+
+| | |
+|---|---|
+| ![Sign in](docs/screenshots/01-login-1440.png) | ![Upcoming events](docs/screenshots/02-discover-1440.png) |
+| Sign in | Upcoming events |
+| ![Filters](docs/screenshots/03-filters-1440.png) | ![Booking dialog](docs/screenshots/04-booking-dialog-1440.png) |
+| Search and filters (state kept in the URL) | Booking dialog with exact total |
+| ![My bookings](docs/screenshots/06-my-bookings-1440.png) | ![Event management](docs/screenshots/08-admin-events-1440.png) |
+| My bookings | Admin: event management |
+| ![Create validation](docs/screenshots/09-create-validation-1440.png) | ![Mobile](docs/screenshots/12-discover-390.png) |
+| Admin: field-level validation | Mobile (390 px) |
 
 ## My AI Usage
 

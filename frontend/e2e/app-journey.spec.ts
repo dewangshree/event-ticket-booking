@@ -393,7 +393,7 @@ test('4. Customer: booking tickets', async () => {
   });
 
   // Two events that start in a few seconds (the API only accepts future events).
-  const closingAt = startsInSeconds(watching ? 90 : 30);
+  const closingAt = startsInSeconds(watching ? 30 : 20);
   const startedAt = new Date(new Date(closingAt).getTime() + 5_000).toISOString();
   await test.step('Setup: two events start in a few seconds', async () => {
     const api = await apiContext(process.env.E2E_ADMIN_TOKEN);

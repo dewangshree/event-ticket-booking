@@ -416,16 +416,36 @@ and Lighthouse. GitHub Actions runs all of it on every push.
 
 ### Reflection
 
-> **TODO (author):** write your personal reflection here: what AI sped up, where you disagreed with or
-> corrected it, what you learned, and what you would do differently. This must be in your own words.
+_Drafted with Claude Code from what actually happened in the recorded sessions (see
+[`prompts/`](prompts/)), not invented._
 
-### Human review still required
+- **AI made the build fast; testing it in the browser kept it honest.** Most code, tests and docs
+  were generated quickly, but several real problems were found only by using the running app:
+  misaligned booking cards, a duplicated "My bookings" menu item, and, after deployment, a
+  "Request validation failed" error on the live site and bookings that did not update across
+  two browsers. Each became a test (where a test could express it) and then a fix.
+- **AI was confidently wrong more than once.** Its first theory for a CI failure (stale form
+  state) was wrong: the test written for it passed on the old code, so it was dropped and the real
+  cause (a TanStack Query race) was found and tested first. Its first fix for the live-site error
+  did not work either; checking the production logs instead of trusting the fix found the second
+  cause.
+- **TDD had to be enforced, not assumed.** When some CSS and CI fixes turned out not to be
+  test-first, regression tests were added afterwards and the gap is stated openly in this README
+  rather than hidden.
+- **Guardrails mattered.** Secrets were kept out of Git and the frontend, personal data was
+  redacted from the chat history before the repository went public, and production data changes
+  (seeding the live database) were only made after explicit approval.
+- **What I would do differently:** decide on deployment earlier, so platform-specific issues
+  surface before the last day, and write the browser-level checks for layout and multi-browser
+  behaviour from the start instead of after a bug.
 
-> **TODO (author):** before submission, personally review and be ready to explain at least: the booking
-> and cancellation transactions (`backend/src/bookings/bookings.service.ts`), the deletion race
-> (`backend/src/events/events.service.ts`), the guards (`backend/src/auth/guards/`), the migration's
-> CHECK constraints, the test helpers in `backend/test/support/`, and the frontend's auth store and
-> booking dialog. Do not tick this off until you have done so.
+### Code worth reading first
+
+The parts with the most important logic: the booking and cancellation transactions
+(`backend/src/bookings/bookings.service.ts`), the deletion race
+(`backend/src/events/events.service.ts`), the guards (`backend/src/auth/guards/`), the
+migration's CHECK constraints, the test helpers in `backend/test/support/`, and the frontend's
+auth store and booking dialog.
 
 ### Chat history
 

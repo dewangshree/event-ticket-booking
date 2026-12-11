@@ -1,5 +1,6 @@
 import { CalendarSearch, SearchX } from 'lucide-react';
 import { useCallback, useState } from 'react';
+import { BookingDialog } from '@/features/bookings/components/booking-dialog';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
 import { EmptyState, ErrorState } from '@/components/shared/states';
@@ -17,11 +18,13 @@ export default function DiscoverPage() {
   useDocumentTitle('Discover events');
   const { applied, draft, errors, change, clearAll, remove, goToPage } = useFilterDraft();
   const results = useEventResults(applied);
-  const [, setSelected] = useState<Event | null>(null);
+  const [selected, setSelected] = useState<Event | null>(null);
   const filtered = hasActiveFilters(applied);
   const onBook = useCallback((event: Event) => setSelected(event), []);
 
   const total = results.data?.meta.total ?? 0;
+  // Show the freshest copy of the selected event (seat counts refresh in the background).
+  const selectedEvent = selected ? (results.data?.data.find((e) => e.id === selected.id) ?? selected) : null;
 
   return (
     <div className="mx-auto max-w-(--container-page) px-4 py-8 sm:px-6 sm:py-10">
@@ -80,6 +83,10 @@ export default function DiscoverPage() {
           />
         )}
       </div>
+
+      {selectedEvent && (
+        <BookingDialog key={selectedEvent.id} event={selectedEvent} onClose={() => setSelected(null)} />
+      )}
     </div>
   );
 }

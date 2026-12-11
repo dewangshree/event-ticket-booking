@@ -4,10 +4,10 @@ Every AI session used for this assessment, kept exactly as each tool exports or 
 The only changes are the redactions the assessment allows (email address and local home-directory
 path).
 
-| Tool                            | File(s)                   | How it was produced                                                                                                                                                                                                                                                                                |
-| ------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code (VS Code extension) | `claude-code/*.jsonl`     | Native session transcripts that Claude Code stores under `~/.claude/projects/`, copied by [`scripts/export-claude-code-sessions.sh`](../scripts/export-claude-code-sessions.sh). The script replaces only the git email address with `<REDACTED_EMAIL>` and the home directory path with `<HOME>`. |
-| ChatGPT                         | not exportable, see below | Used in a company ChatGPT workspace where sharing and exporting are disabled, so the conversations themselves cannot be included. The briefs ChatGPT produced were pasted into Claude Code and are kept there verbatim.                                                                            |
+| Tool                            | File(s)               | How it was produced                                                                                                                                                                                                                                                                                |
+| ------------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code (VS Code extension) | `claude-code/*.jsonl` | Native session transcripts that Claude Code stores under `~/.claude/projects/`, copied by [`scripts/export-claude-code-sessions.sh`](../scripts/export-claude-code-sessions.sh). The script replaces only the git email address with `<REDACTED_EMAIL>` and the home directory path with `<HOME>`. |
+| ChatGPT                         | `chatgpt/*.md`        | Company workspace: sharing and export are disabled. The three briefs ChatGPT produced, exactly as they were pasted into Claude Code (see below).                                                                                                                                                   |
 
 Notes:
 
@@ -19,6 +19,12 @@ Notes:
 ChatGPT was used for requirements analysis and planning, in my company's ChatGPT workspace.
 That workspace does not allow shared links or data export, so the ChatGPT conversations
 themselves are not in this folder.
+
+The files in `chatgpt/` are the three briefs ChatGPT produced, copied character for character from
+the user messages in the Claude Code transcript (nothing edited or summarised):
+`01-implementation-brief.md`, `02-backend-completion-brief.md`, `03-frontend-brief.md`. They are the
+output of the ChatGPT conversations, not the full back-and-forth, which the workspace does not
+allow to be exported.
 
 What ChatGPT produced is not lost: each brief was pasted, unchanged, as a message into Claude Code,
 and those messages are in the Claude Code transcript exactly as sent

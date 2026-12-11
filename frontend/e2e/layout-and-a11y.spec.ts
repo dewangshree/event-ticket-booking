@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { apiContext, createEvent } from './support/api';
+import { apiContext, createEvent, uniqueSuffix } from './support/api';
 import { expect, startSignedIn, test } from './support/fixtures';
 
 const WIDTHS = [360, 390, 768, 1024, 1280, 1440];
@@ -12,9 +12,20 @@ const PAGES = [
 ] as const;
 
 test.beforeAll(async () => {
-  // Make sure lists are never empty, so the layouts under test actually render rows and cards.
+  // Lists are never empty, and they include the widest values the API accepts: a 40-character
+  // code and an unbroken 60-character name must still fit (CI caught a 18px overflow on Linux).
   const admin = await apiContext(process.env.E2E_ADMIN_TOKEN);
   await createEvent(admin);
+  const suffix = uniqueSuffix();
+  await createEvent(admin, {
+    code: `W-${suffix}`.padEnd(40, 'X').slice(0, 40),
+    name: `Widest${suffix}`.padEnd(60, 'W'),
+    venue: 'Jawaharlal Nehru International Convention and Exhibition Centre, Thiruvananthapuram',
+    ticketPrice: 999999.99,
+    availableSeats: 999999,
+    // Soonest first, so it is on the first page of every list.
+    startsAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+  });
   await admin.dispose();
 });
 

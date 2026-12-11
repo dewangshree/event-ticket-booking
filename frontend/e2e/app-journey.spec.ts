@@ -143,6 +143,15 @@ async function openMoreFilters() {
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
 }
 
+/** Asks the API directly to book as the user signed in on this tab; returns the HTTP status. */
+async function bookDirectly(eventId: string, tickets: unknown) {
+  const token = (await page.evaluate(() => sessionStorage.getItem('venuepass.session'))) ?? undefined;
+  const api = await apiContext(token);
+  const response = await api.post(`events/${eventId}/book`, { data: { tickets } });
+  await api.dispose();
+  return response.status();
+}
+
 /** Asks the API directly to cancel a booking as the given user; returns the HTTP status. */
 async function cancelAs(token: string | undefined, bookingId: string) {
   const api = await apiContext(token);
@@ -375,6 +384,16 @@ test('4. Customer: booking tickets', async () => {
     await page.keyboard.press('Escape');
     await expect(card(ev.theatre.name).getByText('5 seats left')).toBeVisible();
   });
+  await test.step('The server refuses them too: 0, 1.5, -1 and "2" get 400; 6 (more than 5) gets 409', async () => {
+    for (const bad of [0, 1.5, -1, '2']) expect(await bookDirectly(ids.theatre ?? '', bad)).toBe(400);
+    expect(await bookDirectly(ids.theatre ?? '', 6)).toBe(409);
+  });
+  await test.step('…and booking the sold-out event directly gets 409; seats are unchanged after a refresh', async () => {
+    expect(await bookDirectly(ids.soldOut ?? '', 1)).toBe(409);
+    await page.reload();
+    await expect(card(ev.theatre.name).getByText('5 seats left')).toBeVisible();
+    await expect(card(ev.soldOut.name).getByRole('button', { name: 'Sold out' })).toBeDisabled();
+  });
   await test.step('The + and − buttons change the count; 3 × ₹1,499.50 = ₹4,498.50 exactly', async () => {
     await card(ev.concert.name).getByRole('button', { name: 'Book tickets' }).click();
     await dialog.getByRole('button', { name: 'Increase tickets' }).click();
@@ -455,6 +474,9 @@ test('4. Customer: booking tickets', async () => {
     await expect(dialog.getByRole('heading', { name: 'Booking confirmed' })).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(card(ev.closing.name)).toHaveCount(0);
+  });
+  await test.step('Booking it directly through the API after the start is refused too (409)', async () => {
+    expect(await bookDirectly(ids.closing ?? '', 1)).toBe(409);
   });
   await test.step('At its start time, "Starting Now" switches to a disabled "Booking closed" button', async () => {
     await expect(card(ev.started.name).getByRole('button', { name: 'Book tickets' })).toBeEnabled();

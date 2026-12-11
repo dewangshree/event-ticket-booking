@@ -25,7 +25,7 @@ export const BookingTicket = memo(function BookingTicket({ booking, onCancel }: 
     <article
       aria-labelledby={titleId}
       className={cn(
-        'grid overflow-hidden rounded-lg border border-line bg-surface shadow-card sm:grid-cols-[6.5rem_minmax(0,1fr)_auto]',
+        'grid overflow-hidden rounded-lg border border-line bg-surface shadow-card sm:grid-cols-[6.5rem_minmax(0,1fr)_15rem]',
         isCancelled && 'bg-surface/70',
       )}
     >

@@ -43,6 +43,8 @@ export const test = base.extend<Fixtures>({
   page: async ({ page, signedInAs }, use) => {
     if (signedInAs) await startSignedIn(page, signedInAs);
     await use(page);
+    // When watching a slowed-down headed run, hold the final screen for a moment.
+    if (Number(process.env.PW_SLOWMO ?? 0) > 0) await page.waitForTimeout(2_000);
   },
   adminApi: async ({}, use) => {
     const api = await apiContext(tokenFor('admin'));

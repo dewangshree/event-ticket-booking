@@ -15,7 +15,8 @@ import { expect, test } from './support/fixtures';
  * dashboard, search and filters, booking, My bookings with Cancel, admin event management, and a
  * phone-sized layout. Watch it with: PW_SLOWMO=400 npx playwright test frontend-requirements --headed
  */
-test.describe.configure({ mode: 'serial', timeout: 120_000 });
+const watching = Number(process.env.PW_SLOWMO ?? 0) > 0;
+test.describe.configure({ mode: 'serial', timeout: watching ? 600_000 : 120_000 });
 
 const suffix = uniqueSuffix();
 const customer = {
@@ -71,6 +72,11 @@ test.beforeAll(async ({ browser }) => {
     reducedMotion: 'reduce',
     viewport: { width: 1440, height: 900 },
   });
+});
+
+test.afterEach(async () => {
+  // When watching a slowed-down headed run, hold the final screen for a moment.
+  if (watching) await page.waitForTimeout(2_000);
 });
 
 test.afterAll(async () => {

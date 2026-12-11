@@ -6,6 +6,8 @@ import { defineConfig, devices } from '@playwright/test';
  */
 const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:8088';
 const isCI = Boolean(process.env.CI);
+/** PW_SLOWMO (ms between actions) is for watching a headed run; it needs longer timeouts. */
+const slowMo = Number(process.env.PW_SLOWMO ?? 0);
 
 export default defineConfig({
   testDir: './e2e',
@@ -15,8 +17,8 @@ export default defineConfig({
   // Retries would hide flakiness; a failing test must be fixed, not retried.
   retries: 0,
   workers: isCI ? 2 : 4,
-  timeout: 45_000,
-  expect: { timeout: 10_000 },
+  timeout: slowMo ? 600_000 : 45_000,
+  expect: { timeout: slowMo ? 30_000 : 10_000 },
   reporter: isCI
     ? [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/e2e-junit.xml' }]]
     : [['list'], ['html', { open: 'never' }]],
@@ -32,7 +34,7 @@ export default defineConfig({
     // Set PW_CHANNEL=chrome to use an installed Google Chrome instead of Playwright's Chromium.
     channel: process.env.PW_CHANNEL,
     // PW_SLOWMO=400 with --headed slows every action down, to watch a run.
-    launchOptions: { slowMo: Number(process.env.PW_SLOWMO ?? 0) },
+    launchOptions: { slowMo },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },

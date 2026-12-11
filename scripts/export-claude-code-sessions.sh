@@ -4,6 +4,7 @@
 #
 # The only changes made are the redactions the assessment permits:
 #   - the git user's email address          -> <REDACTED_EMAIL>
+#     (also its part before the @ on its own, e.g. when it appears inside a search command)
 #   - the local home directory path ($HOME) -> <HOME>
 # Nothing is summarised, reordered or removed.
 #
@@ -29,6 +30,7 @@ for transcript in "$project_dir"/*.jsonl; do
   EMAIL="$email" HOME_DIR="$HOME" perl -pe '
     BEGIN { $e = $ENV{EMAIL}; $h = $ENV{HOME_DIR}; }
     s/\Q$e\E/<REDACTED_EMAIL>/g if length $e;
+    if (length $e) { ($l = $e) =~ s/\@.*//; s/\Q$l\E/<REDACTED_EMAIL>/gi if length $l >= 6; }
     s/\Q$h\E/<HOME>/g;
   ' "$transcript" > "$target_dir/$name"
   echo "Exported $name ($(wc -l < "$target_dir/$name" | tr -d ' ') lines)"

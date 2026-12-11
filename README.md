@@ -350,9 +350,9 @@ npm run test:e2e            # Playwright: frontend requirements and business rul
 npm run lint && npm run format:check && npm run typecheck
 ```
 
-Latest local run: 12 files, **112 tests, all passed**; Playwright end-to-end: **one ordered journey, 7 sections, all
-passed** against the real stack (auth, then the full customer side, then admin, then phone). Coverage: 90.3 % statements, 80.8 %
-branches, 92.0 % functions, 92.4 % lines. Details in [`docs/FRONTEND.md`](docs/FRONTEND.md#testing).
+Latest local run: 12 files, **113 tests, all passed**; Playwright end-to-end: **one ordered journey, 7 sections, all
+passed** against the real stack (auth, then the full customer side, then admin, then phone). Coverage: 90.5 % statements, 81.1 %
+branches, 92.4 % functions, 92.6 % lines. Details in [`docs/FRONTEND.md`](docs/FRONTEND.md#testing).
 
 ## CI
 

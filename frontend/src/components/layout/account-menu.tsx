@@ -1,5 +1,4 @@
-import { ChevronDown, LogOut, Ticket } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { ChevronDown, LogOut } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,7 +20,6 @@ const initials = (name: string) =>
 
 export function AccountMenu({ user }: { user: User }) {
   const signOut = useAuthStore((s) => s.signOut);
-  const navigate = useNavigate();
 
   return (
     <DropdownMenu>
@@ -46,10 +44,6 @@ export function AccountMenu({ user }: { user: User }) {
           )}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => void navigate('/bookings')}>
-          <Ticket aria-hidden />
-          My bookings
-        </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => signOut('user')}>
           <LogOut aria-hidden />
           Log out

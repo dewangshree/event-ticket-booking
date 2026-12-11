@@ -1,0 +1,90 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - 'infrastructure/nginx/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - 'infrastructure/nginx/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/frontend-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: frontend
+
+jobs:
+  verify:
+    name: Lint, format, type-check, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Tests with coverage
+        run: npm run test:cov
+
+      - name: Production build
+        run: npm run build
+
+      - name: Upload coverage and build output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-reports
+          path: |
+            frontend/coverage/
+            frontend/dist/
+          if-no-files-found: warn
+
+  image:
+    name: Nginx + SPA image and compose validation
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose file
+        run: docker compose config --quiet
+
+      - name: Build the Nginx runtime image (compiles the SPA)
+        run: docker build -f frontend/Dockerfile --target runtime -t venuepass-nginx:ci .
+
+      - name: Validate Nginx configuration inside the built image
+        run: docker run --rm --add-host api:127.0.0.1 venuepass-nginx:ci nginx -t

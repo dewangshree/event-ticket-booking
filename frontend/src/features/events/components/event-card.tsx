@@ -4,10 +4,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Event } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
-import { dateParts, hasStarted } from '@/lib/datetime';
+import { dateParts } from '@/lib/datetime';
 import { formatPrice } from '@/lib/money';
 import { CATEGORY_META, eventPhoto } from '../categories';
 import { bookingAvailability } from '../availability';
+import { useHasStarted } from '../hooks/use-has-started';
 
 interface EventCardProps {
   event: Event;
@@ -24,7 +25,7 @@ export const EventCard = memo(function EventCard({ event, onBook, priority = fal
   const titleId = useId();
   const { day, month, weekday, time } = dateParts(event.startsAt);
   const category = CATEGORY_META[event.category];
-  const availability = bookingAvailability(event, hasStarted(event.startsAt));
+  const availability = bookingAvailability(event, useHasStarted(event.startsAt));
 
   return (
     <article

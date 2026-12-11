@@ -15,8 +15,7 @@ cd frontend && npm ci && npm run dev
 ```
 
 Checks: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`,
-`npm run test:cov`, `npm run build`. End-to-end: `npm run test:e2e` with the stack running
-(see [`frontend/e2e/README.md`](../frontend/e2e/README.md)).
+`npm run test:cov`, `npm run build`.
 
 ## Structure
 
@@ -112,23 +111,11 @@ Latest local run: **10 files, 105 tests, all passed**. Coverage (excluding `comp
 The commit history pairs each `test(...)` commit, which failed when it was committed, with the
 `feat(...)` or `fix(...)` commit that made it pass.
 
-**End-to-end (Playwright, [`frontend/e2e/`](../frontend/e2e)).** 21 tests drive the built SPA
-through Nginx against the real API and PostgreSQL, with nothing mocked. They cover:
-
-- auth: redirect and return, bad credentials, registration validation, session restore,
-  refusal of admin pages, logout
-- discovery: name search, every filter in the URL across reloads, sold-out events, seat counts
-  refreshing on the 30 s poll (using Playwright's clock)
-- booking: validation, the exact total, confirmation, My bookings, cancellation with seats
-  returned, and a server-side `INSUFFICIENT_SEATS` shown on the field
-- admin: create with validation, edit, add seats, delete, duplicate code
-- no overflow of the page or of any scroll container at 360, 390, 768, 1024, 1280 and 1440 px
-- axe WCAG 2.1 A/AA scans of every page
-
-The E2E tests were written after the features they check, so they verify the features rather
-than drove them. Latest local run: 21 passed. The non-auth specs also passed 3 times in a row
-(63/63). axe found one real issue: the account menu's accessible name hid the visible user
-name (WCAG 2.5.3). It was fixed test-first.
+Full-stack behaviour was also checked in a real Chrome against the Docker stack, covering auth,
+filters, booking and cancellation, admin workflows and layouts from 360 to 1440 px. These checks
+found real defects, all fixed: fonts blocked by the CSP, Zod's eval probe, admin table overflow,
+long names overflowing cards, and an account-menu name that hid the visible user name (WCAG 2.5.3).
+A Playwright end-to-end suite is being developed and will be added to the repository and CI later.
 
 ## Performance (measured)
 

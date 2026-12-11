@@ -346,20 +346,17 @@ implementation as verification, and its commit message says so.
 cd frontend
 npm test                    # Vitest + React Testing Library (MSW for HTTP)
 npm run test:cov            # with coverage (frontend/coverage/)
-npm run test:e2e            # Playwright, against the running Docker stack (see frontend/e2e/README.md)
 npm run lint && npm run format:check && npm run typecheck
 ```
 
-Latest local run: 10 files, **105 tests, all passed**; Playwright end-to-end: **21 passed** against
-the real stack. Coverage: 89.7 % statements, 80.4 %
+Latest local run: 10 files, **105 tests, all passed**. Coverage: 89.7 % statements, 80.4 %
 branches, 91.2 % functions, 92.0 % lines. Details in [`docs/FRONTEND.md`](docs/FRONTEND.md#testing).
 
 ## CI
 
 [`.github/workflows/frontend-ci.yml`](.github/workflows/frontend-ci.yml) runs `npm ci`, ESLint,
 Prettier check, type-check, tests with coverage and the production build. A second job builds the
-Nginx + SPA image, runs `nginx -t` inside it and validates `docker-compose.yml`. A third starts the
-whole stack, seeds it and runs the Playwright end-to-end suite, uploading the report and traces.
+Nginx + SPA image, runs `nginx -t` inside it and validates `docker-compose.yml`.
 
 [`.github/workflows/backend-ci.yml`](.github/workflows/backend-ci.yml) runs on pushes to `main` and on
 pull requests that touch the backend:

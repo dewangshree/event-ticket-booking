@@ -200,6 +200,47 @@ describe('edit event', () => {
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Edit event' })).not.toBeInTheDocument());
   });
 
+  it('shows the saved change even when a table search was still loading during the save', async () => {
+    let searches = 0;
+    let saved = false;
+    let releaseSearch = () => {};
+    const searchGate = new Promise<void>((resolve) => (releaseSearch = resolve));
+    serveAdminEvents([ritviz]);
+    server.use(
+      http.get('*/api/events/search', async () => {
+        searches += 1;
+        const first = searches === 1;
+        const snapshot = saved ? { ...ritviz, ticketPrice: '1999.00' } : ritviz;
+        if (first) await searchGate; // read before the save, answered after it
+        return HttpResponse.json(page([snapshot]));
+      }),
+      http.put(`*/api/events/${ritviz.id}`, () => {
+        saved = true;
+        setTimeout(releaseSearch, 150);
+        return HttpResponse.json({ ...ritviz, ticketPrice: '1999.00' });
+      }),
+    );
+    const { user } = renderApp('/admin/events', { as: admin });
+    const row = await rowFor('Ritviz Live in Pune');
+    await user.type(screen.getByRole('searchbox', { name: 'Search events' }), 'Ritviz');
+    await waitFor(() => expect(searches).toBe(1)); // the search is now in flight
+
+    await user.click(within(row).getByRole('button', { name: 'Edit Ritviz Live in Pune' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Edit event' });
+    const price = within(dialog).getByLabelText(/^Ticket price/);
+    await user.clear(price);
+    await user.type(price, '1999');
+    await user.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+
+    expect(await screen.findByText('Event updated')).toBeInTheDocument();
+    await waitFor(
+      () => expect(within(screen.getByRole('table')).getByText('₹1,999.00')).toBeInTheDocument(),
+      {
+        timeout: 3000,
+      },
+    );
+  });
+
   it('maps a duplicate code to the code field', async () => {
     server.use(
       http.put(`*/api/events/${ritviz.id}`, () =>

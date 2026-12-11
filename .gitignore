@@ -18,10 +18,6 @@ backend/coverage/
 junit*.xml
 frontend/test-results/
 frontend/playwright-report/
-# Playwright suite kept local-only for now
-frontend/e2e/
-frontend/playwright.config.ts
-frontend/tsconfig.e2e.json
 
 # Logs & OS noise
 *.log

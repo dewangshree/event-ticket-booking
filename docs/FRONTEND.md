@@ -105,8 +105,8 @@ updates would conflict with the no-optimistic-booking rule.
 Vitest + React Testing Library, with MSW mocking the HTTP layer at the network boundary. Tests
 render the real router and providers (`src/test/render.tsx`) and query by role and label.
 
-Latest local run: **10 files, 105 tests, all passed**. Coverage (excluding `components/ui` and
-`main.tsx`): **89.7 % statements, 80.4 % branches, 91.2 % functions, 92.0 % lines**.
+Latest local run: **11 files, 110 tests, all passed**. Coverage (excluding `components/ui` and
+`main.tsx`): **90.3 % statements, 80.8 % branches, 92.0 % functions, 92.4 % lines**.
 
 The commit history pairs each `test(...)` commit, which failed when it was committed, with the
 `feat(...)` or `fix(...)` commit that made it pass.
@@ -115,7 +115,20 @@ Full-stack behaviour was also checked in a real Chrome against the Docker stack,
 filters, booking and cancellation, admin workflows and layouts from 360 to 1440 px. These checks
 found real defects, all fixed: fonts blocked by the CSP, Zod's eval probe, admin table overflow,
 long names overflowing cards, and an account-menu name that hid the visible user name (WCAG 2.5.3).
-A Playwright end-to-end suite is being developed and will be added to the repository and CI later.
+**End-to-end (Playwright, [`frontend/e2e/`](../frontend/e2e)).** 11 tests check the kata's business
+rules through the UI against the real stack:
+
+- unique event codes on create and update
+- ticket count: whole number, at least 1, not above the seats available, and seats unchanged after
+  a rejection
+- no booking once an event has started
+- the booking record: tickets, exact total, booking time, status, price kept after a price change,
+  and visible only to its owner
+- cancellation: seats returned, no second cancellation, none after the start
+
+Latest local run: 11 passed. Repeated twice in one run: 22/22. `npm run test:e2e` runs them with
+the stack up; see [`frontend/e2e/README.md`](../frontend/e2e/README.md). CI runs them on every
+push.
 
 ## Performance (measured)
 

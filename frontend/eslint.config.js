@@ -5,8 +5,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  // e2e/ is a local-only Playwright suite for now (not in the repository).
-  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results', 'e2e', 'playwright.config.ts'] },
+  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.strictTypeChecked],
@@ -50,5 +49,16 @@ export default tseslint.config(
   {
     files: ['**/*.test.{ts,tsx}', 'src/test/**'],
     rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
+    // Playwright fixtures receive a callback named `use`, which the React hooks rule mistakes for
+    // React's use(); fixtures without dependencies must destructure an empty object.
+    files: ['e2e/**/*.ts', 'playwright.config.ts'],
+    languageOptions: { globals: globals.node },
+    rules: {
+      'react-hooks/rules-of-hooks': 'off',
+      'react-refresh/only-export-components': 'off',
+      'no-empty-pattern': 'off',
+    },
   },
 );

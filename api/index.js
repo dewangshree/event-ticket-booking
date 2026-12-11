@@ -1,8 +1,22 @@
-// Vercel Function: every /api request is rewritten here (see vercel.json) and handled by the
-// compiled NestJS application from backend/dist, with the same pipeline as the Docker stack.
-//
-// The Neon integration provides a pooled DATABASE_URL and a direct DATABASE_URL_UNPOOLED.
-// The API's interactive transactions use the direct connection.
 if (process.env.DATABASE_URL_UNPOOLED) process.env.DATABASE_URL = process.env.DATABASE_URL_UNPOOLED;
 
-module.exports = require('../backend/dist/serverless').default;
+const app = require('../backend/dist/serverless').default;
+
+// The "/api/:path*" rewrite in vercel.json makes Vercel append the matched
+// path as an extra "path" query parameter. The API rejects unknown query
+// fields, so remove only that added parameter before Nest sees the request.
+function stripRewriteParam(url) {
+  const [pathname, query] = url.split('?');
+  if (!query) return url;
+  const params = new URLSearchParams(query);
+  if (params.get('path') !== pathname.replace(/^\/api\/?/, '')) return url;
+  params.delete('path');
+  const rest = params.toString();
+  return rest ? `${pathname}?${rest}` : pathname;
+}
+
+module.exports = (req, res) => {
+  req.url = stripRewriteParam(req.url);
+  return app(req, res);
+};
+module.exports.stripRewriteParam = stripRewriteParam;

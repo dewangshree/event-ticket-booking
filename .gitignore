@@ -16,6 +16,8 @@ build/
 coverage/
 backend/coverage/
 junit*.xml
+frontend/test-results/
+frontend/playwright-report/
 
 # Logs & OS noise
 *.log

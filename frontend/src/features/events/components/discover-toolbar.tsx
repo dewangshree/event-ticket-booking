@@ -66,6 +66,7 @@ export function DiscoverToolbar({ draft, errors, onChange }: DiscoverToolbarProp
       <div
         role="group"
         aria-label="Category"
+        data-scroll-region
         className="mt-3 flex [scrollbar-width:thin] gap-2 overflow-x-auto pb-1"
       >
         <CategoryButton label="All" active={draft.category === ''} onClick={() => onChange('category', '')} />

@@ -1,4 +1,5 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
+import { focusManager } from '@tanstack/react-query';
 import { delay } from 'msw';
 import { describe, expect, it } from 'vitest';
 import type { Booking } from '@/lib/api/types';
@@ -159,6 +160,48 @@ describe('my bookings', () => {
 
     expect(await screen.findByText(expected)).toBeInTheDocument();
   });
+
+  it('shows a cancellation made in another browser as soon as this window is focused again', async () => {
+    const state = serveBookings([confirmed]);
+    renderApp('/bookings', { as: customer });
+    const item = await screen.findByRole('article', { name: 'Ritviz Live in Pune' });
+    expect(within(item).getByText('Confirmed')).toBeInTheDocument();
+
+    // The same customer cancels this booking from another browser.
+    state.bookings = [
+      { ...confirmed, status: 'CANCELLED', cancelledAt: '2026-12-11T10:00:00.000Z', canCancel: false },
+    ];
+    act(() => {
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+    });
+
+    const updated = await screen.findByRole('article', { name: 'Ritviz Live in Pune' });
+    await waitFor(() => expect(within(updated).getByText('Cancelled')).toBeInTheDocument());
+    expect(within(updated).queryByRole('button', { name: 'Cancel booking' })).not.toBeInTheDocument();
+    act(() => focusManager.setFocused(undefined));
+  });
+
+  it('picks up a change made in another browser within a few seconds, without any refresh', async () => {
+    const state = serveBookings([confirmed]);
+    renderApp('/bookings', { as: customer });
+    const item = await screen.findByRole('article', { name: 'Ritviz Live in Pune' });
+    expect(within(item).getByText('Confirmed')).toBeInTheDocument();
+
+    state.bookings = [
+      { ...confirmed, status: 'CANCELLED', cancelledAt: '2026-12-11T10:00:00.000Z', canCancel: false },
+    ];
+
+    await waitFor(
+      () =>
+        expect(
+          within(screen.getByRole('article', { name: 'Ritviz Live in Pune' })).getByText('Cancelled'),
+        ).toBeInTheDocument(),
+      {
+        timeout: 7_000,
+      },
+    );
+  }, 10_000);
 
   it('guides new customers back to discovery when there are no bookings', async () => {
     serveBookings([]);

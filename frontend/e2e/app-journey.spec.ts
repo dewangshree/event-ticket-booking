@@ -171,6 +171,36 @@ async function myBookings() {
   return { token, byEvent: (name: string) => bookings.find((b) => b.event.name === name)?.id ?? '' };
 }
 
+/** Layout facts measured in the browser, for the visual regression checks. */
+const layout = {
+  /** Left edge (px) of the price column on every booking card. */
+  priceColumnEdges: () =>
+    page.$$eval('article', (cards) =>
+      cards.map((c) => Math.round(c.children[2]?.getBoundingClientRect().left ?? -1)),
+    ),
+  /** Texts of table cells (by data-label) whose text wraps onto more than one line. */
+  wrappedCells: (labels: string[]) =>
+    page.evaluate((wanted) => {
+      const lines = (el: Element) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+      };
+      return wanted.flatMap((label) =>
+        [...document.querySelectorAll(`td[data-label="${label}"]`)]
+          .filter((td) => lines(td) > 1)
+          .map((td) => td.textContent),
+      );
+    }, labels),
+  /** Whether the admin table fits inside its container (nothing clipped or scrolled). */
+  tableFits: () =>
+    page.evaluate(() => {
+      const table = document.querySelector('table');
+      return !!table?.parentElement && table.scrollWidth <= table.parentElement.clientWidth;
+    }),
+  pageFits: () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+};
+
 async function showJourneyEvents() {
   await page.goto(`/?venue=${encodeURIComponent(venue)}`);
   await expect(h1('Upcoming events')).toBeVisible();
@@ -275,6 +305,16 @@ test('2. Customer: tabs, account menu and the events dashboard', async () => {
     const photo = concert.locator('img');
     await expect
       .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+      .toBe(true);
+  });
+  await test.step('The app’s own fonts load (not blocked by the Content-Security-Policy)', async () => {
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          await document.fonts.ready;
+          return [...document.fonts].some((font) => font.status === 'loaded');
+        }),
+      )
       .toBe(true);
   });
   await test.step('A free event shows "Free" as its price', async () => {
@@ -559,6 +599,11 @@ test('5. Customer: My bookings and cancellation', async ({ browser }) => {
     await statusFilter.getByRole('button', { name: /^All/ }).click();
     await expect(concert).toBeVisible();
   });
+  await test.step('Every booking card’s price column starts at the same place (cards line up)', async () => {
+    const edges = await layout.priceColumnEdges();
+    expect(edges.length).toBeGreaterThan(2);
+    expect(new Set(edges).size).toBe(1);
+  });
   await test.step('Back on Discover the 3 seats have returned: 50 seats left', async () => {
     await showJourneyEvents();
     await expect(card(ev.concert.name).getByText('50 seats left')).toBeVisible();
@@ -619,6 +664,12 @@ test('6. Admin: manage events', async () => {
     const soldOut = page.getByRole('row').filter({ hasText: ev.soldOut.code });
     await expect(soldOut.getByText('₹650.00')).toBeVisible();
     await expect(soldOut.getByText('Sold out', { exact: true })).toBeVisible();
+  });
+  await test.step('The table fits its box at 1440 px and short cells ("Conference", seat counts) never break mid-word', async () => {
+    await tableSearch.fill(suffix);
+    await expect(page.getByRole('row').filter({ hasText: ev.free.code })).toBeVisible();
+    await expect.poll(layout.tableFits).toBe(true);
+    await expect.poll(() => layout.wrappedCells(['Category', 'Seats', 'Price'])).toEqual([]);
   });
   await test.step('"New event": submitting the empty form shows an error on each field', async () => {
     await mainNav().getByRole('link', { name: 'New event' }).click();
@@ -682,6 +733,16 @@ test('6. Admin: manage events', async () => {
 // =============================================================================================
 
 test('7. Phone layout', async () => {
+  for (const width of [1024, 1280]) {
+    await test.step(`At ${width} px the admin page has no sideways overflow`, async () => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/admin/events');
+      await expect(h1('Event management')).toBeVisible();
+      await expect(page.getByRole('row').nth(1)).toBeVisible(); // wait for the events to load
+      await expect.poll(layout.pageFits).toBe(true);
+      if (width >= 1280) await expect.poll(layout.tableFits).toBe(true);
+    });
+  }
   await test.step('Resize to a phone (390 × 844)', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
   });

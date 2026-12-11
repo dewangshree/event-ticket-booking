@@ -244,3 +244,16 @@ describe('route protection and session', () => {
     expect(await screen.findByRole('heading', { name: /page not found/i })).toBeInTheDocument();
   });
 });
+
+describe('account menu', () => {
+  it('names the menu with the visible user name, then signs out from it (WCAG 2.5.3 label in name)', async () => {
+    const { user, router } = renderApp('/', { as: customer });
+
+    const trigger = await screen.findByRole('button', { name: 'Asha Verma, account menu' });
+    await user.click(trigger);
+    await user.click(await screen.findByRole('menuitem', { name: 'Log out' }));
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
+    expect(sessionStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
+  });
+});

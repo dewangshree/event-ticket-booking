@@ -27,7 +27,9 @@ export default tseslint.config(
   },
   {
     // shadcn/ui primitives export variants next to components by design.
-    files: ['src/components/ui/**/*.tsx'],
+    // shadcn/ui primitives export variants next to components by design; the route table is
+    // configuration (it declares lazy page components), not a hot-reloaded component module.
+    files: ['src/components/ui/**/*.tsx', 'src/app/router/routes.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {

@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
-import { toApiError } from '@/lib/api/errors';
+import { toApiError, type ApiError } from '@/lib/api/errors';
 
 const MAX_READ_RETRIES = 2;
 
@@ -26,4 +26,11 @@ export function createQueryClient(): QueryClient {
       mutations: { retry: false },
     },
   });
+}
+
+declare module '@tanstack/react-query' {
+  interface Register {
+    /** Every query/mutation rejects with ApiError (the API client normalises all failures). */
+    defaultError: ApiError;
+  }
 }

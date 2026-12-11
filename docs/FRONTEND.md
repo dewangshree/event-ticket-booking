@@ -85,7 +85,7 @@ real browser were fixed in the app instead of by relaxing the policy:
 | Route `errorElement`         | `routes.tsx`                                                                          | render errors show a recovery page, not a blank screen                              |
 | `useReducer`                 | `features/events/hooks/use-filter-draft.ts`                                           | filter draft with a generation counter, so a stale debounced value is never applied |
 | State adjusted during render | same file                                                                             | resyncs the draft when the URL changes (back/forward) without an extra effect pass  |
-| `memo`                       | `event-card.tsx`, `booking-ticket.tsx`, `events-table.tsx`                            | the 5 s refetch does not re-render unchanged cards and rows                        |
+| `memo`                       | `event-card.tsx`, `booking-ticket.tsx`, `events-table.tsx`                            | the 5 s refetch does not re-render unchanged cards and rows                         |
 | `useId`                      | form fields, cards, tickets                                                           | stable ids for `aria-labelledby` and `aria-describedby`                             |
 | `useWatch` (React Hook Form) | `booking-dialog.tsx`, `add-seats-dialog.tsx`                                          | the live total and seat preview re-render only the part that changes                |
 | Custom hooks                 | `use-debounced-value`, `use-document-title`, `use-event-results`, feature query hooks | keep pages thin                                                                     |

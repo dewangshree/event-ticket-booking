@@ -110,7 +110,7 @@ describe('create event', () => {
   async function fillValidEvent(user: ReturnType<typeof renderApp>['user']) {
     await user.type(await screen.findByLabelText(/^Event code/), 'jazz-blr-2099');
     await user.type(screen.getByLabelText(/^Event name/), '  Jazz by the Lake ');
-    await user.type(screen.getByLabelText(/^Venue/), 'Ulsoor Lake, Bengaluru');
+    await user.type(screen.getByLabelText(/^Venue\b/), 'Ulsoor Lake, Bengaluru');
     await user.selectOptions(screen.getByLabelText(/^Category/), 'CONCERT');
     await user.type(screen.getByLabelText(/^Date and time/), '2099-03-01T19:30');
     await user.type(screen.getByLabelText(/^Ticket price/), '799.50');
@@ -320,6 +320,7 @@ describe('delete event', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Delete event' }));
 
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(/confirmed bookings/i);
-    expect(screen.getByRole('cell', { name: 'Ritviz Live in Pune' })).toBeInTheDocument();
+    // The modal hides the page behind it from assistive technology, hence `hidden: true`.
+    expect(screen.getByRole('cell', { name: 'Ritviz Live in Pune', hidden: true })).toBeInTheDocument();
   });
 });

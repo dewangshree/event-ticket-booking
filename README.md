@@ -6,6 +6,17 @@ add seats. A **NestJS + PostgreSQL** API guarantees that seats are never oversol
 concurrent requests, and **VenuePass**, a **React + Tailwind** single-page app, puts it all in the
 browser.
 
+<p align="center">
+  <a href="https://venuepass-tickets.vercel.app"><img alt="Open the live app" src="https://img.shields.io/badge/%F0%9F%9A%80_Live_app-venuepass--tickets.vercel.app-0F766E?style=for-the-badge"></a>
+  &nbsp;
+  <a href="https://drive.google.com/file/d/1OpbWWs3-xP81xZA72vcT8-fMWatCyEzG/view?usp=sharing"><img alt="Watch the demo video" src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_Demo_video-Watch_on_Google_Drive-DC2626?style=for-the-badge"></a>
+</p>
+
+> [!TIP]
+> **🚀 Live app:** **https://venuepass-tickets.vercel.app**<br>
+> **▶️ Demo video:** **[Watch the screen recording on Google Drive](https://drive.google.com/file/d/1OpbWWs3-xP81xZA72vcT8-fMWatCyEzG/view?usp=sharing)**<br>
+> Sign in with a [demo account](#demo-accounts), for example `admin@ticketing.local` / `Admin@12345`.
+
 [![Backend CI](https://github.com/dewangshree/event-ticket-booking/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/dewangshree/event-ticket-booking/actions/workflows/backend-ci.yml)
 [![Frontend CI](https://github.com/dewangshree/event-ticket-booking/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/dewangshree/event-ticket-booking/actions/workflows/frontend-ci.yml)
 ![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)
@@ -21,6 +32,7 @@ browser.
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Source**                       | https://github.com/dewangshree/event-ticket-booking                                                                                                                                     |
 | **Live app**                     | **https://venuepass-tickets.vercel.app** (API health: [/api/health](https://venuepass-tickets.vercel.app/api/health), docs: [/api/docs](https://venuepass-tickets.vercel.app/api/docs)) |
+| **Demo video**                   | **[Watch on Google Drive](https://drive.google.com/file/d/1OpbWWs3-xP81xZA72vcT8-fMWatCyEzG/view?usp=sharing)**                                                                         |
 | **App / API / API docs (local)** | http://localhost:8088 · http://localhost:8088/api · http://localhost:8088/api/docs (Swagger)                                                                                            |
 | **Test reports**                 | Backend: [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) · Frontend: [`reports/frontend/TEST_REPORT.md`](reports/frontend/TEST_REPORT.md)                            |
 | **API contract**                 | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md)                                                                                                                                          |

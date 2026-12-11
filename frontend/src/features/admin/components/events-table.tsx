@@ -77,7 +77,7 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
               <td data-label="Event" className={`${cell} font-semibold text-ink`}>
                 {event.name}
               </td>
-              <td data-label="Category" className={cell}>
+              <td data-label="Category" className={`${cell} whitespace-nowrap`}>
                 {categoryLabel(event.category)}
               </td>
               <td data-label="Venue" className={`${cell} text-muted`}>
@@ -97,7 +97,7 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
               <td data-label="Price" className={`${cell} text-right font-medium whitespace-nowrap`}>
                 {formatPrice(event.ticketPrice)}
               </td>
-              <td data-label="Seats" className={`${cell} text-right tabular-nums`}>
+              <td data-label="Seats" className={`${cell} text-right whitespace-nowrap tabular-nums`}>
                 {event.availableSeats.toLocaleString('en-IN')}
               </td>
               <td data-label="Status" className={cell}>

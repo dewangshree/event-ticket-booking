@@ -449,5 +449,8 @@ auth store and booking dialog.
 
 ### Chat history
 
-All AI sessions for this assessment are in [`prompts/`](prompts/), as described in
-[`prompts/README.md`](prompts/README.md).
+The Claude Code sessions are in [`prompts/`](prompts/), as described in
+[`prompts/README.md`](prompts/README.md). ChatGPT was used in a company workspace where sharing and
+exporting are disabled, so those conversations could not be exported; the planning briefs it
+produced were pasted into Claude Code unchanged and are in that transcript (the prompts README
+lists where).

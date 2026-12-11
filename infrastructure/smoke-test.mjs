@@ -55,9 +55,22 @@ expectStatus('GET /api/docs (Swagger UI)', await call('GET', '/api/docs'), 200);
 const docs = await call('GET', '/api/docs-json');
 expectStatus('GET /api/docs-json', docs, 200);
 check('OpenAPI lists booking endpoint', Boolean(docs.json?.paths?.['/api/events/{id}/book']));
-const outside = await call('GET', '/');
-expectStatus('GET / (reserved for frontend)', outside, 404);
-check('Nginx 404 is JSON', outside.json?.code === 'NOT_FOUND');
+// Frontend (VenuePass SPA served by the same Nginx)
+const spa = await call('GET', '/');
+expectStatus('GET / serves the SPA', spa, 200);
+check('SPA shell is HTML', spa.headers.get('content-type')?.includes('text/html') && spa.text.includes('<div id="root">'));
+check('SPA has a Content-Security-Policy', Boolean(spa.headers.get('content-security-policy')));
+check('SPA shell is revalidated (no-cache)', spa.headers.get('cache-control') === 'no-cache');
+const deepLink = await call('GET', '/admin/events');
+check('client-side route survives a refresh', deepLink.status === 200 && deepLink.text.includes('<div id="root">'));
+const asset = spa.text.match(/\/assets\/[^"]+\.js/)?.[0];
+const assetResponse = asset ? await call('GET', asset) : undefined;
+check('hashed asset is immutable JavaScript', Boolean(
+  assetResponse?.status === 200 &&
+    assetResponse.headers.get('content-type')?.includes('javascript') &&
+    assetResponse.headers.get('cache-control')?.includes('immutable'),
+));
+expectStatus('missing asset is a real 404', await call('GET', '/assets/does-not-exist.js'), 404);
 expectStatus('GET /api/unknown (API 404)', await call('GET', '/api/unknown'), 404);
 
 // Auth

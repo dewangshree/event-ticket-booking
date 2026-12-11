@@ -1,6 +1,8 @@
-# Local stack: Nginx (entry point) -> NestJS API -> PostgreSQL, plus a one-off migration job.
+# Local stack: Nginx (VenuePass SPA + reverse proxy) -> NestJS API -> PostgreSQL,
+# plus a one-off migration job.
 #   cp .env.example .env        # optional: defaults below work for local use
 #   docker compose up --build
+# App:     http://localhost:8088
 # API:     http://localhost:8088/api
 # Swagger: http://localhost:8088/api/docs
 # Seed development data (never runs in production):
@@ -68,20 +70,23 @@ services:
     stop_grace_period: 15s
     restart: unless-stopped
 
+  # Public entry point: serves the React build and reverse-proxies /api to the API.
+  # The image (frontend/Dockerfile) bakes in the SPA and infrastructure/nginx/ configuration.
   nginx:
-    image: nginx:1.28.3-alpine
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: runtime
     ports:
       # Loopback by default: the local stack uses development defaults (e.g. JWT_SECRET).
       # Set HTTP_BIND=0.0.0.0 to expose it on the network.
       - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8088}:80"
-    volumes:
-      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./infrastructure/nginx/conf.d:/etc/nginx/conf.d:ro
     depends_on:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      # Healthy only when the SPA shell is served.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
       interval: 10s
       timeout: 3s
       retries: 3

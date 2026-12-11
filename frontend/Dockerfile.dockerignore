@@ -1,0 +1,13 @@
+# Used by BuildKit for frontend/Dockerfile (build context = repository root).
+# Only the frontend sources and the Nginx configuration are sent to the builder.
+*
+!frontend/
+!infrastructure/nginx/
+frontend/node_modules
+frontend/dist
+frontend/coverage
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+**/*.log
+**/.DS_Store

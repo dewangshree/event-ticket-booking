@@ -603,17 +603,17 @@ Taken from the running app with the seed data. All of them are in [`docs/screens
 
 |                                                                      |                                                                |
 | -------------------------------------------------------------------- | -------------------------------------------------------------- |
-| ![Sign in](docs/screenshots/01-login-1440.png)                       | ![Upcoming events](docs/screenshots/02-discover-1440.png)      |
+| ![Sign in](docs/screenshots/sign-in.png)                       | ![Upcoming events](docs/screenshots/discover.png)      |
 | Sign in                                                              | Upcoming events                                                |
-| ![Filters](docs/screenshots/03-filters-1440.png)                     | ![Booking dialog](docs/screenshots/04-booking-dialog-1440.png) |
+| ![Filters](docs/screenshots/discover-filters.png)                     | ![Booking dialog](docs/screenshots/booking-dialog.png) |
 | Search and filters (kept in the URL)                                 | Booking with an exact total                                    |
-| ![Booking confirmed](docs/screenshots/05-booking-confirmed-1440.png) | ![My bookings](docs/screenshots/06-my-bookings-1440.png)       |
+| ![Booking confirmed](docs/screenshots/booking-confirmed.png) | ![My bookings](docs/screenshots/my-bookings.png)       |
 | Booking confirmed                                                    | My bookings                                                    |
-| ![Cancel booking](docs/screenshots/07-cancel-confirm-1440.png)       | ![Event management](docs/screenshots/08-admin-events-1440.png) |
+| ![Cancel booking](docs/screenshots/cancel-booking.png)       | ![Event management](docs/screenshots/admin-events.png) |
 | Cancelling a booking                                                 | Admin: event management                                        |
-| ![Create validation](docs/screenshots/09-create-validation-1440.png) | ![Edit event](docs/screenshots/10-edit-dialog-1440.png)        |
+| ![Create validation](docs/screenshots/admin-create-validation.png) | ![Edit event](docs/screenshots/admin-edit-event.png)        |
 | Admin: field-level validation                                        | Admin: editing an event                                        |
-| ![Mobile discover](docs/screenshots/12-discover-390.png)             | ![Mobile admin](docs/screenshots/12-admin-390.png)             |
+| ![Mobile discover](docs/screenshots/phone-discover.png)             | ![Mobile admin](docs/screenshots/phone-admin.png)             |
 | Phone (390 px)                                                       | Admin on a phone (390 px)                                      |
 
 ---

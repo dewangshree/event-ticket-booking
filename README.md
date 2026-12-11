@@ -133,6 +133,7 @@ Every requirement of the assessment, where it is implemented and how it is prove
 - **Search and filters:** event name, category tabs, venue, date range and min/max price; invalid ranges are flagged; every filter is kept in the URL
 - **Booking:** choose 1 to N tickets with a stepper, see the exact total, confirm; the button turns into "Sold out" or "Booking closed" as soon as that is true
 - **My bookings:** every booking with its reference, tickets, price paid, total, booking time and status; filter by status; cancel (with confirmation) until the event starts
+- **Near-realtime:** seat counts, My bookings and the admin table update on their own within about 5 s when something changes in another browser, and immediately when you switch back to the window
 
 ### Admin
 
@@ -248,6 +249,10 @@ Docker stack). Frontend environment variables are public by design; none hold se
   total that is not `unit_price × tickets`, and inconsistent cancellation data.
 - **Secure by default.** Every route needs a JWT unless marked public; admin routes check the
   role from the database, not from the token; prices never come from the client.
+- **Near-realtime without WebSockets.** Visible lists poll every 5 s while the tab is in the
+  foreground and refetch on window focus, so changes from other browsers appear without a page
+  refresh. Vercel functions cannot hold long-lived connections, so polling is used instead of
+  push; the server stays the source of truth for every booking.
 - **Exact money.** `numeric` in PostgreSQL and `Decimal` in code; the price is copied into the
   booking, so later price changes never alter it.
 - **Frontend state is simple.** Server data in TanStack Query, filters in the URL, only the

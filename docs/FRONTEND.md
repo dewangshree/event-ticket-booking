@@ -38,8 +38,11 @@ Checks: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`,
   `AbortSignal` TanStack Query passes to Axios.
 - **Auth** is the only client state in Zustand. The query cache is cleared whenever the token
   changes, so one user's data is never shown to the next.
-- **Live seat counts:** there is no push channel in the API, so event and admin lists refetch
-  every 30 s and when the window regains focus. Every booking, cancellation or admin change also
+- **Near-realtime updates:** there is no push channel in the API (and Vercel functions cannot hold
+  WebSocket connections), so the event list, the admin table and My bookings refetch every 5 s
+  while the tab is visible and immediately when the window regains focus
+  (`src/lib/query/live-refresh.ts`). A cancellation or booking made in another browser shows up
+  within about 5 s without a page refresh. Every booking, cancellation or admin change also
   invalidates the affected queries.
 
 ## Booking correctness
@@ -82,7 +85,7 @@ real browser were fixed in the app instead of by relaxing the policy:
 | Route `errorElement`         | `routes.tsx`                                                                          | render errors show a recovery page, not a blank screen                              |
 | `useReducer`                 | `features/events/hooks/use-filter-draft.ts`                                           | filter draft with a generation counter, so a stale debounced value is never applied |
 | State adjusted during render | same file                                                                             | resyncs the draft when the URL changes (back/forward) without an extra effect pass  |
-| `memo`                       | `event-card.tsx`, `booking-ticket.tsx`, `events-table.tsx`                            | the 30 s refetch does not re-render unchanged cards and rows                        |
+| `memo`                       | `event-card.tsx`, `booking-ticket.tsx`, `events-table.tsx`                            | the 5 s refetch does not re-render unchanged cards and rows                        |
 | `useId`                      | form fields, cards, tickets                                                           | stable ids for `aria-labelledby` and `aria-describedby`                             |
 | `useWatch` (React Hook Form) | `booking-dialog.tsx`, `add-seats-dialog.tsx`                                          | the live total and seat preview re-render only the part that changes                |
 | Custom hooks                 | `use-debounced-value`, `use-document-title`, `use-event-results`, feature query hooks | keep pages thin                                                                     |

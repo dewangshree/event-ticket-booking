@@ -21,11 +21,12 @@ browser.
 
 [![Backend CI](https://github.com/dewangshree/event-ticket-booking/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/dewangshree/event-ticket-booking/actions/workflows/backend-ci.yml)
 [![Frontend CI](https://github.com/dewangshree/event-ticket-booking/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/dewangshree/event-ticket-booking/actions/workflows/frontend-ci.yml)
+![Node.js](https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-329_passing-brightgreen)
@@ -170,11 +171,11 @@ Every requirement of the assessment, where it is implemented and how it is prove
 
 | Layer             | Technology                                                                                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Backend           | Node.js 24, TypeScript 5.9 (`strict`), NestJS 11, Prisma 6.19, PostgreSQL 16                                                                                 |
+| Backend           | **Node.js 24** + **TypeScript 5.9** (`strict`), **NestJS 11**, Prisma 6.19, **PostgreSQL 16**                                                                |
 | Auth and security | JWT (`@nestjs/jwt`), bcrypt, `@nestjs/throttler`, Helmet, class-validator                                                                                    |
 | Frontend          | React 19, TypeScript (`strict`), Vite 8, Tailwind CSS 4, React Router, TanStack Query, Zustand, React Hook Form + Zod, Axios, Radix UI, Sonner, Lucide icons |
 | Testing           | Jest 30 + Supertest against real PostgreSQL (backend); Vitest + React Testing Library + MSW (frontend); Playwright (end-to-end, full stack)                  |
-| Delivery          | Docker (multi-stage), Docker Compose, Nginx, GitHub Actions                                                                                                  |
+| Delivery          | Docker (multi-stage), Docker Compose, Nginx, GitHub Actions; live on Vercel with a Neon PostgreSQL database                                                  |
 | API docs          | Swagger / OpenAPI at `/api/docs`                                                                                                                             |
 
 ---

@@ -15,7 +15,8 @@ cd frontend && npm ci && npm run dev
 ```
 
 Checks: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`,
-`npm run test:cov`, `npm run build`.
+`npm run test:cov`, `npm run build`. End-to-end: `npm run test:e2e` with the stack running
+(see [`frontend/e2e/README.md`](../frontend/e2e/README.md)).
 
 ## Structure
 
@@ -105,22 +106,29 @@ updates would conflict with the no-optimistic-booking rule.
 Vitest + React Testing Library, with MSW mocking the HTTP layer at the network boundary. Tests
 render the real router and providers (`src/test/render.tsx`) and query by role and label.
 
-Latest local run: **10 files, 104 tests, all passed**. Coverage (excluding `components/ui` and
+Latest local run: **10 files, 105 tests, all passed**. Coverage (excluding `components/ui` and
 `main.tsx`): **89.7 % statements, 80.4 % branches, 91.2 % functions, 92.0 % lines**.
 
 The commit history pairs each `test(...)` commit, which failed when it was committed, with the
 `feat(...)` or `fix(...)` commit that made it pass.
 
-Full-stack behaviour was also verified in a real Chrome against the Docker stack, with a local
-Playwright script that is not part of the repo. 45 checks passed, covering:
+**End-to-end (Playwright, [`frontend/e2e/`](../frontend/e2e)).** 21 tests drive the built SPA
+through Nginx against the real API and PostgreSQL, with nothing mocked. They cover:
 
-- auth, guards and session restore
-- every filter reaching the API, and filters surviving a refresh
-- booking with live seat changes, then cancellation
-- admin create, edit, add seats, delete and duplicate-code errors
-- no horizontal overflow at 360, 390, 768, 1024 and 1440 px
+- auth: redirect and return, bad credentials, registration validation, session restore,
+  refusal of admin pages, logout
+- discovery: name search, every filter in the URL across reloads, sold-out events, seat counts
+  refreshing on the 30 s poll (using Playwright's clock)
+- booking: validation, the exact total, confirmation, My bookings, cancellation with seats
+  returned, and a server-side `INSUFFICIENT_SEATS` shown on the field
+- admin: create with validation, edit, add seats, delete, duplicate code
+- no overflow of the page or of any scroll container at 360, 390, 768, 1024, 1280 and 1440 px
+- axe WCAG 2.1 A/AA scans of every page
 
-A Playwright E2E suite in the repo is planned for the next phase.
+The E2E tests were written after the features they check, so they verify the features rather
+than drove them. Latest local run: 21 passed. The non-auth specs also passed 3 times in a row
+(63/63). axe found one real issue: the account menu's accessible name hid the visible user
+name (WCAG 2.5.3). It was fixed test-first.
 
 ## Performance (measured)
 

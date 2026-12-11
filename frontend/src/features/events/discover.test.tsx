@@ -85,7 +85,9 @@ describe('event discovery', () => {
   it('offers a retry when events cannot be loaded', async () => {
     let attempts = 0;
     server.use(
-      http.get('*/api/events', () => {
+      http.get('*/api/events', ({ request }) => {
+        // The venue filter loads its choices from the same endpoint; only the event list fails here.
+        if (new URL(request.url).searchParams.get('pageSize') === '100') return HttpResponse.json(page([]));
         attempts += 1;
         return attempts === 1
           ? HttpResponse.json(apiError(503, 'SERVICE_UNAVAILABLE', 'Service temporarily unavailable'), {
@@ -129,19 +131,29 @@ describe('search and filters', () => {
   });
 
   it('combines venue, date range and price range filters', async () => {
+    server.use(
+      http.get('*/api/events', () =>
+        HttpResponse.json(
+          page([
+            makeEvent({ venue: 'NSCI Dome, Mumbai' }),
+            makeEvent({ venue: 'Siri Fort Auditorium, Delhi' }),
+          ]),
+        ),
+      ),
+    );
     const calls = captureRequests('/events/search');
     const { user } = renderApp('/', { as: customer });
 
     await user.click(await screen.findByRole('button', { name: /more filters/i }));
-    await user.type(screen.getByLabelText('Venue'), 'NSCI');
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Venue' }), 'NSCI Dome, Mumbai');
     await user.type(screen.getByLabelText('From date'), '2027-03-01');
     await user.type(screen.getByLabelText('To date'), '2027-03-31');
-    await user.type(screen.getByLabelText('Min price (₹)'), '500');
-    await user.type(screen.getByLabelText('Max price (₹)'), '2500');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Min price' }), '500');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Max price' }), '2500');
 
     await waitFor(() => {
       const last = calls.at(-1);
-      expect(last?.get('venue')).toBe('NSCI');
+      expect(last?.get('venue')).toBe('NSCI Dome, Mumbai');
       expect(last?.get('from')).toBe('2027-02-28T18:30:00.000Z');
       expect(last?.get('to')).toBe('2027-03-31T18:29:59.999Z');
       expect(last?.get('minPrice')).toBe('500');
@@ -149,16 +161,56 @@ describe('search and filters', () => {
     });
   });
 
-  it('flags an invalid price range and does not send it', async () => {
-    const calls = captureRequests('/events/search');
-    const { user } = renderApp('/', { as: customer });
+  it('offers each upcoming venue once, alphabetically, plus any venue already in the URL', async () => {
+    server.use(
+      http.get('*/api/events', () =>
+        HttpResponse.json(
+          page([
+            makeEvent({ venue: 'Siri Fort Auditorium, Delhi' }),
+            makeEvent({ venue: 'NSCI Dome, Mumbai' }),
+            makeEvent({ venue: 'Siri Fort Auditorium, Delhi' }),
+          ]),
+        ),
+      ),
+    );
+    const { user } = renderApp('/?venue=Prithvi', { as: customer });
 
-    await user.click(await screen.findByRole('button', { name: /more filters/i }));
-    await user.type(screen.getByLabelText('Min price (₹)'), '900');
-    await user.type(screen.getByLabelText('Max price (₹)'), '100');
+    const venue = await screen.findByRole('combobox', { name: 'Venue' });
+    await waitFor(() =>
+      expect(
+        within(venue)
+          .getAllByRole('option')
+          .map((o) => o.textContent),
+      ).toEqual(['Any venue', 'NSCI Dome, Mumbai', 'Prithvi', 'Siri Fort Auditorium, Delhi']),
+    );
+    expect(venue).toHaveValue('Prithvi');
+
+    await user.selectOptions(venue, '');
+    await waitFor(() => expect(venue).toHaveValue(''));
+  });
+
+  it('offers preset prices, keeps a price from the URL, and disables a maximum below the minimum', async () => {
+    const { user } = renderApp('/?minPrice=750', { as: customer });
+
+    const min = await screen.findByRole('combobox', { name: 'Min price' });
+    const max = screen.getByRole('combobox', { name: 'Max price' });
+    expect(min).toHaveValue('750');
+    expect(within(min).getByRole('option', { name: '₹750' })).toBeInTheDocument();
+    expect(within(max).getByRole('option', { name: 'Free only' })).toBeDisabled();
+    expect(within(max).getByRole('option', { name: '₹500' })).toBeDisabled();
+    expect(within(max).getByRole('option', { name: '₹1,000' })).toBeEnabled();
+
+    await user.selectOptions(min, '');
+    expect(within(max).getByRole('option', { name: 'Free only' })).toBeEnabled();
+  });
+
+  it('flags an invalid price range from a link and does not send it', async () => {
+    const calls = captureRequests('/events/search');
+    renderApp('/?minPrice=900&maxPrice=100', { as: customer });
 
     expect(await screen.findByText('Maximum price must be at least the minimum')).toBeInTheDocument();
-    expect(screen.getByLabelText('Max price (₹)')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('combobox', { name: 'Max price' })).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText('Fix the highlighted filters')).toBeInTheDocument();
     await new Promise((resolve) => setTimeout(resolve, 400));
     expect(calls.some((c) => c.get('maxPrice') === '100')).toBe(false);
   });

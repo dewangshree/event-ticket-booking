@@ -1,4 +1,5 @@
 import type { Browser, Page } from '@playwright/test';
+import type { Booking, Page as ResultPage } from '../src/lib/api/types';
 import {
   apiContext,
   baseURL,
@@ -140,6 +141,25 @@ async function signOut() {
 async function openMoreFilters() {
   const toggle = page.getByRole('button', { name: /More filters/ });
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+}
+
+/** Asks the API directly to cancel a booking as the given user; returns the HTTP status. */
+async function cancelAs(token: string | undefined, bookingId: string) {
+  const api = await apiContext(token);
+  const response = await api.post(`bookings/${bookingId}/cancel`);
+  await api.dispose();
+  return response.status();
+}
+
+/** The signed-in customer's own bookings, read with the token the app holds for this tab. */
+async function myBookings() {
+  const token = (await page.evaluate(() => sessionStorage.getItem('venuepass.session'))) ?? undefined;
+  const api = await apiContext(token);
+  const { data: bookings } = (await (
+    await api.get('bookings/me?page=1&pageSize=100')
+  ).json()) as ResultPage<Booking>;
+  await api.dispose();
+  return { token, byEvent: (name: string) => bookings.find((b) => b.event.name === name)?.id ?? '' };
 }
 
 async function showJourneyEvents() {
@@ -473,6 +493,20 @@ test('5. Customer: My bookings and cancellation', async ({ browser }) => {
     await expect(started.getByRole('button', { name: 'Cancel booking' })).toHaveCount(0);
     await expect(started.getByText(/can no longer be cancelled/)).toBeVisible();
   });
+  let mine: Awaited<ReturnType<typeof myBookings>>;
+  await test.step('Only the owner may cancel: another customer and the admin are refused (403)', async () => {
+    mine = await myBookings();
+    const bookingId = mine.byEvent(ev.concert.name);
+    expect(await cancelAs(process.env.E2E_OTHER_TOKEN, bookingId)).toBe(403);
+    expect(await cancelAs(process.env.E2E_ADMIN_TOKEN, bookingId)).toBe(403);
+    await page.reload();
+    await expect(concert.getByText('Confirmed', { exact: true })).toBeVisible();
+  });
+  await test.step('No cancelling after the start: the server refuses "Starting Now" too (409)', async () => {
+    expect(await cancelAs(mine.token, mine.byEvent(ev.started.name))).toBe(409);
+    await page.reload();
+    await expect(card(ev.started.name).getByText('Confirmed', { exact: true })).toBeVisible();
+  });
   await test.step('Cancel the concert booking from its confirmation dialog', async () => {
     await concert.getByRole('button', { name: 'Cancel booking' }).click();
     await expect(page.getByRole('alertdialog')).toBeVisible();
@@ -484,6 +518,11 @@ test('5. Customer: My bookings and cancellation', async ({ browser }) => {
     await page.reload();
     await expect(concert.getByText('Cancelled', { exact: true })).toBeVisible();
     await expect(concert.getByRole('button', { name: 'Cancel booking' })).toHaveCount(0);
+  });
+  await test.step('Cancelling it a second time is refused by the server too (409)', async () => {
+    expect(await cancelAs(mine.token, mine.byEvent(ev.concert.name))).toBe(409);
+    await page.reload();
+    await expect(concert.getByText('Cancelled', { exact: true })).toBeVisible();
   });
   const statusFilter = page.getByRole('group', { name: 'Filter by status' });
   await test.step('Status filter "Cancelled" shows only the cancelled concert', async () => {

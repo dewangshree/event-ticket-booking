@@ -46,6 +46,8 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: false,
     restoreMocks: true,
+    // Deterministic local time for date conversion tests (UTC+05:30, no daylight saving).
+    env: { TZ: 'Asia/Kolkata' },
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

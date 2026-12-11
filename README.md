@@ -15,7 +15,9 @@ browser.
 > [!TIP]
 > **🚀 Live app:** **https://venuepass-tickets.vercel.app**<br>
 > **▶️ Demo video:** **[Watch the screen recording on Google Drive](https://drive.google.com/file/d/1OpbWWs3-xP81xZA72vcT8-fMWatCyEzG/view?usp=sharing)**<br>
-> Sign in with a [demo account](#demo-accounts), for example `admin@ticketing.local` / `Admin@12345`.
+> **Demo logins** ([all accounts](#demo-accounts)):<br>
+> 👤 **Customer:** `asha@ticketing.local` / `Customer@12345` (already has bookings)<br>
+> 🛠️ **Admin:** `admin@ticketing.local` / `Admin@12345`
 
 [![Backend CI](https://github.com/dewangshree/event-ticket-booking/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/dewangshree/event-ticket-booking/actions/workflows/backend-ci.yml)
 [![Frontend CI](https://github.com/dewangshree/event-ticket-booking/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/dewangshree/event-ticket-booking/actions/workflows/frontend-ci.yml)

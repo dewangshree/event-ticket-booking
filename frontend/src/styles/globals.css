@@ -134,6 +134,8 @@
   body {
     @apply bg-ivory font-sans text-[0.9375rem] leading-6 text-ink antialiased;
     font-feature-settings: 'cv11', 'ss01';
+    /* User content (event names, venues, codes) can be long unbroken strings; never let it overflow. */
+    overflow-wrap: break-word;
   }
 
   h1,

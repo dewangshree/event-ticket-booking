@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { categoryLabel } from '@/features/events/categories';
 import type { Event } from '@/lib/api/types';
-import { formatDateTime } from '@/lib/datetime';
+import { formatDate, formatTime } from '@/lib/datetime';
 import { formatPrice } from '@/lib/money';
 
 export type EventAction = 'edit' | 'add-seats' | 'delete';
@@ -25,8 +25,10 @@ function EventStatus({ event }: { event: Event }) {
 // container is `relative overflow-x-auto` as a safety net so visually hidden labels or very
 // long values can never widen the page. One DOM serves both layouts, so screen readers get a
 // real table on wide screens and nothing is duplicated.
+// overflow-wrap:anywhere (unlike break-word) also lowers the cell's minimum width, so a long code
+// or name wraps instead of widening the table or the card.
 const cell =
-  'px-3 py-3 align-middle max-xl:flex max-xl:justify-between max-xl:gap-4 max-xl:px-0 max-xl:py-1.5 max-xl:before:font-medium max-xl:before:text-muted max-xl:before:content-[attr(data-label)]';
+  'px-3 py-3 align-middle [overflow-wrap:anywhere] max-xl:flex max-xl:justify-between max-xl:gap-4 max-xl:px-0 max-xl:py-1.5 max-xl:before:font-medium max-xl:before:text-muted max-xl:before:content-[attr(data-label)]';
 
 export const EventsTable = memo(function EventsTable({ events, onAction }: EventsTableProps) {
   return (
@@ -84,8 +86,13 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
                   {event.venue}
                 </span>
               </td>
-              <td data-label="Starts" className={`${cell} whitespace-nowrap text-muted`}>
-                <time dateTime={event.startsAt}>{formatDateTime(event.startsAt)}</time>
+              <td data-label="Starts" className={`${cell} text-muted`}>
+                <time dateTime={event.startsAt} className="whitespace-nowrap">
+                  <span className="xl:block">{formatDate(event.startsAt)}</span>
+                  <span className="before:content-['_·_'] xl:block xl:text-xs xl:before:content-none">
+                    {formatTime(event.startsAt)}
+                  </span>
+                </time>
               </td>
               <td data-label="Price" className={`${cell} text-right font-medium whitespace-nowrap`}>
                 {formatPrice(event.ticketPrice)}
@@ -101,6 +108,7 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
                   <Button
                     variant="ghost"
                     size="sm"
+                    className="xl:w-8 xl:px-0"
                     aria-label={`Edit ${event.name}`}
                     onClick={() => onAction('edit', event)}
                   >
@@ -110,6 +118,7 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
                   <Button
                     variant="ghost"
                     size="sm"
+                    className="xl:w-8 xl:px-0"
                     aria-label={`Add seats to ${event.name}`}
                     onClick={() => onAction('add-seats', event)}
                   >
@@ -120,7 +129,7 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
                     variant="ghost"
                     size="sm"
                     aria-label={`Delete ${event.name}`}
-                    className="text-danger hover:bg-danger-soft"
+                    className="text-danger hover:bg-danger-soft xl:w-8 xl:px-0"
                     onClick={() => onAction('delete', event)}
                   >
                     <Trash2 aria-hidden />

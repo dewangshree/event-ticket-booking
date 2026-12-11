@@ -1,6 +1,7 @@
-# End-to-end tests: the kata's business rules (Playwright)
+# End-to-end tests: the kata's requirements (Playwright)
 
-These tests check, through the UI, the business rules the assessment states. They drive the built
+These tests check, through the UI, the frontend requirements and the business rules the
+assessment states. They drive the built
 SPA through Nginx against the real API and PostgreSQL, with nothing mocked.
 
 | Spec                        | Requirement                                                                                                                                                                 |
@@ -21,6 +22,9 @@ docker compose run --rm migrate npx prisma db seed   # provides the admin accoun
 cd frontend
 npx playwright install chromium   # once
 npm run test:e2e                  # report: npm run test:e2e:report
+
+# watch the frontend walkthrough in a visible, slowed-down browser
+PW_SLOWMO=400 npx playwright test frontend-requirements --headed --workers=1
 ```
 
 | Variable                                | Default                  | Purpose                                         |

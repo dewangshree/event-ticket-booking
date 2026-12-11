@@ -31,6 +31,8 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     // Set PW_CHANNEL=chrome to use an installed Google Chrome instead of Playwright's Chromium.
     channel: process.env.PW_CHANNEL,
+    // PW_SLOWMO=400 with --headed slows every action down, to watch a run.
+    launchOptions: { slowMo: Number(process.env.PW_SLOWMO ?? 0) },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },

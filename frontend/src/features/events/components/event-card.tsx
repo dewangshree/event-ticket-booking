@@ -6,13 +6,13 @@ import type { Event } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { dateParts, hasStarted } from '@/lib/datetime';
 import { formatPrice } from '@/lib/money';
-import { CATEGORY_META } from '../categories';
+import { CATEGORY_META, eventPhoto } from '../categories';
 import { bookingAvailability } from '../availability';
 
 interface EventCardProps {
   event: Event;
   onBook: (event: Event) => void;
-  /** The first row is above the fold: load its artwork eagerly. */
+  /** The first row is above the fold: load its photo eagerly. */
   priority?: boolean;
 }
 
@@ -33,7 +33,7 @@ export const EventCard = memo(function EventCard({ event, onBook, priority = fal
     >
       <div className="relative aspect-video overflow-hidden bg-sunken">
         <img
-          src={category.art}
+          src={eventPhoto(event)}
           alt=""
           width={640}
           height={360}

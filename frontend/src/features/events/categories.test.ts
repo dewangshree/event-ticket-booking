@@ -16,7 +16,10 @@ describe('event photos', () => {
   });
 
   it('spreads events of one category across its photos, so a grid does not repeat one image', () => {
-    const ids = Array.from({ length: 30 }, (_, i) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`);
+    const ids = Array.from(
+      { length: 30 },
+      (_, i) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
+    );
     const used = new Set(ids.map((id) => eventPhoto({ id, category: 'CONCERT' })));
     expect(used.size).toBe(CATEGORY_META.CONCERT.photos.length);
   });

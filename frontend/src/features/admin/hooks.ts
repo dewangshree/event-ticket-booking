@@ -8,6 +8,7 @@ import {
   updateEvent,
 } from '@/features/events/api';
 import type { UpdateEventRequest } from '@/lib/api/types';
+import { liveQueryOptions } from '@/lib/query/live-refresh';
 import { queryKeys } from '@/lib/query/query-keys';
 import { refreshAfterWrite } from '@/lib/query/refresh-after-write';
 
@@ -22,7 +23,7 @@ export function useAdminEvents(page: number, name: string) {
     queryKey: term ? queryKeys.events.search(searchQuery) : queryKeys.events.list(pageQuery),
     queryFn: ({ signal }) => (term ? searchEvents(searchQuery, signal) : listEvents(pageQuery, signal)),
     placeholderData: keepPreviousData,
-    refetchInterval: 30_000,
+    ...liveQueryOptions,
   });
 }
 

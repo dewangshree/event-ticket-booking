@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { liveQueryOptions } from '@/lib/query/live-refresh';
 import { queryKeys } from '@/lib/query/query-keys';
 import { refreshAfterWrite } from '@/lib/query/refresh-after-write';
 import { bookEvent, cancelBooking, listMyBookings } from './api';
@@ -24,6 +25,7 @@ export function useMyBookings(page: number) {
     queryKey: queryKeys.bookings.list(query),
     queryFn: ({ signal }) => listMyBookings(query, signal),
     placeholderData: keepPreviousData,
+    ...liveQueryOptions,
   });
 }
 

@@ -26,3 +26,18 @@ export function formatMoney(amount: string): string {
 export function formatPrice(amount: string): string {
   return new Decimal(amount).isZero() ? 'Free' : formatMoney(amount);
 }
+
+const inrCompact = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
+/** Display-only label for user-entered amounts (filters): "100" -> "₹100", "99.5" -> "₹99.50". */
+export function formatAmount(amount: string): string {
+  const value = new Decimal(amount);
+  return value.isInteger()
+    ? inrCompact.format(value.toFixed(0) as Intl.StringNumericLiteral)
+    : formatMoney(amount);
+}

@@ -1,7 +1,10 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { server } from './server';
+
+// Whole-app renders lazy-load route chunks; under a parallel run that can exceed the 1 s default.
+configure({ asyncUtilTimeout: 4000 });
 
 // jsdom gaps that Radix primitives rely on (test environment only).
 class ResizeObserverStub {

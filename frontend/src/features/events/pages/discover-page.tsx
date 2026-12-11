@@ -1,19 +1,85 @@
-import { useQuery } from '@tanstack/react-query';
+import { CalendarSearch, SearchX } from 'lucide-react';
+import { useCallback, useState } from 'react';
 import { PageHeader } from '@/components/shared/page-header';
+import { Pagination } from '@/components/shared/pagination';
+import { EmptyState, ErrorState } from '@/components/shared/states';
+import { Button } from '@/components/ui/button';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import { queryKeys } from '@/lib/query/query-keys';
-import { listEvents } from '../api';
+import type { Event } from '@/lib/api/types';
+import { ActiveFilters } from '../components/active-filters';
+import { DiscoverToolbar } from '../components/discover-toolbar';
+import { EventGrid, EventGridSkeleton } from '../components/event-grid';
+import { hasActiveFilters } from '../filters';
+import { useEventResults } from '../hooks/use-event-results';
+import { useFilterDraft } from '../hooks/use-filter-draft';
 
 export default function DiscoverPage() {
   useDocumentTitle('Discover events');
-  const events = useQuery({
-    queryKey: queryKeys.events.list({ page: 1 }),
-    queryFn: ({ signal }) => listEvents({ page: 1 }, signal),
-  });
+  const { applied, draft, errors, change, clearAll, remove, goToPage } = useFilterDraft();
+  const results = useEventResults(applied);
+  const [, setSelected] = useState<Event | null>(null);
+  const filtered = hasActiveFilters(applied);
+  const onBook = useCallback((event: Event) => setSelected(event), []);
+
+  const total = results.data?.meta.total ?? 0;
+
   return (
-    <div className="mx-auto max-w-(--container-page) px-4 py-10 sm:px-6">
-      <PageHeader eyebrow="Discover" title="Upcoming events" />
-      <p className="mt-6 text-muted">{events.data ? `${events.data.meta.total} events` : 'Loading…'}</p>
+    <div className="mx-auto max-w-(--container-page) px-4 py-8 sm:px-6 sm:py-10">
+      <PageHeader
+        eyebrow="Discover"
+        title="Upcoming events"
+        description="Search what is on, compare dates and prices, and book in a few taps. Seat counts refresh automatically."
+      />
+
+      <div className="mt-6 space-y-4">
+        <DiscoverToolbar draft={draft} errors={errors} onChange={change} />
+        <ActiveFilters filters={applied} onRemove={remove} onClearAll={clearAll} />
+      </div>
+
+      <div className="mt-6 flex items-center justify-between">
+        <p aria-live="polite" className="text-sm text-muted">
+          {results.data && (total === 1 ? '1 event' : `${total.toLocaleString('en-IN')} events`)}
+        </p>
+        {results.isFetching && !results.isPending && <span className="text-xs text-muted">Updating…</span>}
+      </div>
+
+      <div className="mt-3">
+        {results.isPending ? (
+          <EventGridSkeleton />
+        ) : results.isError && !results.data ? (
+          <ErrorState
+            error={results.error}
+            onRetry={() => void results.refetch()}
+            retrying={results.isFetching}
+          />
+        ) : results.data.data.length > 0 ? (
+          <div className="space-y-8">
+            <EventGrid events={results.data.data} onBook={onBook} />
+            <Pagination
+              meta={results.data.meta}
+              onPageChange={goToPage}
+              disabled={results.isPlaceholderData}
+            />
+          </div>
+        ) : filtered ? (
+          <EmptyState
+            icon={SearchX}
+            title="No events match your filters"
+            description="Try a different name or venue, widen the dates or price range, or clear the filters."
+            action={
+              <Button variant="outline" onClick={clearAll}>
+                Clear all
+              </Button>
+            }
+          />
+        ) : (
+          <EmptyState
+            icon={CalendarSearch}
+            title="No upcoming events yet"
+            description="New events appear here as soon as they are announced. Check back soon."
+          />
+        )}
+      </div>
     </div>
   );
 }

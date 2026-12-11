@@ -9,6 +9,7 @@ import {
 } from '@/features/events/api';
 import type { UpdateEventRequest } from '@/lib/api/types';
 import { queryKeys } from '@/lib/query/query-keys';
+import { refreshAfterWrite } from '@/lib/query/refresh-after-write';
 
 export const ADMIN_PAGE_SIZE = 20;
 
@@ -28,11 +29,7 @@ export function useAdminEvents(page: number, name: string) {
 /** Every admin write refreshes all event views; edits and deletes also touch booking history. */
 function useInvalidateAfterWrite() {
   const queryClient = useQueryClient();
-  return () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: queryKeys.events.all }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all }),
-    ]);
+  return () => refreshAfterWrite(queryClient, [queryKeys.events.all, queryKeys.bookings.all]);
 }
 
 export function useCreateEvent() {

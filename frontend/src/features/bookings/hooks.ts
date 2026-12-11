@@ -1,5 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/query/query-keys';
+import { refreshAfterWrite } from '@/lib/query/refresh-after-write';
 import { bookEvent, cancelBooking, listMyBookings } from './api';
 
 /**
@@ -11,11 +12,7 @@ export function useBookEvent() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ eventId, tickets }: { eventId: string; tickets: number }) => bookEvent(eventId, tickets),
-    onSettled: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: queryKeys.events.all }),
-        queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all }),
-      ]),
+    onSettled: () => refreshAfterWrite(queryClient, [queryKeys.events.all, queryKeys.bookings.all]),
   });
 }
 
@@ -35,10 +32,6 @@ export function useCancelBooking() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: cancelBooking,
-    onSettled: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: queryKeys.bookings.all }),
-        queryClient.invalidateQueries({ queryKey: queryKeys.events.all }),
-      ]),
+    onSettled: () => refreshAfterWrite(queryClient, [queryKeys.bookings.all, queryKeys.events.all]),
   });
 }

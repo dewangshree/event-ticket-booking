@@ -1,0 +1,374 @@
+{
+  "generatedAt": "2026-12-11T11:16:03.904Z",
+  "stats": {
+    "startTime": "2026-12-11T11:14:35.915Z",
+    "duration": 77780.58099999999,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "sections": [
+    {
+      "title": "1. Authentication: sign up, session, log out, log in",
+      "status": "passed",
+      "seconds": "7.9",
+      "steps": [
+        {
+          "title": "A visitor who is not signed in is sent to the sign-in page",
+          "passed": true
+        },
+        {
+          "title": "\"Create an account\" opens the registration form",
+          "passed": true
+        },
+        {
+          "title": "Submitting the empty form shows an error on each field",
+          "passed": true
+        },
+        {
+          "title": "Passwords that do not match are flagged",
+          "passed": true
+        },
+        {
+          "title": "Matching passwords: account created, signed in, back on the page first asked for (My bookings)",
+          "passed": true
+        },
+        {
+          "title": "Reloading the page keeps the user signed in",
+          "passed": true
+        },
+        {
+          "title": "\"Log out\" from the account menu ends the session",
+          "passed": true
+        },
+        {
+          "title": "A wrong password is refused with an error",
+          "passed": true
+        },
+        {
+          "title": "The right password signs the user in again",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "2. Customer: tabs, account menu and the events dashboard",
+      "status": "passed",
+      "seconds": "2.5",
+      "steps": [
+        {
+          "title": "The main tabs are Discover and My bookings (no admin tabs)",
+          "passed": true
+        },
+        {
+          "title": "The account menu shows the user’s name and email",
+          "passed": true
+        },
+        {
+          "title": "\"My bookings\" tab: a new user has no bookings yet",
+          "passed": true
+        },
+        {
+          "title": "\"Browse events\" leads back to the dashboard",
+          "passed": true
+        },
+        {
+          "title": "The VenuePass logo also leads home",
+          "passed": true
+        },
+        {
+          "title": "An event card shows photo, category, date, venue, price and seats left",
+          "passed": true
+        },
+        {
+          "title": "A free event shows \"Free\" as its price",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "3. Customer: search bar and every filter",
+      "status": "passed",
+      "seconds": "10.0",
+      "steps": [
+        {
+          "title": "Search bar: typing an event name shows only that event and puts it in the URL",
+          "passed": true
+        },
+        {
+          "title": "Search bar: a name that matches nothing shows \"No events match your filters\"",
+          "passed": true
+        },
+        {
+          "title": "Venue dropdown: choosing the journey venue shows its 5 events",
+          "passed": true
+        },
+        {
+          "title": "Category tab \"Concert\" shows only the concert event",
+          "passed": true
+        },
+        {
+          "title": "Category tab \"Sports\" shows only the sports event",
+          "passed": true
+        },
+        {
+          "title": "Category tab \"Theatre\" shows only the theatre event",
+          "passed": true
+        },
+        {
+          "title": "Category tab \"Conference\" shows only the conference event",
+          "passed": true
+        },
+        {
+          "title": "Category tab \"Comedy\" shows only the comedy event",
+          "passed": true
+        },
+        {
+          "title": "Category tab \"All\" shows all 5 again",
+          "passed": true
+        },
+        {
+          "title": "Dates: an end date before the start date is flagged",
+          "passed": true
+        },
+        {
+          "title": "Dates: a range 9–11 days ahead shows only the comedy night",
+          "passed": true
+        },
+        {
+          "title": "Filter chip: removing the date chips brings the other events back",
+          "passed": true
+        },
+        {
+          "title": "Price: choosing a minimum of ₹1,000 disables lower maximums",
+          "passed": true
+        },
+        {
+          "title": "Price: ₹1,000 to ₹1,500 leaves only the ₹1,499.50 concert",
+          "passed": true
+        },
+        {
+          "title": "Price: \"Free only\" (with no minimum) shows only the free talk",
+          "passed": true
+        },
+        {
+          "title": "Reloading keeps every filter (they live in the URL)",
+          "passed": true
+        },
+        {
+          "title": "\"Clear all\" removes every filter",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "4. Customer: booking tickets",
+      "status": "passed",
+      "seconds": "31.2",
+      "steps": [
+        {
+          "title": "The sold-out event’s button says \"Sold out\" and is disabled",
+          "passed": true
+        },
+        {
+          "title": "Ticket count: 0, 1.5 and more than the 5 seats left are each rejected",
+          "passed": true
+        },
+        {
+          "title": "Closing the dialog changed nothing: still 5 seats left",
+          "passed": true
+        },
+        {
+          "title": "The server refuses them too: 0, 1.5, -1 and \"2\" get 400; 6 (more than 5) gets 409",
+          "passed": true
+        },
+        {
+          "title": "…and booking the sold-out event directly gets 409; seats are unchanged after a refresh",
+          "passed": true
+        },
+        {
+          "title": "The + and − buttons change the count; 3 × ₹1,499.50 = ₹4,498.50 exactly",
+          "passed": true
+        },
+        {
+          "title": "Confirm → \"Booking confirmed\" with a reference; seats drop from 50 to 47",
+          "passed": true
+        },
+        {
+          "title": "A free event books with a total of ₹0.00",
+          "passed": true
+        },
+        {
+          "title": "If someone else takes the seats first, the server refuses and seats stay correct",
+          "passed": true
+        },
+        {
+          "title": "Setup: two events start in a few seconds",
+          "passed": true
+        },
+        {
+          "title": "Book 1 ticket for \"Starting Now\" while it is still upcoming",
+          "passed": true
+        },
+        {
+          "title": "Open the booking dialog for \"Closing Soon\" and wait until the event starts",
+          "passed": true
+        },
+        {
+          "title": "Confirm → \"Booking has closed\"; nothing is booked and the event leaves the list",
+          "passed": true
+        },
+        {
+          "title": "Booking it directly through the API after the start is refused too (409)",
+          "passed": true
+        },
+        {
+          "title": "At its start time, \"Starting Now\" switches to a disabled \"Booking closed\" button",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "5. Customer: My bookings and cancellation",
+      "status": "passed",
+      "seconds": "7.9",
+      "steps": [
+        {
+          "title": "\"My bookings\" lists the concert: Confirmed, 3 tickets, ₹1,499.50 each, ₹4,498.50, booked time",
+          "passed": true
+        },
+        {
+          "title": "The free talk and \"Starting Now\" bookings are listed too",
+          "passed": true
+        },
+        {
+          "title": "The admin raises the concert price to ₹2,000; the booking keeps the price paid",
+          "passed": true
+        },
+        {
+          "title": "\"Starting Now\" has started: no Cancel button, it says it can no longer be cancelled",
+          "passed": true
+        },
+        {
+          "title": "Only the owner may cancel: another customer and the admin are refused (403)",
+          "passed": true
+        },
+        {
+          "title": "No cancelling after the start: the server refuses \"Starting Now\" too (409)",
+          "passed": true
+        },
+        {
+          "title": "Cancel the concert booking from its confirmation dialog",
+          "passed": true
+        },
+        {
+          "title": "After a reload it is still Cancelled and cannot be cancelled twice",
+          "passed": true
+        },
+        {
+          "title": "Cancelling it a second time is refused by the server too (409)",
+          "passed": true
+        },
+        {
+          "title": "Status filter \"Cancelled\" shows only the cancelled concert",
+          "passed": true
+        },
+        {
+          "title": "Status filter \"Confirmed\" hides it; \"All\" shows everything",
+          "passed": true
+        },
+        {
+          "title": "Back on Discover the 3 seats have returned: 50 seats left",
+          "passed": true
+        },
+        {
+          "title": "Another customer, in their own window, cannot see these bookings",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "6. Admin: manage events",
+      "status": "passed",
+      "seconds": "6.1",
+      "steps": [
+        {
+          "title": "A customer opening the admin page is refused",
+          "passed": true
+        },
+        {
+          "title": "Log out and sign in as the admin → \"Event management\"",
+          "passed": true
+        },
+        {
+          "title": "Admin tabs: Manage events, New event, Discover, My bookings; menu says Administrator",
+          "passed": true
+        },
+        {
+          "title": "Table search finds the journey events with code, price, seats and status",
+          "passed": true
+        },
+        {
+          "title": "\"New event\": submitting the empty form shows an error on each field",
+          "passed": true
+        },
+        {
+          "title": "Using an existing event code is rejected on the code field",
+          "passed": true
+        },
+        {
+          "title": "ADD: with a new code the event is created and listed",
+          "passed": true
+        },
+        {
+          "title": "UPDATE: \"Save changes\" stays disabled until something changes",
+          "passed": true
+        },
+        {
+          "title": "UPDATE: changing to another event’s code is rejected",
+          "passed": true
+        },
+        {
+          "title": "UPDATE: changing the price to ₹599 is saved",
+          "passed": true
+        },
+        {
+          "title": "ADD SEATS: the preview shows 40 + 10 = 50, and the table updates",
+          "passed": true
+        },
+        {
+          "title": "DELETE: after confirming, the event is removed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "7. Phone layout",
+      "status": "passed",
+      "seconds": "6.5",
+      "steps": [
+        {
+          "title": "Resize to a phone (390 × 844)",
+          "passed": true
+        },
+        {
+          "title": "The tabs move into a menu; it opens Discover",
+          "passed": true
+        },
+        {
+          "title": "/ fits the phone screen (nothing wider than 390 px)",
+          "passed": true
+        },
+        {
+          "title": "/bookings fits the phone screen (nothing wider than 390 px)",
+          "passed": true
+        },
+        {
+          "title": "/admin/events fits the phone screen (nothing wider than 390 px)",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,10 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "test:report": "npm run test:report:unit && npm run test:report:e2e && node scripts/write-test-report.mjs",
+    "test:report:unit": "vitest run --coverage --reporter=default --reporter=json --outputFile.json=reports/vitest-results.raw.json",
+    "test:report:e2e": "PLAYWRIGHT_JSON_OUTPUT_NAME=reports/playwright-results.raw.json playwright test --reporter=list,json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

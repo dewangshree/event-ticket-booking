@@ -32,3 +32,4 @@ Thumbs.db
 
 # CI-only JUnit output
 backend/reports/
+frontend/reports/

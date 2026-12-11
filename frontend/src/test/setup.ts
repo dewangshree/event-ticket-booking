@@ -6,3 +6,6 @@ afterEach(() => {
   cleanup();
   sessionStorage.clear();
 });
+
+// Deterministic local time for date conversion tests (UTC+05:30, no daylight saving).
+process.env.TZ = 'Asia/Kolkata';

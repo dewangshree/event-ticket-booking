@@ -17,15 +17,15 @@ browser.
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-329_passing-brightgreen)
 
-|                                  |                                                                                                                                                              |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Source**                       | https://github.com/dewangshree/event-ticket-booking                                                                                                          |
-| **Live app**                     | Not deployed (optional in the assessment). Runs locally with one command, see [Quick start](#quick-start)                                                    |
-| **App / API / API docs (local)** | http://localhost:8088 · http://localhost:8088/api · http://localhost:8088/api/docs (Swagger)                                                                 |
-| **Test reports**                 | Backend: [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) · Frontend: [`reports/frontend/TEST_REPORT.md`](reports/frontend/TEST_REPORT.md) |
-| **API contract**                 | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md)                                                                                                               |
-| **Frontend notes**               | [`docs/FRONTEND.md`](docs/FRONTEND.md)                                                                                                                       |
-| **AI chat history**              | [`prompts/`](prompts/)                                                                                                                                       |
+|                                  |                                                                                                                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Source**                       | https://github.com/dewangshree/event-ticket-booking                                                                                                                                     |
+| **Live app**                     | **https://venuepass-tickets.vercel.app** (API health: [/api/health](https://venuepass-tickets.vercel.app/api/health), docs: [/api/docs](https://venuepass-tickets.vercel.app/api/docs)) |
+| **App / API / API docs (local)** | http://localhost:8088 · http://localhost:8088/api · http://localhost:8088/api/docs (Swagger)                                                                                            |
+| **Test reports**                 | Backend: [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) · Frontend: [`reports/frontend/TEST_REPORT.md`](reports/frontend/TEST_REPORT.md)                            |
+| **API contract**                 | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md)                                                                                                                                          |
+| **Frontend notes**               | [`docs/FRONTEND.md`](docs/FRONTEND.md)                                                                                                                                                  |
+| **AI chat history**              | [`prompts/`](prompts/)                                                                                                                                                                  |
 
 ---
 
@@ -120,7 +120,7 @@ Every requirement of the assessment, where it is implemented and how it is prove
 | Test report                                                                         | ✅ [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md), [`reports/frontend/TEST_REPORT.md`](reports/frontend/TEST_REPORT.md) |
 | AI chat history in `prompts/`                                                       | ✅ [`prompts/`](prompts/)                                                                                                                   |
 | AI co-author trailer on every AI-assisted commit                                    | ✅ `Co-authored-by: Claude <AI@users.noreply.github.com>`                                                                                   |
-| Deployed live app (optional)                                                        | Not done                                                                                                                                    |
+| Deployed live app (optional)                                                        | ✅ https://venuepass-tickets.vercel.app                                                                                                     |
 
 ---
 
@@ -329,7 +329,7 @@ whole stack). Both are green. Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECT
 - Admins may book tickets but may not cancel other users' bookings; payments and refunds are out of scope.
 - Events are deleted logically and only when they have no confirmed bookings.
 - Tokens last 1 hour and cannot be revoked early; rate limiting is per API instance.
-- Not deployed (optional in the assessment).
+- The live demo runs on free plans (a Vercel Function and a Neon database in Singapore); the first request after a quiet period can take a few seconds.
 
 The full lists are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#assumptions-and-clarifications).
 

@@ -1,0 +1,18 @@
+# Only what the Vercel build needs is uploaded; secrets and local artefacts never are.
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/dist
+**/coverage
+frontend/test-results
+frontend/playwright-report
+frontend/reports
+backend/reports
+prompts
+reports
+docs
+.git
+.github

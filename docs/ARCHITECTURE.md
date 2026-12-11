@@ -282,3 +282,20 @@ repository (and can be started by hand), and both are green.
   would need backend changes outside the kata's scope.
 - **Not deployed.** Deployment is optional in the assessment; the whole stack runs locally with
   one Docker Compose command.
+
+## Deployment (live demo)
+
+The live demo at https://venuepass-tickets.vercel.app is one Vercel project, configured in
+[`vercel.json`](../vercel.json):
+
+- The SPA is built from `frontend/` and served as static files, with the same security headers
+  Nginx sends locally (CSP, `X-Frame-Options`, `Referrer-Policy`, ...).
+- Every `/api/*` request is rewritten to a Vercel Function ([`api/index.js`](../api/index.js)),
+  which runs the compiled NestJS app through
+  [`backend/src/serverless.ts`](../backend/src/serverless.ts): the same `configureApp` pipeline
+  as the Docker stack, so the frontend and API share one origin (no CORS).
+- PostgreSQL is a Neon database (free plan, Singapore, next to the function region `sin1`),
+  provisioned through the Vercel integration. The API uses its direct (unpooled) connection;
+  migrations run during every deploy (`npm run vercel-build` in `backend/`).
+- Secrets (`JWT_SECRET`, database URLs) exist only in Vercel's environment settings, never in
+  git; [`.vercelignore`](../.vercelignore) keeps local `.env` files out of uploads.

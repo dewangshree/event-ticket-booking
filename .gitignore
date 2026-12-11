@@ -33,3 +33,7 @@ Thumbs.db
 # CI-only JUnit output
 backend/reports/
 frontend/reports/
+
+# Vercel CLI link (local only)
+.vercel
+.env*

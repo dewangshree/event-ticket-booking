@@ -27,7 +27,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "test:report": "jest --runInBand --coverage --json --outputFile=reports/jest-results.raw.json && node scripts/write-test-report.mjs",
-    "test:ci": "jest --runInBand --coverage --reporters=default --reporters=jest-junit"
+    "test:ci": "jest --runInBand --coverage --reporters=default --reporters=jest-junit",
+    "vercel-build": "prisma generate && nest build && DATABASE_URL=\"${DATABASE_URL_UNPOOLED:-$DATABASE_URL}\" prisma migrate deploy"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.12",

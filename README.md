@@ -6,13 +6,13 @@ events and inventory, and **VenuePass**, a React + TypeScript frontend in `front
 
 > **Status:** backend complete and tested · frontend complete and tested · deployment pending
 
-| | |
-|---|---|
-| Live application | _Pending (deployment follows the frontend phase)_ |
-| API docs (local, via Nginx) | http://localhost:8088/api/docs |
-| Test report | [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) |
-| Frontend API contract | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md) |
-| Frontend technical notes | [`docs/FRONTEND.md`](docs/FRONTEND.md) |
+|                             |                                                                    |
+| --------------------------- | ------------------------------------------------------------------ |
+| Live application            | _Pending (deployment follows the frontend phase)_                  |
+| API docs (local, via Nginx) | http://localhost:8088/api/docs                                     |
+| Test report                 | [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) |
+| Frontend API contract       | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md)                     |
+| Frontend technical notes    | [`docs/FRONTEND.md`](docs/FRONTEND.md)                             |
 
 ## Contents
 
@@ -42,17 +42,17 @@ cancellation must return seats exactly once, even when many requests arrive at t
 
 ## Technology stack
 
-| Concern | Choice |
-|---|---|
-| Runtime / language | Node.js 24, TypeScript 5.9 (`strict`) |
-| Framework | NestJS 11 (Express) |
-| Database / ORM | PostgreSQL 16, Prisma 6.19 (migrations + typed client) |
-| Auth | JWT (`@nestjs/jwt`), bcrypt password hashing, `@nestjs/throttler` on credential endpoints |
-| Validation | class-validator + class-transformer (global whitelist pipe) |
-| Docs | Swagger / OpenAPI (`@nestjs/swagger`) |
-| Tests | Jest 30, Supertest, real PostgreSQL test database |
-| Quality | ESLint (typescript-eslint, type-aware), Prettier |
-| Delivery | Docker (multi-stage), Docker Compose, GitHub Actions |
+| Concern            | Choice                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| Runtime / language | Node.js 24, TypeScript 5.9 (`strict`)                                                     |
+| Framework          | NestJS 11 (Express)                                                                       |
+| Database / ORM     | PostgreSQL 16, Prisma 6.19 (migrations + typed client)                                    |
+| Auth               | JWT (`@nestjs/jwt`), bcrypt password hashing, `@nestjs/throttler` on credential endpoints |
+| Validation         | class-validator + class-transformer (global whitelist pipe)                               |
+| Docs               | Swagger / OpenAPI (`@nestjs/swagger`)                                                     |
+| Tests              | Jest 30, Supertest, real PostgreSQL test database                                         |
+| Quality            | ESLint (typescript-eslint, type-aware), Prettier                                          |
+| Delivery           | Docker (multi-stage), Docker Compose, GitHub Actions                                      |
 
 ## Architecture
 
@@ -101,10 +101,10 @@ time from an injectable `Clock`, so tests can pin "now" to an exact instant.
 users 1 ──< bookings >── 1 events
 ```
 
-| Table | Columns (key ones) | Constraints and indexes |
-|---|---|---|
-| `users` | `id uuid`, `name`, `email`, `password_hash`, `role` (`CUSTOMER`/`ADMIN`), `created_at`, `updated_at` | `email` unique (stored lower-case) |
-| `events` | `id uuid`, `code`, `name`, `venue`, `category`, `starts_at timestamptz`, `ticket_price numeric(10,2)`, `available_seats int`, `deleted_at`, timestamps | `code` unique; `CHECK available_seats >= 0`; `CHECK ticket_price >= 0`; indexes on `starts_at` and `(category, starts_at)` |
+| Table      | Columns (key ones)                                                                                                                                                    | Constraints and indexes                                                                                                                                                                                                       |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `users`    | `id uuid`, `name`, `email`, `password_hash`, `role` (`CUSTOMER`/`ADMIN`), `created_at`, `updated_at`                                                                  | `email` unique (stored lower-case)                                                                                                                                                                                            |
+| `events`   | `id uuid`, `code`, `name`, `venue`, `category`, `starts_at timestamptz`, `ticket_price numeric(10,2)`, `available_seats int`, `deleted_at`, timestamps                | `code` unique; `CHECK available_seats >= 0`; `CHECK ticket_price >= 0`; indexes on `starts_at` and `(category, starts_at)`                                                                                                    |
 | `bookings` | `id uuid`, `user_id`, `event_id`, `tickets`, `unit_price numeric(10,2)`, `total_price numeric(12,2)`, `status` (`CONFIRMED`/`CANCELLED`), `booked_at`, `cancelled_at` | FKs with `ON DELETE RESTRICT`; `CHECK tickets >= 1`; `CHECK total_price = unit_price * tickets`; `CHECK (status = 'CANCELLED') = (cancelled_at IS NOT NULL)`; indexes on `(user_id, booked_at DESC)` and `(event_id, status)` |
 
 - All timestamps are `timestamptz` (stored in UTC). Money is `numeric`, never floating point.
@@ -115,13 +115,13 @@ users 1 ──< bookings >── 1 events
 
 ## Business rules and how they are enforced
 
-| Rule | Enforcement |
-|---|---|
-| Unique event code | Unique index; the `P2002` violation becomes `409 EVENT_CODE_TAKEN`. This also covers two admins creating the same code at once (tested with 6 parallel requests). Codes are normalised to upper case, so `abc-1` and `ABC-1` clash. |
-| Ticket count is a whole number ≥ 1 and ≤ seats available | DTO validation (`400`) before any database work; seat check inside the atomic update (`409`). Rejected requests leave inventory untouched (asserted in tests). |
-| No booking of past/started events | `starts_at > now` is part of the atomic update's `WHERE` clause. Boundary tested with a pinned clock (1 ms before start succeeds, at start fails). |
-| Booking record | User, event, tickets, unit price snapshot, exact decimal total, `booked_at`, status `CONFIRMED`. |
-| Cancellation by owner only, before start, once | Ownership `403`, start time `409`, and a compare-and-set on status (`409 BOOKING_ALREADY_CANCELLED`). Seats are returned in the same transaction. |
+| Rule                                                     | Enforcement                                                                                                                                                                                                                         |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unique event code                                        | Unique index; the `P2002` violation becomes `409 EVENT_CODE_TAKEN`. This also covers two admins creating the same code at once (tested with 6 parallel requests). Codes are normalised to upper case, so `abc-1` and `ABC-1` clash. |
+| Ticket count is a whole number ≥ 1 and ≤ seats available | DTO validation (`400`) before any database work; seat check inside the atomic update (`409`). Rejected requests leave inventory untouched (asserted in tests).                                                                      |
+| No booking of past/started events                        | `starts_at > now` is part of the atomic update's `WHERE` clause. Boundary tested with a pinned clock (1 ms before start succeeds, at start fails).                                                                                  |
+| Booking record                                           | User, event, tickets, unit price snapshot, exact decimal total, `booked_at`, status `CONFIRMED`.                                                                                                                                    |
+| Cancellation by owner only, before start, once           | Ownership `403`, start time `409`, and a compare-and-set on status (`409 BOOKING_ALREADY_CANCELLED`). Seats are returned in the same transaction.                                                                                   |
 
 ### Booking concurrency strategy
 
@@ -152,7 +152,7 @@ the suite report 20 of 20 bookings succeeding for 5 seats. That experiment was r
 - **Cancellation:** status flip and seat restoration must be atomic; otherwise a crash between them
   could cancel without returning seats (or the reverse).
 - **Cancellation cannot restore seats twice:** `UPDATE bookings SET status = 'CANCELLED' WHERE id = $id
-  AND status = 'CONFIRMED'`. The second of two concurrent requests matches zero rows and is rejected
+AND status = 'CONFIRMED'`. The second of two concurrent requests matches zero rows and is rejected
   before any seat is returned.
 - **Deletion:** the transaction first locks the event row (by setting `deleted_at`), then counts
   confirmed bookings and rolls back if there are any. A concurrent booking either committed first (so
@@ -189,17 +189,17 @@ constraint keeps the total consistent.
 
 ## Engineering decisions
 
-| Decision | Reasoning |
-|---|---|
-| **NestJS** | Dependency injection and modules give clear boundaries and easy testing; guards, pipes and filters handle auth, validation and errors in one place each. |
-| **NestJS 11, not 12** | Nest 12 is ESM-only; Jest's ESM support is still experimental. 11.x is maintained and works with ts-jest. |
-| **PostgreSQL** | Row-level locking, CHECK constraints and exact `numeric` types are exactly what an inventory system needs. |
-| **Prisma 6.19, not 7** | Mature CommonJS client that works directly with Jest; typed queries; first-class migrations. Prisma 7's driver-adapter migration offered no benefit for this scope. |
-| **Conditional updates instead of `SELECT ... FOR UPDATE`** | One statement both checks and changes the row, so there is no check-then-act window. It is also simpler to read. |
-| **Logical deletion** | Booking history must survive; hard deletes would need cascades or orphan rows. |
-| **Injectable clock** | Time rules (start-time boundaries) are tested deterministically without sleeps. |
-| **Integration tests against real PostgreSQL** | The critical guarantees come from the database (locks, constraints); mocks could not prove them. Pure logic (pricing, policies, search filters, config, error mapping) is unit-tested. |
-| **No Redis, queues, microservices or CQRS** | The database already provides the needed atomicity; extra infrastructure would add failure modes without solving a real problem at this scale. |
+| Decision                                                   | Reasoning                                                                                                                                                                              |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **NestJS**                                                 | Dependency injection and modules give clear boundaries and easy testing; guards, pipes and filters handle auth, validation and errors in one place each.                               |
+| **NestJS 11, not 12**                                      | Nest 12 is ESM-only; Jest's ESM support is still experimental. 11.x is maintained and works with ts-jest.                                                                              |
+| **PostgreSQL**                                             | Row-level locking, CHECK constraints and exact `numeric` types are exactly what an inventory system needs.                                                                             |
+| **Prisma 6.19, not 7**                                     | Mature CommonJS client that works directly with Jest; typed queries; first-class migrations. Prisma 7's driver-adapter migration offered no benefit for this scope.                    |
+| **Conditional updates instead of `SELECT ... FOR UPDATE`** | One statement both checks and changes the row, so there is no check-then-act window. It is also simpler to read.                                                                       |
+| **Logical deletion**                                       | Booking history must survive; hard deletes would need cascades or orphan rows.                                                                                                         |
+| **Injectable clock**                                       | Time rules (start-time boundaries) are tested deterministically without sleeps.                                                                                                        |
+| **Integration tests against real PostgreSQL**              | The critical guarantees come from the database (locks, constraints); mocks could not prove them. Pure logic (pricing, policies, search filters, config, error mapping) is unit-tested. |
+| **No Redis, queues, microservices or CQRS**                | The database already provides the needed atomicity; extra infrastructure would add failure modes without solving a real problem at this scale.                                         |
 
 ## Running locally
 
@@ -255,30 +255,30 @@ See [`docs/FRONTEND.md`](docs/FRONTEND.md).
 
 ### Development accounts (seed)
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@ticketing.local` | `Admin@12345` |
+| Role     | Email                                 | Password         |
+| -------- | ------------------------------------- | ---------------- |
+| Admin    | `admin@ticketing.local`               | `Admin@12345`    |
 | Customer | `asha@ticketing.local` (has bookings) | `Customer@12345` |
-| Customer | `ravi@ticketing.local` | `Customer@12345` |
+| Customer | `ravi@ticketing.local`                | `Customer@12345` |
 
 These are development-only defaults (`SEED_*` variables); the seed refuses to run with
 `NODE_ENV=production`. Seed data includes sold-out, nearly sold-out, free and past events.
 
 ## Environment variables
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `DATABASE_URL` | required | PostgreSQL connection string |
-| `TEST_DATABASE_URL` | `postgresql://ticketing:ticketing@localhost:5432/ticketing_test` | Test database; its name must end in `_test` |
-| `JWT_SECRET` | required, ≥ 32 chars | Token signing key |
-| `JWT_EXPIRES_IN` | `1h` | Token lifetime |
-| `BCRYPT_ROUNDS` | `12` | Password hashing cost |
-| `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed origins |
-| `AUTH_THROTTLE_LIMIT` / `AUTH_THROTTLE_TTL_MS` | `10` / `60000` | Login/register attempts per client per window |
-| `PORT` | `3000` | HTTP port |
-| `TRUST_PROXY` | `false` | Reverse-proxy hops in front of the API (`1` behind Nginx in Docker) |
-| `NODE_ENV` | `development` | `development`, `test` or `production` (JSON logs) |
-| `LOG_LEVEL` | `log` | `error`, `warn`, `log`, `debug` or `verbose` |
+| Variable                                       | Default                                                          | Purpose                                                             |
+| ---------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `DATABASE_URL`                                 | required                                                         | PostgreSQL connection string                                        |
+| `TEST_DATABASE_URL`                            | `postgresql://ticketing:ticketing@localhost:5432/ticketing_test` | Test database; its name must end in `_test`                         |
+| `JWT_SECRET`                                   | required, ≥ 32 chars                                             | Token signing key                                                   |
+| `JWT_EXPIRES_IN`                               | `1h`                                                             | Token lifetime                                                      |
+| `BCRYPT_ROUNDS`                                | `12`                                                             | Password hashing cost                                               |
+| `CORS_ORIGINS`                                 | `http://localhost:5173`                                          | Comma-separated allowed origins                                     |
+| `AUTH_THROTTLE_LIMIT` / `AUTH_THROTTLE_TTL_MS` | `10` / `60000`                                                   | Login/register attempts per client per window                       |
+| `PORT`                                         | `3000`                                                           | HTTP port                                                           |
+| `TRUST_PROXY`                                  | `false`                                                          | Reverse-proxy hops in front of the API (`1` behind Nginx in Docker) |
+| `NODE_ENV`                                     | `development`                                                    | `development`, `test` or `production` (JSON logs)                   |
+| `LOG_LEVEL`                                    | `log`                                                            | `error`, `warn`, `log`, `debug` or `verbose`                        |
 
 The API validates its configuration at start-up and refuses to boot when something is missing or
 weak.
@@ -288,21 +288,21 @@ weak.
 Swagger UI: `/api/docs`; OpenAPI JSON: `/api/docs-json`. The full contract (types, error codes,
 validation rules) is in [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md).
 
-| Method | Path | Access |
-|---|---|---|
-| POST | `/api/auth/register` | public |
-| POST | `/api/auth/login` | public |
-| GET | `/api/auth/me` | authenticated |
-| GET | `/api/events` | authenticated |
-| GET | `/api/events/search` | authenticated |
-| POST | `/api/events` | admin |
-| PUT | `/api/events/:id` | admin |
-| DELETE | `/api/events/:id` | admin |
-| POST | `/api/events/:id/book` | authenticated |
-| POST | `/api/events/:id/add-seats` | admin |
-| GET | `/api/bookings/me` | authenticated |
-| POST | `/api/bookings/:id/cancel` | booking owner |
-| GET | `/api/health` | public |
+| Method | Path                        | Access        |
+| ------ | --------------------------- | ------------- |
+| POST   | `/api/auth/register`        | public        |
+| POST   | `/api/auth/login`           | public        |
+| GET    | `/api/auth/me`              | authenticated |
+| GET    | `/api/events`               | authenticated |
+| GET    | `/api/events/search`        | authenticated |
+| POST   | `/api/events`               | admin         |
+| PUT    | `/api/events/:id`           | admin         |
+| DELETE | `/api/events/:id`           | admin         |
+| POST   | `/api/events/:id/book`      | authenticated |
+| POST   | `/api/events/:id/add-seats` | admin         |
+| GET    | `/api/bookings/me`          | authenticated |
+| POST   | `/api/bookings/:id/cancel`  | booking owner |
+| GET    | `/api/health`               | public        |
 
 Errors always look like `{ statusCode, code, message, details?, path, timestamp }`.
 
@@ -325,12 +325,12 @@ Integration tests boot the real application (same pipeline as production) agains
 
 From [`reports/backend/TEST_REPORT.md`](reports/backend/TEST_REPORT.md) (generated from a real run):
 
-| Suite | Tests | Result |
-|---|---|---|
-| Unit | 51 | passed |
-| Integration (HTTP + PostgreSQL) | 150 | passed |
-| Concurrency | 6 | passed |
-| **Total** | **207** | **all passed** |
+| Suite                           | Tests   | Result         |
+| ------------------------------- | ------- | -------------- |
+| Unit                            | 51      | passed         |
+| Integration (HTTP + PostgreSQL) | 150     | passed         |
+| Concurrency                     | 6       | passed         |
+| **Total**                       | **207** | **all passed** |
 
 Coverage of `src/` (excluding DTOs, modules and `main.ts`): **99.3 % statements, 84.4 % branches,
 100 % functions, 99.6 % lines**. Most uncovered branches are TypeScript decorator-metadata
@@ -350,8 +350,8 @@ npm run test:e2e            # Playwright: frontend requirements and business rul
 npm run lint && npm run format:check && npm run typecheck
 ```
 
-Latest local run: 12 files, **112 tests, all passed**; Playwright end-to-end: **19 passed** against
-the real stack (frontend requirements walkthrough and business rules). Coverage: 90.3 % statements, 80.8 %
+Latest local run: 12 files, **112 tests, all passed**; Playwright end-to-end: **one ordered journey, 7 sections, all
+passed** against the real stack (auth, then the full customer side, then admin, then phone). Coverage: 90.3 % statements, 80.8 %
 branches, 92.0 % functions, 92.4 % lines. Details in [`docs/FRONTEND.md`](docs/FRONTEND.md#testing).
 
 ## CI
@@ -406,24 +406,24 @@ will run on GitHub once the repository is pushed.
 Captured in Chrome from the Docker stack with seed data, during the browser verification run.
 More are in [`docs/screenshots/`](docs/screenshots/).
 
-| | |
-|---|---|
-| ![Sign in](docs/screenshots/01-login-1440.png) | ![Upcoming events](docs/screenshots/02-discover-1440.png) |
-| Sign in | Upcoming events |
-| ![Filters](docs/screenshots/03-filters-1440.png) | ![Booking dialog](docs/screenshots/04-booking-dialog-1440.png) |
-| Search and filters (state kept in the URL) | Booking dialog with exact total |
-| ![My bookings](docs/screenshots/06-my-bookings-1440.png) | ![Event management](docs/screenshots/08-admin-events-1440.png) |
-| My bookings | Admin: event management |
-| ![Create validation](docs/screenshots/09-create-validation-1440.png) | ![Mobile](docs/screenshots/12-discover-390.png) |
-| Admin: field-level validation | Mobile (390 px) |
+|                                                                      |                                                                |
+| -------------------------------------------------------------------- | -------------------------------------------------------------- |
+| ![Sign in](docs/screenshots/01-login-1440.png)                       | ![Upcoming events](docs/screenshots/02-discover-1440.png)      |
+| Sign in                                                              | Upcoming events                                                |
+| ![Filters](docs/screenshots/03-filters-1440.png)                     | ![Booking dialog](docs/screenshots/04-booking-dialog-1440.png) |
+| Search and filters (state kept in the URL)                           | Booking dialog with exact total                                |
+| ![My bookings](docs/screenshots/06-my-bookings-1440.png)             | ![Event management](docs/screenshots/08-admin-events-1440.png) |
+| My bookings                                                          | Admin: event management                                        |
+| ![Create validation](docs/screenshots/09-create-validation-1440.png) | ![Mobile](docs/screenshots/12-discover-390.png)                |
+| Admin: field-level validation                                        | Mobile (390 px)                                                |
 
 ## My AI Usage
 
 ### Tools used
 
-| Tool | Used for |
-|---|---|
-| **ChatGPT** | Requirements analysis and planning: turning the assessment into a detailed implementation brief (stack, folder layout, business-rule edge cases, test checklist, status codes, deletion and concurrency expectations). |
+| Tool                                                                                                | Used for                                                                                                                                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ChatGPT**                                                                                         | Requirements analysis and planning: turning the assessment into a detailed implementation brief (stack, folder layout, business-rule edge cases, test checklist, status codes, deletion and concurrency expectations).                                                                                                  |
 | **Claude Code** (Anthropic; Claude Sonnet 5.5 and Claude Opus 5.5 models, in the VS Code extension) | Implementation. Working from that brief in my terminal, it inspected the environment, chose compatible package versions, wrote the failing tests and then the implementation for each feature, ran the tests, lint and builds, fixed errors, wrote the Docker/CI configuration and documentation, and made the commits. |
 
 ### How AI was used

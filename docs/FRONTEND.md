@@ -19,13 +19,13 @@ Checks: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`,
 
 ## Structure
 
-| Path | Contents |
-|---|---|
-| `src/app` | providers, router (lazy routes, guards, session restore), error and 404 pages |
-| `src/features/{auth,events,bookings,admin}` | API calls, Zod schemas, query hooks, components and pages for each feature |
-| `src/lib` | Axios client, `ApiError` normalisation, query keys and client, money and date helpers |
-| `src/components` | `ui` (shadcn/ui-style primitives on Radix), `shared` (form fields, states), `layout` |
-| `src/stores/auth-store.ts` | the only Zustand store: token, user, session status |
+| Path                                        | Contents                                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `src/app`                                   | providers, router (lazy routes, guards, session restore), error and 404 pages         |
+| `src/features/{auth,events,bookings,admin}` | API calls, Zod schemas, query hooks, components and pages for each feature            |
+| `src/lib`                                   | Axios client, `ApiError` normalisation, query keys and client, money and date helpers |
+| `src/components`                            | `ui` (shadcn/ui-style primitives on Radix), `shared` (form fields, states), `layout`  |
+| `src/stores/auth-store.ts`                  | the only Zustand store: token, user, session status                                   |
 
 ## State
 
@@ -76,16 +76,16 @@ real browser were fixed in the app instead of by relaxing the policy:
 
 ## React features actually used
 
-| Feature | Where | Why |
-|---|---|---|
-| `lazy` + `Suspense` | `app/router/routes.tsx`, `app-shell.tsx` | each page is its own chunk; the shell stays visible while a page loads |
-| Route `errorElement` | `routes.tsx` | render errors show a recovery page, not a blank screen |
-| `useReducer` | `features/events/hooks/use-filter-draft.ts` | filter draft with a generation counter, so a stale debounced value is never applied |
-| State adjusted during render | same file | resyncs the draft when the URL changes (back/forward) without an extra effect pass |
-| `memo` | `event-card.tsx`, `booking-ticket.tsx`, `events-table.tsx` | the 30 s refetch does not re-render unchanged cards and rows |
-| `useId` | form fields, cards, tickets | stable ids for `aria-labelledby` and `aria-describedby` |
-| `useWatch` (React Hook Form) | `booking-dialog.tsx`, `add-seats-dialog.tsx` | the live total and seat preview re-render only the part that changes |
-| Custom hooks | `use-debounced-value`, `use-document-title`, `use-event-results`, feature query hooks | keep pages thin |
+| Feature                      | Where                                                                                 | Why                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `lazy` + `Suspense`          | `app/router/routes.tsx`, `app-shell.tsx`                                              | each page is its own chunk; the shell stays visible while a page loads              |
+| Route `errorElement`         | `routes.tsx`                                                                          | render errors show a recovery page, not a blank screen                              |
+| `useReducer`                 | `features/events/hooks/use-filter-draft.ts`                                           | filter draft with a generation counter, so a stale debounced value is never applied |
+| State adjusted during render | same file                                                                             | resyncs the draft when the URL changes (back/forward) without an extra effect pass  |
+| `memo`                       | `event-card.tsx`, `booking-ticket.tsx`, `events-table.tsx`                            | the 30 s refetch does not re-render unchanged cards and rows                        |
+| `useId`                      | form fields, cards, tickets                                                           | stable ids for `aria-labelledby` and `aria-describedby`                             |
+| `useWatch` (React Hook Form) | `booking-dialog.tsx`, `add-seats-dialog.tsx`                                          | the live total and seat preview re-render only the part that changes                |
+| Custom hooks                 | `use-debounced-value`, `use-document-title`, `use-event-results`, feature query hooks | keep pages thin                                                                     |
 
 `useTransition`, `useDeferredValue`, `useOptimistic` and Server Components are **not** used.
 Debouncing and `keepPreviousData` cover the cases where they would have applied, and optimistic
@@ -115,20 +115,22 @@ Full-stack behaviour was also checked in a real Chrome against the Docker stack,
 filters, booking and cancellation, admin workflows and layouts from 360 to 1440 px. These checks
 found real defects, all fixed: fonts blocked by the CSP, Zod's eval probe, admin table overflow,
 long names overflowing cards, and an account-menu name that hid the visible user name (WCAG 2.5.3).
-**End-to-end (Playwright, [`frontend/e2e/`](../frontend/e2e)).** 19 tests run through the UI
-against the real stack:
+**End-to-end (Playwright, [`frontend/e2e/`](../frontend/e2e)).** One ordered journey
+(`app-journey.spec.ts`) in a single browser window against the real stack:
 
-- 8 walk through the frontend requirements in one browser session after a single sign-up:
-  registration and login forms, the dashboard, search and filters, Book with a ticket count
-  (disabled when sold out or once the event starts), My bookings with Cancel, admin
-  add/update/add seats/delete, and the phone layout
-- 11 check the business rules: unique event codes on create and update; ticket count (whole
-  number, at least 1, not above the seats available, seats unchanged after a rejection); no booking
-  once an event has started; the booking record (tickets, exact total, booking time, status, price
-  kept after a price change, visible only to its owner); and cancellation (seats returned, no second
-  cancellation, none after the start)
+1. Authentication: redirect when signed out, register validation, sign-up, session on reload,
+   log out, wrong password, log in
+2. Customer tabs and dashboard: Discover / My bookings, account menu, event cards with photos
+3. Search bar and every filter: name, venue, each category, date range, price, chips, Clear all
+4. Booking: ticket count rules, exact total, seats going down, sold out, a seat race refused by the
+   server, no booking once the event has started
+5. My bookings: the booking record, price kept after a price change, cancel, no second cancel,
+   no cancel after the start, status filters, seats returned, bookings private to their owner
+6. Admin: customer refused, admin tabs, table search, form validation, unique event codes on create
+   and update, add, update, add seats, delete
+7. Phone layout: menu and no horizontal overflow
 
-Latest local run: 19 passed. The walkthrough also passed headed in a visible browser.
+Latest local run: 7 of 7 sections passed, headless and headed.
 `npm run test:e2e` runs the suite with the stack up; see
 [`frontend/e2e/README.md`](../frontend/e2e/README.md). CI runs it on every push.
 
@@ -136,25 +138,25 @@ Latest local run: 19 passed. The walkthrough also passed headed in a visible bro
 
 Production build (`npm run build`), gzip sizes as reported by Vite:
 
-| Chunk | gzip |
-|---|---|
+| Chunk                                    | gzip    |
+| ---------------------------------------- | ------- |
 | `react` (react, react-dom, react-router) | 99.5 kB |
-| app entry | 46.6 kB |
-| Zod and form libraries | 36.8 kB |
-| shared UI (Radix, React Hook Form) | 35.0 kB |
-| `query` (TanStack Query) | 10.4 kB |
-| discover page | 7.1 kB |
-| CSS | 8.8 kB |
+| app entry                                | 46.6 kB |
+| Zod and form libraries                   | 36.8 kB |
+| shared UI (Radix, React Hook Form)       | 35.0 kB |
+| `query` (TanStack Query)                 | 10.4 kB |
+| discover page                            | 7.1 kB  |
+| CSS                                      | 8.8 kB  |
 
 All JS chunks together come to about 269 kB gzip. The login page downloads 357 KiB including
 fonts. Admin and booking pages load their own chunks on demand.
 
 Lighthouse 13.8 on `/login`, from the local Docker stack (headless Chrome, single runs):
 
-| Profile | Performance | Accessibility | Best practices | FCP | LCP | TBT | CLS |
-|---|---|---|---|---|---|---|---|
-| Mobile (simulated 4× CPU slowdown) | 67–79 | 100 | 100 | 0.8 s | 0.8 s | 0.9–3.2 s | 0 |
-| Desktop | 93–98 | 100 | 100 | 0.2 s | 0.2 s | 110–220 ms | 0 |
+| Profile                            | Performance | Accessibility | Best practices | FCP   | LCP   | TBT        | CLS |
+| ---------------------------------- | ----------- | ------------- | -------------- | ----- | ----- | ---------- | --- |
+| Mobile (simulated 4× CPU slowdown) | 67–79       | 100           | 100            | 0.8 s | 0.8 s | 0.9–3.2 s  | 0   |
+| Desktop                            | 93–98       | 100           | 100            | 0.2 s | 0.2 s | 110–220 ms | 0   |
 
 Mobile total blocking time varied widely between runs, and most of it was "unattributable" main
 thread time rather than app scripts. The clearest remaining saving is the roughly 126 KiB of

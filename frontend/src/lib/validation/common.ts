@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/validation/zod';
 
 /** Shared field rules. Limits mirror the backend DTOs so the UI never rejects a valid request. */
 

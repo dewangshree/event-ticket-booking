@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/validation/zod';
 import { emailField, PASSWORD_MAX, PASSWORD_MIN, requiredText } from '@/lib/validation/common';
 
 export const loginSchema = z.object({

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@/lib/validation/zod';
 
 /**
  * Ticket quantity as typed. Mirrors the backend rule: a whole number from 1 to the seats

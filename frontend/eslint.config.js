@@ -23,10 +23,24 @@ export default tseslint.config(
       '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
       '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: { attributes: false } }],
       'no-console': ['error', { allow: ['error'] }],
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'zod',
+              message: "Import { z } from '@/lib/validation/zod' so the CSP-safe jitless config applies.",
+            },
+          ],
+        },
+      ],
     },
   },
   {
-    // shadcn/ui primitives export variants next to components by design.
+    files: ['src/lib/validation/zod.ts'],
+    rules: { 'no-restricted-imports': 'off' },
+  },
+  {
     // shadcn/ui primitives export variants next to components by design; the route table is
     // configuration (it declares lazy page components), not a hot-reloaded component module.
     files: ['src/components/ui/**/*.tsx', 'src/app/router/routes.tsx'],

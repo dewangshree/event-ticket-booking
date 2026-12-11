@@ -1,5 +1,5 @@
 import Decimal from 'decimal.js';
-import { z } from 'zod';
+import { z } from '@/lib/validation/zod';
 import { EVENT_CATEGORIES, type EventCategory } from '@/lib/api/types';
 import { fromLocalInputValue } from '@/lib/datetime';
 import { requiredText } from '@/lib/validation/common';

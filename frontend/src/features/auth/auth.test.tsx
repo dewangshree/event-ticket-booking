@@ -256,4 +256,14 @@ describe('account menu', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
     expect(sessionStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
   });
+
+  it('does not repeat "My bookings", which is already a main tab', async () => {
+    const { user } = renderApp('/', { as: customer });
+
+    await user.click(await screen.findByRole('button', { name: /account menu/i }));
+
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getByRole('menuitem', { name: 'Log out' })).toBeInTheDocument();
+    expect(within(menu).queryByRole('menuitem', { name: 'My bookings' })).not.toBeInTheDocument();
+  });
 });

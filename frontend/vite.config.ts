@@ -27,6 +27,9 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    // Never inline fonts as data: URIs: the Content-Security-Policy only allows fonts from
+    // 'self' (small subsets were being inlined and blocked). Other small assets may inline.
+    assetsInlineLimit: (filePath) => (/\.(woff2?|ttf|otf)$/.test(filePath) ? false : undefined),
     // Keep the long-lived vendor code apart from app code so app releases do not
     // invalidate the cached framework chunk.
     rolldownOptions: {

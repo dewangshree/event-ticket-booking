@@ -20,17 +20,18 @@ function EventStatus({ event }: { event: Event }) {
   return <Badge tone="success">On sale</Badge>;
 }
 
-// Below md the table collapses into stacked cards: rows become blocks and each cell shows its
-// column name from data-label. One DOM serves both layouts, so screen readers get a real table
+// Below lg the table collapses into stacked cards: rows become blocks and each cell shows its
+// column name from data-label. From lg the table scrolls inside its own container (made
+// `relative` so visually hidden labels cannot widen the page). One DOM serves both layouts, so screen readers get a real table
 // on wide screens and there is nothing duplicated.
 const cell =
-  'px-4 py-3 align-middle max-md:flex max-md:justify-between max-md:gap-4 max-md:px-0 max-md:py-1.5 max-md:before:font-medium max-md:before:text-muted max-md:before:content-[attr(data-label)]';
+  'px-4 py-3 align-middle max-lg:flex max-lg:justify-between max-lg:gap-4 max-lg:px-0 max-lg:py-1.5 max-lg:before:font-medium max-lg:before:text-muted max-lg:before:content-[attr(data-label)]';
 
 export const EventsTable = memo(function EventsTable({ events, onAction }: EventsTableProps) {
   return (
-    <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-card max-md:border-0 max-md:bg-transparent max-md:shadow-none">
-      <table aria-label="Events" className="w-full text-left text-sm max-md:block">
-        <thead className="border-b border-line bg-ivory text-xs tracking-wide text-muted uppercase max-md:sr-only">
+    <div className="relative overflow-x-auto rounded-lg border border-line bg-surface shadow-card max-lg:overflow-visible max-lg:border-0 max-lg:bg-transparent max-lg:shadow-none">
+      <table aria-label="Events" className="w-full text-left text-sm max-lg:block">
+        <thead className="border-b border-line bg-ivory text-xs tracking-wide text-muted uppercase max-lg:sr-only">
           <tr>
             <th scope="col" className="px-4 py-3 font-semibold">
               Code
@@ -61,11 +62,11 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-line max-md:block max-md:space-y-3 max-md:divide-y-0">
+        <tbody className="divide-y divide-line max-lg:block max-lg:space-y-3 max-lg:divide-y-0">
           {events.map((event) => (
             <tr
               key={event.id}
-              className="hover:bg-ivory/60 max-md:block max-md:rounded-lg max-md:border max-md:border-line max-md:bg-surface max-md:p-4 max-md:shadow-card"
+              className="hover:bg-ivory/60 max-lg:block max-lg:rounded-lg max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-4 max-lg:shadow-card"
             >
               <td data-label="Code" className={`${cell} font-mono text-xs font-semibold tracking-wider`}>
                 {event.code}
@@ -91,7 +92,7 @@ export const EventsTable = memo(function EventsTable({ events, onAction }: Event
               <td data-label="Status" className={cell}>
                 <EventStatus event={event} />
               </td>
-              <td className="px-4 py-3 max-md:mt-3 max-md:border-t max-md:border-line max-md:px-0 max-md:pt-3 max-md:pb-0">
+              <td className="px-4 py-3 max-lg:mt-3 max-lg:border-t max-lg:border-line max-lg:px-0 max-lg:pt-3 max-lg:pb-0">
                 <div className="flex justify-end gap-1">
                   <Button
                     variant="ghost"

@@ -25,17 +25,16 @@ export function AccountMenu({ user }: { user: User }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label="Account menu"
-        className="inline-flex h-10 items-center gap-2 rounded-md pr-2 pl-1 text-sm hover:bg-sunken data-[state=open]:bg-sunken"
-      >
+      {/* The accessible name starts with the visible name (WCAG 2.5.3), e.g. "Asha Verma, account menu". */}
+      <DropdownMenuTrigger className="inline-flex h-10 items-center gap-2 rounded-md pr-2 pl-1 text-sm hover:bg-sunken data-[state=open]:bg-sunken">
         <span
           aria-hidden
           className="inline-flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary-strong"
         >
           {initials(user.name)}
         </span>
-        <span className="hidden max-w-36 truncate font-medium md:inline">{user.name}</span>
+        <span className="max-w-36 truncate font-medium max-md:sr-only">{user.name}</span>
+        <span className="sr-only">, account menu</span>
         <ChevronDown aria-hidden className="size-4 text-muted" />
       </DropdownMenuTrigger>
       <DropdownMenuContent>

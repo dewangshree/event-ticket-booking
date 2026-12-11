@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+/*
+ * VenuePass design tokens. Every colour, type size, radius, shadow and motion value used
+ * by the UI comes from here, so screens stay consistent and a theme change is one edit.
+ *
+ * Contrast (WCAG 2.2 AA) measured for every text/background pairing actually used:
+ *   ink #142d2a on ivory #f6f5f0 ............ 13.37:1
+ *   muted #57635f on ivory / white ........... 5.73:1 / 6.26:1
+ *   primary #167d69 on ivory (links) ......... 4.61:1
+ *   white on primary #167d69 ................. 5.03:1
+ *   white on primary-strong #0f5e4f .......... 7.68:1
+ *   amber-text #9a4a17 on amber-soft #fbeee3 . 5.48:1
+ *   danger #b42318 on white / danger-soft .... 6.57:1 / 5.75:1
+ *   info #1f5f8b on info-soft #e7f0f7 ........ 5.93:1
+ * Non-text only (icons, rules, accents; 3:1 is the requirement there):
+ *   amber #d97735 on white 3.16:1 · subtle #7d8784 on white 3.70:1
+ */
+@theme {
+  /* Brand */
+  --color-forest: #142d2a;
+  --color-forest-soft: #23443f;
+  --color-primary: #167d69;
+  --color-primary-strong: #0f5e4f;
+  --color-primary-soft: #e3f1ec;
+  --color-amber: #d97735;
+  --color-amber-text: #9a4a17;
+  --color-amber-soft: #fbeee3;
+
+  /* Surfaces and neutrals */
+  --color-ivory: #f6f5f0;
+  --color-surface: #ffffff;
+  --color-sunken: #efede5;
+  --color-ink: #142d2a;
+  --color-muted: #57635f;
+  --color-subtle: #7d8784;
+  --color-line: #e2dfd5;
+  --color-line-strong: #cbc7ba;
+
+  /* Semantic */
+  --color-success: #167d69;
+  --color-success-soft: #e3f1ec;
+  --color-danger: #b42318;
+  --color-danger-strong: #912018;
+  --color-danger-soft: #fdecea;
+  --color-warning: #9a4a17;
+  --color-warning-soft: #fbeee3;
+  --color-info: #1f5f8b;
+  --color-info-soft: #e7f0f7;
+
+  /* Typography: Manrope for display/editorial headings, Inter for interface text. */
+  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 750;
+
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 700;
+
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.35;
+  --text-heading--letter-spacing: -0.01em;
+  --text-heading--font-weight: 650;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 600;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* Elevation: low and warm-tinted, never glowing. */
+  --shadow-card: 0 1px 2px rgb(20 45 42 / 0.06), 0 1px 1px rgb(20 45 42 / 0.04);
+  --shadow-raised: 0 8px 24px -8px rgb(20 45 42 / 0.18), 0 2px 6px rgb(20 45 42 / 0.06);
+  --shadow-overlay: 0 24px 64px -16px rgb(20 45 42 / 0.32);
+
+  /* Layout */
+  --container-page: 76rem;
+  --container-form: 36rem;
+  --breakpoint-xs: 22.5rem;
+
+  /* Motion: short and functional. Disabled entirely under prefers-reduced-motion. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-standard);
+  --animate-dialog-in: dialog-in var(--duration-base) var(--ease-standard);
+  --animate-sheet-in: sheet-in 260ms var(--ease-standard);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-[0.9375rem] leading-6 text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+
+  /* One clearly visible focus style for every interactive element. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  ::selection {
+    @apply bg-primary-soft text-forest;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

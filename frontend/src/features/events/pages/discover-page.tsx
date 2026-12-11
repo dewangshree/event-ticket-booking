@@ -10,14 +10,15 @@ import type { Event } from '@/lib/api/types';
 import { ActiveFilters } from '../components/active-filters';
 import { DiscoverToolbar } from '../components/discover-toolbar';
 import { EventGrid, EventGridSkeleton } from '../components/event-grid';
-import { hasActiveFilters } from '../filters';
+import { hasActiveFilters, validateFilters } from '../filters';
 import { useEventResults } from '../hooks/use-event-results';
 import { useFilterDraft } from '../hooks/use-filter-draft';
 
 export default function DiscoverPage() {
   useDocumentTitle('Discover events');
   const { applied, draft, errors, change, clearAll, remove, goToPage } = useFilterDraft();
-  const results = useEventResults(applied);
+  const appliedValid = Object.keys(validateFilters(applied)).length === 0;
+  const results = useEventResults(applied, appliedValid);
   const [selected, setSelected] = useState<Event | null>(null);
   const filtered = hasActiveFilters(applied);
   const onBook = useCallback((event: Event) => setSelected(event), []);
@@ -47,7 +48,18 @@ export default function DiscoverPage() {
       </div>
 
       <div className="mt-3">
-        {results.isPending ? (
+        {!appliedValid ? (
+          <EmptyState
+            icon={SearchX}
+            title="Fix the highlighted filters"
+            description="One of the filters has a value that cannot be searched. Correct it above or clear the filters."
+            action={
+              <Button variant="outline" onClick={clearAll}>
+                Clear all
+              </Button>
+            }
+          />
+        ) : results.isPending ? (
           <EventGridSkeleton />
         ) : results.isError && !results.data ? (
           <ErrorState

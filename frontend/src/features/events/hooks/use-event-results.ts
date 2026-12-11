@@ -12,8 +12,11 @@ export const EVENTS_PAGE_SIZE = 12;
  */
 export const LIVE_REFRESH_MS = 30_000;
 
-/** Plain listing when nothing is filtered, server-side search otherwise. */
-export function useEventResults(filters: EventFilters) {
+/**
+ * Plain listing when nothing is filtered, server-side search otherwise. Disabled while the
+ * filters are invalid (e.g. a shared link with min > max), so a doomed request is never sent.
+ */
+export function useEventResults(filters: EventFilters, enabled = true) {
   const filtered = hasActiveFilters(filters);
   const query = toSearchQuery(filters, EVENTS_PAGE_SIZE);
   const pageQuery = { page: filters.page, pageSize: EVENTS_PAGE_SIZE };
@@ -25,5 +28,6 @@ export function useEventResults(filters: EventFilters) {
     queryFn: ({ signal }) => (filtered ? searchEvents(query, signal) : listEvents(pageQuery, signal)),
     placeholderData: keepPreviousData,
     refetchInterval: LIVE_REFRESH_MS,
+    enabled,
   });
 }

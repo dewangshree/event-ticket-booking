@@ -1,11 +1,14 @@
 import { Search, SlidersHorizontal } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useId, useState, type ComponentProps } from 'react';
 import { FormField } from '@/components/shared/form-field';
 import { Input } from '@/components/ui/input';
+import { NativeSelect } from '@/components/ui/native-select';
 import { EVENT_CATEGORIES } from '@/lib/api/types';
 import { cn } from '@/lib/cn';
 import { CATEGORY_META } from '../categories';
 import type { EventFilters, FilterErrors, FilterField } from '../filters';
+import { useVenueOptions } from '../hooks/use-venue-options';
+import { maxPriceOptions, minPriceOptions, type PriceOption } from '../price-options';
 
 interface DiscoverToolbarProps {
   draft: EventFilters;
@@ -21,6 +24,7 @@ export function DiscoverToolbar({ draft, errors, onChange }: DiscoverToolbarProp
   const hasAdvancedErrors = ADVANCED.some((field) => errors[field]);
   const [open, setOpen] = useState(advancedCount > 0);
   const expanded = open || hasAdvancedErrors;
+  const venues = useVenueOptions(draft.venue);
 
   return (
     <section
@@ -84,12 +88,18 @@ export function DiscoverToolbar({ draft, errors, onChange }: DiscoverToolbarProp
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <FormField label="Venue" error={errors.venue} className="lg:col-span-1">
             {(control) => (
-              <Input
+              <NativeSelect
                 {...control}
                 value={draft.venue}
-                maxLength={150}
                 onChange={(e) => onChange('venue', e.target.value)}
-              />
+              >
+                <option value="">Any venue</option>
+                {venues.map((venue) => (
+                  <option key={venue} value={venue}>
+                    {venue}
+                  </option>
+                ))}
+              </NativeSelect>
             )}
           </FormField>
           <FormField label="From date" error={errors.from}>
@@ -113,31 +123,47 @@ export function DiscoverToolbar({ draft, errors, onChange }: DiscoverToolbarProp
               />
             )}
           </FormField>
-          <FormField label="Min price (₹)" error={errors.minPrice}>
+          <FormField label="Min price" error={errors.minPrice}>
             {(control) => (
-              <Input
+              <PriceSelect
                 {...control}
-                inputMode="decimal"
-                autoComplete="off"
                 value={draft.minPrice}
-                onChange={(e) => onChange('minPrice', e.target.value)}
+                options={minPriceOptions(draft.minPrice, draft.maxPrice)}
+                onChange={(value) => onChange('minPrice', value)}
               />
             )}
           </FormField>
-          <FormField label="Max price (₹)" error={errors.maxPrice}>
+          <FormField label="Max price" error={errors.maxPrice}>
             {(control) => (
-              <Input
+              <PriceSelect
                 {...control}
-                inputMode="decimal"
-                autoComplete="off"
                 value={draft.maxPrice}
-                onChange={(e) => onChange('maxPrice', e.target.value)}
+                options={maxPriceOptions(draft.minPrice, draft.maxPrice)}
+                onChange={(value) => onChange('maxPrice', value)}
               />
             )}
           </FormField>
         </div>
       </div>
     </section>
+  );
+}
+
+interface PriceSelectProps extends Omit<ComponentProps<'select'>, 'onChange' | 'value'> {
+  value: string;
+  options: PriceOption[];
+  onChange: (value: string) => void;
+}
+
+function PriceSelect({ value, options, onChange, ...control }: PriceSelectProps) {
+  return (
+    <NativeSelect {...control} value={value} onChange={(e) => onChange(e.target.value)}>
+      {options.map((option) => (
+        <option key={option.value} value={option.value} disabled={option.disabled}>
+          {option.label}
+        </option>
+      ))}
+    </NativeSelect>
   );
 }
 
